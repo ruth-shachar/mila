@@ -1,7 +1,7 @@
-﻿import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+﻿import { StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
+import Screen from '../components/Screen';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
@@ -35,8 +35,7 @@ export default function HomeScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <Screen>
         {/* שורה עליונה: ברכה בצד אחד ותג רצף הימים בצד השני */}
         <View style={styles.header}>
           <View>
@@ -76,14 +75,11 @@ export default function HomeScreen() {
             <LessonItem key={lesson.id} lesson={lesson} onPress={() => openLesson(lesson.id)} />
           ))}
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.lg },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

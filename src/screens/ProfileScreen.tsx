@@ -1,6 +1,6 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
+import Screen from '../components/Screen';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import WeeklyChart from '../components/WeeklyChart';
@@ -24,8 +24,7 @@ export default function ProfileScreen() {
   const weekTotal = u.weeklyMinutes.reduce((sum, m) => sum + m, 0);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <Screen>
         <AppText variant="title" color={colors.primary}>{u.name}</AppText>
 
         {/* הרמה וההתקדמות לרמה הבאה */}
@@ -57,14 +56,11 @@ export default function ProfileScreen() {
           <AppText variant="caption">{weekTotal} דקות למידה השבוע</AppText>
           <WeeklyChart minutes={u.weeklyMinutes} />
         </Card>
-      </ScrollView>
-    </SafeAreaView>
+      </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.lg },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   levelBadge: {
     width: 52,

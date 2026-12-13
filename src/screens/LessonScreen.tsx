@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
+import Screen from '../components/Screen';
 import Button from '../components/Button';
 import ChoiceOption, { ChoiceState } from '../components/ChoiceOption';
 import ProgressBar from '../components/ProgressBar';
@@ -39,24 +39,22 @@ export default function LessonScreen() {
   // ---------- מסך סיום ----------
   if (finished) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
-        <View style={styles.finish}>
-          <AppText style={styles.finishEmoji}>🎉</AppText>
-          <AppText variant="title" color={colors.primary} style={styles.center}>
-            סיימת את השיעור!
-          </AppText>
-          <AppText variant="subtitle" style={styles.center}>
-            {correctCount} מתוך {total} תשובות נכונות
-          </AppText>
-          <AppText variant="caption" style={styles.center}>
-            {correctCount === total ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
-          </AppText>
-          <View style={styles.finishButtons}>
-            <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
-            <Button title="לתרגל שוב" variant="secondary" onPress={restart} />
-          </View>
+      <Screen scroll={false} contentStyle={styles.finish}>
+        <AppText style={styles.finishEmoji}>🎉</AppText>
+        <AppText variant="title" color={colors.primary} style={styles.center}>
+          סיימת את השיעור!
+        </AppText>
+        <AppText variant="subtitle" style={styles.center}>
+          {correctCount} מתוך {total} תשובות נכונות
+        </AppText>
+        <AppText variant="caption" style={styles.center}>
+          {correctCount === total ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
+        </AppText>
+        <View style={styles.finishButtons}>
+          <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
+          <Button title="לתרגל שוב" variant="secondary" onPress={restart} />
         </View>
-      </SafeAreaView>
+      </Screen>
     );
   }
 
@@ -88,8 +86,7 @@ export default function LessonScreen() {
   const progress = (index + (checked ? 1 : 0)) / total;
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <Screen>
         {/* כפתור יציאה, פס התקדמות ומספר התרגיל */}
         <View style={styles.top}>
           <View style={styles.topRow}>
@@ -147,21 +144,18 @@ export default function LessonScreen() {
         ) : (
           <Button title="בדיקה" disabled={selected === null} onPress={check} />
         )}
-      </ScrollView>
-    </SafeAreaView>
+      </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.lg },
   top: { gap: spacing.xs },
   question: { gap: spacing.xs },
   options: { gap: spacing.sm },
   feedback: { padding: spacing.md, borderRadius: radius.md, gap: spacing.xs },
   feedbackCorrect: { backgroundColor: colors.successSoft },
   feedbackWrong: { backgroundColor: colors.accentSoft },
-  finish: { flex: 1, justifyContent: 'center', padding: spacing.lg, gap: spacing.md },
+  finish: { justifyContent: 'center', gap: spacing.md },
   finishEmoji: { fontSize: 64, textAlign: 'center' },
   center: { textAlign: 'center' },
   finishButtons: { marginTop: spacing.md, gap: spacing.sm },
