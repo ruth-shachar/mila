@@ -4,7 +4,9 @@ import AppText from '../components/AppText';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
+import LessonItem from '../components/LessonItem';
 import { sampleUser } from '../data/sampleUser';
+import { sampleUnit } from '../data/sampleUnit';
 import { colors, radius, spacing } from '../theme/theme';
 
 // ברכה לפי השעה ביום
@@ -19,6 +21,8 @@ function getGreeting() {
 export default function HomeScreen() {
   const { name, streakDays, dailyGoal, doneToday } = sampleUser;
   const goalReached = doneToday >= dailyGoal;
+  // כמה שיעורים ביחידה כבר הושלמו
+  const doneLessons = sampleUnit.lessons.filter((l) => l.status === 'done').length;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -47,6 +51,20 @@ export default function HomeScreen() {
         </Card>
 
         <Button title="המשך ללמוד" />
+
+        {/* היחידה הנוכחית ורשימת השיעורים שלה */}
+        <View style={styles.unit}>
+          <AppText variant="caption">יחידה {sampleUnit.number}</AppText>
+          <AppText variant="subtitle">{sampleUnit.title}</AppText>
+          <AppText variant="caption">
+            {doneLessons} מתוך {sampleUnit.lessons.length} שיעורים הושלמו
+          </AppText>
+        </View>
+        <View style={styles.lessons}>
+          {sampleUnit.lessons.map((lesson) => (
+            <LessonItem key={lesson.id} lesson={lesson} />
+          ))}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -60,6 +78,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  unit: { gap: 2, marginTop: spacing.sm },
+  lessons: { gap: spacing.sm },
   streak: {
     backgroundColor: colors.accent,
     borderRadius: radius.md,
