@@ -19,6 +19,8 @@ export const colors = {
   text: '#1F2937', // טקסט ראשי
   textMuted: '#6B7280', // טקסט משני
   success: '#10B981', // תשובה נכונה
+  successSoft: '#D1FAE5', // רקע ירוק רך לתשובה נכונה
+  accentSoft: '#FFE4DE', // רקע אלמוג רך לתשובה שגויה
   onPrimary: '#FFFFFF', // טקסט על טורקיז
   onAccent: '#1F2937', // טקסט על אלמוג
 };
