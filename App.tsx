@@ -8,13 +8,18 @@ import {
   Rubik_500Medium,
   Rubik_700Bold,
 } from '@expo-google-fonts/rubik';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { colors, fonts } from './src/theme/theme';
+import { setupRTL } from './src/setup/rtl';
 import HomeScreen from './src/screens/HomeScreen';
 import LessonScreen from './src/screens/LessonScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 
 // סרגל הניווט התחתון: כל Tab.Screen הוא לשונית אחת
 const Tab = createBottomTabNavigator();
+
+// מפעילים כיוון ימין-לשמאל לפני שמשהו מוצג
+setupRTL();
 
 // אייקון פשוט מאימוג'י. בהמשך אפשר להחליף לאייקונים מעוצבים.
 const tabIcon = (emoji: string) => () => <Text style={{ fontSize: 20 }}>{emoji}</Text>;
@@ -25,7 +30,9 @@ export default function App() {
   if (!fontsLoaded) return null;
 
   return (
-    <NavigationContainer>
+    // SafeAreaProvider יודע איפה החריץ והפס של הטלפון, כדי שהתוכן לא יוסתר
+    <SafeAreaProvider>
+    <NavigationContainer direction="rtl">
       <Tab.Navigator
         screenOptions={{
           headerShown: false,
@@ -53,5 +60,6 @@ export default function App() {
       </Tab.Navigator>
       <StatusBar style="dark" />
     </NavigationContainer>
+    </SafeAreaProvider>
   );
 }

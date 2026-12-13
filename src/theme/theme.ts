@@ -1,6 +1,15 @@
 // קובץ העיצוב המרכזי של Mila.
 // כל המסכים לוקחים מכאן צבעים, גדלים ופונטים, כך ששינוי כאן משנה את כל האפליקציה.
 
+import { Platform, TextStyle } from 'react-native';
+
+// יישור טקסט ל"תחילת השורה": בעברית זה ימין.
+// בטלפון 'left' מתהפך לבד לימין, ובדפדפן צריך את 'start'.
+export const textStart = Platform.select({
+  web: 'start',
+  default: 'left',
+}) as TextStyle['textAlign'];
+
 export const colors = {
   primary: '#0F766E', // טורקיז עמוק: כפתורים ראשיים, כותרות
   primarySoft: '#CCFBF1', // טורקיז רך: רקעים של כרטיסים מודגשים
