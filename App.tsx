@@ -1,12 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Text } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   useFonts,
   Rubik_400Regular,
   Rubik_500Medium,
   Rubik_700Bold,
 } from '@expo-google-fonts/rubik';
-import { colors, fonts, radius, spacing } from './src/theme/theme';
+import { colors, fonts } from './src/theme/theme';
+import HomeScreen from './src/screens/HomeScreen';
+import LessonScreen from './src/screens/LessonScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
+
+// סרגל הניווט התחתון: כל Tab.Screen הוא לשונית אחת
+const Tab = createBottomTabNavigator();
+
+// אייקון פשוט מאימוג'י. בהמשך אפשר להחליף לאייקונים מעוצבים.
+const tabIcon = (emoji: string) => () => <Text style={{ fontSize: 20 }}>{emoji}</Text>;
 
 export default function App() {
   // טוענים את הפונט Rubik לפני שמציגים משהו
@@ -14,47 +25,33 @@ export default function App() {
   if (!fontsLoaded) return null;
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.logo}>Mila</Text>
-      <Text style={styles.subtitle}>לומדים אנגלית, מילה אחרי מילה</Text>
-
-      <View style={styles.streak}>
-        <Text style={styles.streakText}>🔥 יום 1</Text>
-      </View>
-
-      <Pressable style={styles.button}>
-        <Text style={styles.buttonText}>בואו נתחיל</Text>
-      </Pressable>
-
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.textMuted,
+          tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 12 },
+          tabBarStyle: { backgroundColor: colors.surface },
+        }}
+      >
+        <Tab.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{ title: 'בית', tabBarIcon: tabIcon('🏠') }}
+        />
+        <Tab.Screen
+          name="Lesson"
+          component={LessonScreen}
+          options={{ title: 'שיעור', tabBarIcon: tabIcon('📖') }}
+        />
+        <Tab.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{ title: 'פרופיל', tabBarIcon: tabIcon('👤') }}
+        />
+      </Tab.Navigator>
       <StatusBar style="dark" />
-    </View>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
-    gap: spacing.md,
-  },
-  logo: { fontFamily: fonts.bold, fontSize: 48, color: colors.primary },
-  subtitle: { fontFamily: fonts.regular, fontSize: 18, color: colors.textMuted },
-  streak: {
-    backgroundColor: colors.accent,
-    borderRadius: radius.pill,
-    paddingVertical: spacing.xs,
-    paddingHorizontal: spacing.md,
-  },
-  streakText: { fontFamily: fonts.medium, color: colors.onAccent },
-  button: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl,
-    marginTop: spacing.md,
-  },
-  buttonText: { fontFamily: fonts.bold, fontSize: 18, color: colors.onPrimary },
-});
