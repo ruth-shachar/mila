@@ -5,4 +5,15 @@ export const sampleUser = {
   streakDays: 7, // כמה ימים ברצף למדה
   dailyGoal: 5, // כמה תרגילים ביום היא רוצה לעשות
   doneToday: 3, // כמה תרגילים כבר עשתה היום
+
+  // פרופיל
+  level: 'A1', // הרמה הנוכחית (לפי הסולם האירופי: A1 הכי בסיסי, C2 הכי מתקדם)
+  levelName: 'מתחילים',
+  nextLevel: 'A2',
+  levelProgress: 0.65, // כמה מהדרך לרמה הבאה (0 עד 1)
+  wordsLearned: 184,
+  lessonsDone: 12,
+
+  // דקות למידה בכל יום בשבוע האחרון, מיום ראשון עד שבת
+  weeklyMinutes: [12, 8, 15, 0, 20, 10, 5],
 };

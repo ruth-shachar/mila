@@ -1,21 +1,81 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, fonts } from '../theme/theme';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import AppText from '../components/AppText';
+import Card from '../components/Card';
+import ProgressBar from '../components/ProgressBar';
+import WeeklyChart from '../components/WeeklyChart';
+import { sampleUser } from '../data/sampleUser';
+import { colors, radius, spacing } from '../theme/theme';
 
-// מסך הפרופיל. כרגע רק כותרת, כדי לבדוק שהניווט עובד.
-export default function ProfileScreen() {
+// כרטיס קטן של נתון אחד: אייקון, מספר ותיאור
+function Stat({ icon, value, label }: { icon: string; value: number; label: string }) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>פרופיל</Text>
-    </View>
+    <Card style={styles.stat}>
+      <AppText style={styles.center}>{icon}</AppText>
+      <AppText variant="subtitle" style={styles.center}>{value}</AppText>
+      <AppText variant="caption" style={styles.center}>{label}</AppText>
+    </Card>
+  );
+}
+
+// מסך הפרופיל: רמה, התקדמות, נתונים וגרף שבועי.
+export default function ProfileScreen() {
+  const u = sampleUser;
+  const weekTotal = u.weeklyMinutes.reduce((sum, m) => sum + m, 0);
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="title" color={colors.primary}>{u.name}</AppText>
+
+        {/* הרמה וההתקדמות לרמה הבאה */}
+        <Card>
+          <View style={styles.levelRow}>
+            <View style={styles.levelBadge}>
+              <AppText variant="subtitle" color={colors.onPrimary}>{u.level}</AppText>
+            </View>
+            <View style={styles.levelText}>
+              <AppText variant="subtitle">רמה {u.level} · {u.levelName}</AppText>
+              <AppText variant="caption">
+                {Math.round(u.levelProgress * 100)}% מהדרך לרמה {u.nextLevel}
+              </AppText>
+            </View>
+          </View>
+          <ProgressBar progress={u.levelProgress} />
+        </Card>
+
+        {/* שלושה נתונים בשורה */}
+        <View style={styles.stats}>
+          <Stat icon="🔥" value={u.streakDays} label="ימים ברצף" />
+          <Stat icon="📚" value={u.wordsLearned} label="מילים" />
+          <Stat icon="✅" value={u.lessonsDone} label="שיעורים" />
+        </View>
+
+        {/* גרף הפעילות השבועית */}
+        <Card>
+          <AppText variant="subtitle">הפעילות השבוע</AppText>
+          <AppText variant="caption">{weekTotal} דקות למידה השבוע</AppText>
+          <WeeklyChart minutes={u.weeklyMinutes} />
+        </Card>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
+  container: { flex: 1, backgroundColor: colors.background },
+  content: { padding: spacing.lg, gap: spacing.lg },
+  levelRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  levelBadge: {
+    width: 52,
+    height: 52,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: fonts.bold, fontSize: 28, color: colors.primary },
+  levelText: { flex: 1, gap: 2 },
+  stats: { flexDirection: 'row', gap: spacing.sm },
+  stat: { flex: 1, alignItems: 'center', gap: 2 },
+  center: { textAlign: 'center' },
 });
