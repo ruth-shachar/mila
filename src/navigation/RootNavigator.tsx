@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import LessonScreen from '../screens/LessonScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import ReviewScreen from '../screens/ReviewScreen';
 import { colors, fonts } from '../theme/theme';
 import type { RootStackParamList, TabParamList } from './types';
 
@@ -26,6 +27,11 @@ function Tabs() {
       }}
     >
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'בית', tabBarIcon: tabIcon('🏠') }} />
+      <Tab.Screen
+        name="Review"
+        component={ReviewScreen}
+        options={{ title: 'חזרה', tabBarIcon: tabIcon('🔁') }}
+      />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}

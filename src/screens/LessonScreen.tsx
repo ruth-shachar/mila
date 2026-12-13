@@ -156,7 +156,8 @@ const styles = StyleSheet.create({
   feedbackCorrect: { backgroundColor: colors.successSoft },
   feedbackWrong: { backgroundColor: colors.accentSoft },
   finish: { justifyContent: 'center', gap: spacing.md },
-  finishEmoji: { fontSize: 64, textAlign: 'center' },
+  // lineHeight חייב להיות גדול מגודל האימוג'י, אחרת בטלפון הוא נחתך
+  finishEmoji: { fontSize: 64, lineHeight: 80, textAlign: 'center' },
   center: { textAlign: 'center' },
   finishButtons: { marginTop: spacing.md, gap: spacing.sm },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

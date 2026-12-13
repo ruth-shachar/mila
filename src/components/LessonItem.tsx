@@ -54,6 +54,6 @@ const styles = StyleSheet.create({
   current: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   locked: { opacity: 0.5 },
   pressed: { opacity: 0.8 },
-  icon: { fontSize: 22 },
+  icon: { fontSize: 22, lineHeight: 30 }, // מרווח כדי שהאימוג'י לא ייחתך בטלפון
   texts: { flex: 1, gap: 2 },
 });
