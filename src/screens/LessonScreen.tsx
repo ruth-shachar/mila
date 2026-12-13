@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import ChoiceOption, { ChoiceState } from '../components/ChoiceOption';
@@ -10,6 +11,9 @@ import { colors, radius, spacing } from '../theme/theme';
 
 // מסך השיעור: עוברים על התרגילים אחד אחרי השני, ובסוף מסך סיום.
 export default function LessonScreen() {
+  const navigation = useNavigation();
+  // בינתיים יש רק שיעור דוגמה אחד, אז כל שיעור פותח אותו.
+  // בשלב 2 נטען את השיעור לפי route.params.lessonId.
   const lesson = sampleLesson;
   const total = lesson.exercises.length;
 
@@ -47,7 +51,8 @@ export default function LessonScreen() {
           <AppText variant="caption" style={styles.center}>
             {correctCount === total ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
           </AppText>
-          <View style={styles.finishButton}>
+          <View style={styles.finishButtons}>
+            <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
             <Button title="לתרגל שוב" variant="secondary" onPress={restart} />
           </View>
         </View>
@@ -85,9 +90,21 @@ export default function LessonScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        {/* פס התקדמות ומספר התרגיל */}
+        {/* כפתור יציאה, פס התקדמות ומספר התרגיל */}
         <View style={styles.top}>
-          <ProgressBar progress={progress} />
+          <View style={styles.topRow}>
+            <Pressable
+              onPress={() => navigation.goBack()}
+              accessibilityRole="button"
+              accessibilityLabel="יציאה מהשיעור"
+              hitSlop={12}
+            >
+              <AppText variant="subtitle" color={colors.textMuted}>✕</AppText>
+            </Pressable>
+            <View style={styles.bar}>
+              <ProgressBar progress={progress} />
+            </View>
+          </View>
           <AppText variant="caption">
             {lesson.title} · תרגיל {index + 1} מתוך {total}
           </AppText>
@@ -147,5 +164,7 @@ const styles = StyleSheet.create({
   finish: { flex: 1, justifyContent: 'center', padding: spacing.lg, gap: spacing.md },
   finishEmoji: { fontSize: 64, textAlign: 'center' },
   center: { textAlign: 'center' },
-  finishButton: { marginTop: spacing.md },
+  finishButtons: { marginTop: spacing.md, gap: spacing.sm },
+  topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  bar: { flex: 1 },
 });

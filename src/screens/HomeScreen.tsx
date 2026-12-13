@@ -1,5 +1,6 @@
 ﻿import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import Card from '../components/Card';
@@ -23,6 +24,15 @@ export default function HomeScreen() {
   const goalReached = doneToday >= dailyGoal;
   // כמה שיעורים ביחידה כבר הושלמו
   const doneLessons = sampleUnit.lessons.filter((l) => l.status === 'done').length;
+  // השיעור שמסומן כנוכחי. אליו מוביל "המשך ללמוד"
+  const currentLesson = sampleUnit.lessons.find((l) => l.status === 'current');
+
+  // navigation = הכלי שמעביר בין מסכים
+  const navigation = useNavigation();
+  function openLesson(lessonId?: string) {
+    if (!lessonId) return;
+    navigation.navigate('Lesson', { lessonId });
+  }
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -50,7 +60,8 @@ export default function HomeScreen() {
           </AppText>
         </Card>
 
-        <Button title="המשך ללמוד" />
+        {/* פותח את השיעור הנוכחי במסך מלא */}
+        <Button title="המשך ללמוד" onPress={() => openLesson(currentLesson?.id)} />
 
         {/* היחידה הנוכחית ורשימת השיעורים שלה */}
         <View style={styles.unit}>
@@ -62,7 +73,7 @@ export default function HomeScreen() {
         </View>
         <View style={styles.lessons}>
           {sampleUnit.lessons.map((lesson) => (
-            <LessonItem key={lesson.id} lesson={lesson} />
+            <LessonItem key={lesson.id} lesson={lesson} onPress={() => openLesson(lesson.id)} />
           ))}
         </View>
       </ScrollView>
