@@ -1,0 +1,25 @@
+// קובץ העיצוב המרכזי של Mila.
+// כל המסכים לוקחים מכאן צבעים, גדלים ופונטים, כך ששינוי כאן משנה את כל האפליקציה.
+
+export const colors = {
+  primary: '#0F766E', // טורקיז עמוק: כפתורים ראשיים, כותרות
+  primarySoft: '#CCFBF1', // טורקיז רך: רקעים של כרטיסים מודגשים
+  accent: '#F97362', // אלמוג: הדגשות, רצף ימים (טקסט כהה מעליו)
+  background: '#FAF7F2', // קרם: רקע כללי
+  surface: '#FFFFFF', // לבן: כרטיסים
+  text: '#1F2937', // טקסט ראשי
+  textMuted: '#6B7280', // טקסט משני
+  success: '#10B981', // תשובה נכונה
+  onPrimary: '#FFFFFF', // טקסט על טורקיז
+  onAccent: '#1F2937', // טקסט על אלמוג
+};
+
+export const fonts = {
+  regular: 'Rubik_400Regular',
+  medium: 'Rubik_500Medium',
+  bold: 'Rubik_700Bold',
+};
+
+export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
+
+export const radius = { sm: 8, md: 14, lg: 20, pill: 999 };
