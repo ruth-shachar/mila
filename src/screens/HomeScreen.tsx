@@ -1,31 +1,40 @@
-﻿import { StyleSheet, Text, View } from 'react-native';
+﻿import { useState } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, fonts, spacing, textStart } from '../theme/theme';
+import AppText from '../components/AppText';
+import Button from '../components/Button';
+import Card from '../components/Card';
+import { colors, spacing } from '../theme/theme';
 
-// מסך הבית. כרגע כותרת ושורות בדיקה לכיוון ימין-לשמאל.
+// מסך הבית. כרגע מציג את רכיבי הבסיס כדי לבדוק שהם נראים טוב.
 export default function HomeScreen() {
-  return (
-    // SafeAreaView דואג שהתוכן יתחיל מתחת לחריץ של הטלפון
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <Text style={styles.title}>בית</Text>
+  const [presses, setPresses] = useState(0);
 
-      {/* שורות בדיקה: אמורות להיות מיושרות לימין */}
-      <View style={styles.testBox}>
-        <Text style={styles.text}>המילה של היום: apple 🍎</Text>
-        <Text style={styles.text}>I like apples = אני אוהבת תפוחים</Text>
-      </View>
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        {/* סוגי הטקסט */}
+        <AppText variant="title" color={colors.primary}>בית</AppText>
+        <AppText variant="subtitle">כותרת משנה</AppText>
+        <AppText>טקסט רגיל עם מילה באנגלית: apple 🍎</AppText>
+        <AppText variant="caption">טקסט קטן ומשני</AppText>
+
+        {/* כרטיס */}
+        <Card>
+          <AppText variant="subtitle">המילה של היום</AppText>
+          <AppText>apple = תפוח</AppText>
+        </Card>
+
+        {/* כפתורים */}
+        <Button title={`כפתור ראשי (נלחץ ${presses})`} onPress={() => setPresses(presses + 1)} />
+        <Button title="כפתור משני" variant="secondary" onPress={() => setPresses(0)} />
+        <Button title="כפתור לא פעיל" disabled />
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-    padding: spacing.lg,
-    gap: spacing.md,
-  },
-  title: { fontFamily: fonts.bold, fontSize: 28, color: colors.primary, textAlign: textStart },
-  testBox: { gap: spacing.sm },
-  text: { fontFamily: fonts.regular, fontSize: 18, color: colors.text, textAlign: textStart },
+  container: { flex: 1, backgroundColor: colors.background },
+  content: { padding: spacing.lg, gap: spacing.md },
 });

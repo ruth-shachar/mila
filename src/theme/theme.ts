@@ -4,9 +4,9 @@
 import { Platform, TextStyle } from 'react-native';
 
 // יישור טקסט ל"תחילת השורה": בעברית זה ימין.
-// בטלפון 'left' מתהפך לבד לימין, ובדפדפן צריך את 'start'.
+// בטלפון 'left' מתהפך לבד לימין במצב RTL. בדפדפן הוא לא מתהפך, אז כותבים שם 'right' במפורש.
 export const textStart = Platform.select({
-  web: 'start',
+  web: 'right',
   default: 'left',
 }) as TextStyle['textAlign'];
 
