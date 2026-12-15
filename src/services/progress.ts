@@ -1,11 +1,14 @@
-import { getUnit, units } from '../content';
-import type { UnitContent } from '../content/types';
-import { todayKey, yesterdayKey } from './dates';
+import { getExercise, getLesson, getUnit, units } from '../content';
+import type { Exercise, LessonContent, UnitContent } from '../content/types';
+import { addDaysKey, todayKey, yesterdayKey } from './dates';
 
 // ---------- המידע שנשמר על הלומד/ת ----------
 
 // פעילות של יום אחד
 export type DayActivity = { exercises: number; seconds: number };
+
+// כרטיס חזרה של תרגיל אחד: באיזו "קופסה" הוא (1 = חדש/קשה, 5 = יודעים טוב) ומתי לחזור עליו
+export type ReviewCard = { box: number; due: string };
 
 export type LearnerData = {
   name: string;
@@ -17,6 +20,7 @@ export type LearnerData = {
   lastStudyDate: string | null; // היום האחרון שבו למדו
   totalExercises: number;
   activity: Record<string, DayActivity>; // פעילות לפי תאריך
+  review: Record<string, ReviewCard>; // כרטיסי חזרה לפי מזהה תרגיל
 };
 
 // לומד/ת חדש/ה, לפני מסך הפתיחה
@@ -30,6 +34,7 @@ export const newLearner: LearnerData = {
   lastStudyDate: null,
   totalExercises: 0,
   activity: {},
+  review: {},
 };
 
 // ---------- חישובים (פונקציות "טהורות": מקבלות מצב ומחזירות מצב חדש) ----------
@@ -83,11 +88,105 @@ export function recordLessonComplete(data: LearnerData, lessonId: string, second
   }
 
   return touchStreak({
-    ...data,
+    ...addLessonToReview(data, lessonId, addDaysKey(1)),
     completedLessonIds,
     currentUnitId,
     activity: { ...data.activity, [today]: { ...day, seconds: day.seconds + seconds } },
   });
+}
+
+// ---------- חזרה מרווחת (שיטת הקופסאות) ----------
+// כל תרגיל שנלמד נכנס לקופסה 1. תשובה נכונה בחזרה מעבירה אותו לקופסה הבאה,
+// והחזרה הבאה עליו תהיה אחרי יותר ימים. טעות מחזירה אותו לקופסה 1.
+// כך מתרגלים הרבה את מה שקשה, ומעט את מה שכבר יודעים.
+
+// כמה ימים מחכים לפני החזרה הבאה, לפי הקופסה (קופסה 1 = יום אחד, קופסה 5 = 16 ימים)
+const BOX_DAYS = [1, 2, 4, 8, 16];
+const MAX_BOX = BOX_DAYS.length;
+// כמה תרגילים בכל סבב חזרה
+const REVIEW_SIZE = 10;
+
+// רק תרגילים קצרים נכנסים לחזרה (דיאלוג וסיפור ארוכים מדי לסבב מהיר)
+export function isReviewable(exercise: Exercise): boolean {
+  return exercise.type !== 'dialogue' && exercise.type !== 'story';
+}
+
+// מוסיף את תרגילי השיעור לחזרה (רק כאלה שעוד לא שם)
+export function addLessonToReview(data: LearnerData, lessonId: string, due: string): LearnerData {
+  const lesson = getLesson(lessonId);
+  if (!lesson) return data;
+  const review = { ...data.review };
+  for (const exercise of lesson.exercises) {
+    if (isReviewable(exercise) && !review[exercise.id]) review[exercise.id] = { box: 1, due };
+  }
+  return { ...data, review };
+}
+
+// אחרי תשובה בתרגיל. בשיעור: טעות נכנסת לחזרה כבר היום.
+// בחזרה: נכון = קופסה הבאה, טעות = חזרה לקופסה 1 ומחר שוב.
+export function recordReviewAnswer(
+  data: LearnerData,
+  exerciseId: string,
+  correct: boolean,
+  fromReview: boolean,
+): LearnerData {
+  const exercise = getExercise(exerciseId);
+  if (!exercise || !isReviewable(exercise)) return data;
+  let card: ReviewCard | undefined;
+  if (fromReview) {
+    const box = correct ? Math.min((data.review[exerciseId]?.box ?? 1) + 1, MAX_BOX) : 1;
+    card = { box, due: addDaysKey(BOX_DAYS[box - 1]) };
+  } else if (!correct) {
+    card = { box: 1, due: todayKey() };
+  }
+  return card ? { ...data, review: { ...data.review, [exerciseId]: card } } : data;
+}
+
+// מזהי התרגילים שהגיע זמנם, הדחופים קודם (תאריך ישן יותר, ואז קופסה נמוכה יותר)
+export function dueReviewIds(data: LearnerData): string[] {
+  const today = todayKey();
+  return Object.entries(data.review)
+    .filter(([id, card]) => card.due <= today && getExercise(id))
+    .sort(([, a], [, b]) => a.due.localeCompare(b.due) || a.box - b.box)
+    .map(([id]) => id);
+}
+
+// סבב חזרה כ"שיעור" רגיל, כדי להשתמש באותו מסך שיעור
+export function buildReviewLesson(data: LearnerData): LessonContent | undefined {
+  const exercises = dueReviewIds(data)
+    .slice(0, REVIEW_SIZE)
+    .map((id) => getExercise(id))
+    .filter((e): e is Exercise => !!e);
+  if (exercises.length === 0) return undefined;
+  return { id: 'review', title: 'חזרה', subtitle: '', exercises };
+}
+
+// מספרים למסך החזרה
+export function reviewStats(data: LearnerData) {
+  const cards = Object.values(data.review);
+  // התאריך הקרוב ביותר שבו יחכה משהו (כשאין כרגע מה לחזור)
+  const nextDue = cards.map((c) => c.due).sort()[0] ?? null;
+  return {
+    total: cards.length,
+    due: dueReviewIds(data).length,
+    strong: cards.filter((c) => c.box >= 4).length, // כבר יודעים טוב
+    nextDue,
+  };
+}
+
+// אחרי סבב חזרה: מוסיפים את הזמן לפעילות היומית
+export function recordReviewComplete(data: LearnerData, seconds: number): LearnerData {
+  const today = todayKey();
+  const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
+  return touchStreak({
+    ...data,
+    activity: { ...data.activity, [today]: { ...day, seconds: day.seconds + seconds } },
+  });
+}
+
+// למי שסיים שיעורים לפני שהייתה חזרה: מכניסים אותם עכשיו (זמינים כבר היום)
+export function seedReview(data: LearnerData): LearnerData {
+  return data.completedLessonIds.reduce((d, id) => addLessonToReview(d, id, todayKey()), data);
 }
 
 // ---------- מצב השיעורים ביחידה ----------

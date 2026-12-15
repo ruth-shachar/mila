@@ -9,6 +9,7 @@ import ExerciseView from '../components/exercises/ExerciseView';
 import LessonTipView from '../components/LessonTipView';
 import { getLesson, getUnit } from '../content';
 import { useLearner } from '../state/LearnerContext';
+import { buildReviewLesson } from '../services/progress';
 import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
@@ -18,7 +19,12 @@ export default function LessonScreen() {
   const navigation = useNavigation();
   // route.params = הפרטים שמסך הבית שלח כשפתח את השיעור (כאן: lessonId)
   const route = useRoute<RouteProp<RootStackParamList, 'Lesson'>>();
-  const lesson = getLesson(route.params.lessonId);
+  const learner = useLearner();
+  // סבב חזרה: בונים "שיעור" מהתרגילים שהגיע זמנם. פעם אחת בלבד, כשהמסך נפתח,
+  // כדי שהרשימה לא תשתנה תוך כדי תשובות.
+  const isReview = 'review' in route.params;
+  const [reviewLesson] = useState(() => (isReview ? buildReviewLesson(learner) : undefined));
+  const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : reviewLesson;
 
   // index = באיזה תרגיל אנחנו (מתחיל מ-0)
   // answer = מה התרגיל דיווח: true = נכון, false = לא נכון, null = עוד לא ענו
@@ -34,10 +40,22 @@ export default function LessonScreen() {
   const [unitFinished, setUnitFinished] = useState(false);
   // מתי התחיל השיעור, כדי לחשב כמה זמן למדו
   const [startedAt, setStartedAt] = useState(() => Date.now());
-  const learner = useLearner();
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
+  if (!lesson && isReview) {
+    return (
+      <Screen scroll={false} contentStyle={styles.finish}>
+        <AppText style={styles.finishEmoji}>🌿</AppText>
+        <AppText variant="title" color={colors.primary} style={styles.center}>
+          אין כרגע מה לחזור
+        </AppText>
+        <View style={styles.finishButtons}>
+          <Button title="חזרה" onPress={() => navigation.goBack()} />
+        </View>
+      </Screen>
+    );
+  }
   if (!lesson) {
     return (
       <Screen scroll={false} contentStyle={styles.finish}>
@@ -74,7 +92,7 @@ export default function LessonScreen() {
       <Screen scroll={false} contentStyle={styles.finish}>
         <AppText style={styles.finishEmoji}>🎉</AppText>
         <AppText variant="title" color={colors.primary} style={styles.center}>
-          סיימת את השיעור!
+          {isReview ? 'סיימת את החזרה!' : 'סיימת את השיעור!'}
         </AppText>
         <AppText variant="subtitle" style={styles.center}>
           {correctCount} מתוך {total} תשובות נכונות
@@ -88,8 +106,8 @@ export default function LessonScreen() {
           </AppText>
         )}
         <View style={styles.finishButtons}>
-          <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
-          <Button title="לתרגל שוב" variant="secondary" onPress={restart} />
+          <Button title={isReview ? 'סגירה' : 'לחזרה לבית'} onPress={() => navigation.goBack()} />
+          {!isReview && <Button title="לתרגל שוב" variant="secondary" onPress={restart} />}
         </View>
       </Screen>
     );
@@ -114,12 +132,15 @@ export default function LessonScreen() {
   function check() {
     setChecked(true);
     if (isCorrect) setCorrectCount(correctCount + 1);
-    learner.exerciseChecked(); // נספר ליעד היומי ולרצף
+    // נספר ליעד היומי ולרצף, ומעדכן את כרטיס החזרה של התרגיל
+    learner.exerciseChecked(exercise.id, isCorrect, isReview);
   }
 
   // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
   function next() {
-    if (lesson && index + 1 === total) {
+    if (isReview && index + 1 === total) {
+      learner.reviewCompleted(Math.round((Date.now() - startedAt) / 1000));
+    } else if (lesson && index + 1 === total) {
       // האם השיעור הזה סוגר את היחידה הנוכחית? (כל שאר השיעורים בה כבר הושלמו)
       const unit = getUnit(learner.currentUnitId);
       const closesUnit =
@@ -187,7 +208,10 @@ export default function LessonScreen() {
 
         {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
         {checked ? (
-          <Button title={index + 1 === total ? 'לסיום השיעור' : 'המשך'} onPress={next} />
+          <Button
+            title={index + 1 === total ? (isReview ? 'לסיום החזרה' : 'לסיום השיעור') : 'המשך'}
+            onPress={next}
+          />
         ) : (
           <Button title="בדיקה" disabled={answer === null} onPress={check} />
         )}

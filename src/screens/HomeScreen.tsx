@@ -7,7 +7,7 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
 import { getUnit, units } from '../content';
-import { currentStreak, doneToday, getLessonStatuses } from '../services/progress';
+import { currentStreak, doneToday, getLessonStatuses, reviewStats } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -27,6 +27,7 @@ export default function HomeScreen() {
   const streakDays = currentStreak(learner);
   const exercisesToday = doneToday(learner);
   const goalReached = exercisesToday >= dailyGoal;
+  const reviewDue = reviewStats(learner).due;
 
   // היחידה הנוכחית מתוך ספריית התוכן (אם המזהה לא נמצא, לוקחים את הראשונה)
   const unit = getUnit(currentUnitId) ?? units[0];
@@ -70,6 +71,19 @@ export default function HomeScreen() {
 
         {/* פותח את השיעור הנוכחי במסך מלא */}
         <Button title="המשך ללמוד" onPress={() => openLesson(currentLesson?.id)} />
+
+        {/* תזכורת לחזרה, רק כשיש תרגילים שהגיע זמנם */}
+        {reviewDue > 0 && (
+          <Card>
+            <AppText variant="subtitle">🧠 {reviewDue} תרגילים מחכים לחזרה</AppText>
+            <AppText variant="caption">כמה דקות של חזרה עכשיו ישמרו את מה שלמדת בזיכרון.</AppText>
+            <Button
+              title="לחזרה"
+              variant="secondary"
+              onPress={() => navigation.navigate('Lesson', { review: true })}
+            />
+          </Card>
+        )}
 
         {/* היחידה הנוכחית ורשימת השיעורים שלה */}
         <View style={styles.unit}>

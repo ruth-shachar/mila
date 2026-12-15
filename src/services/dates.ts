@@ -30,3 +30,10 @@ export function thisWeekKeys(): string[] {
     return toKey(d);
   });
 }
+
+// התאריך בעוד n ימים (n=0 הוא היום)
+export function addDaysKey(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return toKey(d);
+}

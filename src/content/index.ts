@@ -1,4 +1,4 @@
-import type { Level, LessonContent, UnitContent } from './types';
+import type { Exercise, Level, LessonContent, UnitContent } from './types';
 import { unit as a1u1 } from './units/a1-u1';
 import { unit as a2u1 } from './units/a2-u1';
 import { unit as b1u1 } from './units/b1-u1';
@@ -23,6 +23,17 @@ export function getLesson(id: string): LessonContent | undefined {
   for (const unit of units) {
     const lesson = unit.lessons.find((l) => l.id === id);
     if (lesson) return lesson;
+  }
+  return undefined;
+}
+
+// מחזיר תרגיל לפי המזהה שלו, מכל השיעורים (משמש את מסך החזרה)
+export function getExercise(id: string): Exercise | undefined {
+  for (const unit of units) {
+    for (const lesson of unit.lessons) {
+      const exercise = lesson.exercises.find((e) => e.id === id);
+      if (exercise) return exercise;
+    }
   }
   return undefined;
 }

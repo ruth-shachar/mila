@@ -4,6 +4,9 @@ import {
   newLearner,
   recordExercise,
   recordLessonComplete,
+  recordReviewAnswer,
+  recordReviewComplete,
+  seedReview,
 } from '../services/progress';
 import { clearSaved, loadSaved, save } from '../services/storage';
 
@@ -12,8 +15,10 @@ import { clearSaved, loadSaved, save } from '../services/storage';
 type Learner = LearnerData & {
   setCurrentUnitId: (id: string) => void;
   finishOnboarding: (name: string, unitId: string) => void;
-  exerciseChecked: () => void;
+  // fromReview = התרגיל נבדק בסבב חזרה (ולא בשיעור)
+  exerciseChecked: (exerciseId: string, correct: boolean, fromReview: boolean) => void;
   lessonCompleted: (lessonId: string, seconds: number) => void;
+  reviewCompleted: (seconds: number) => void;
   resetProgress: () => void;
 };
 
@@ -28,7 +33,8 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
   // ...newLearner קודם: אם נוסיף בעתיד שדה חדש, נתונים ישנים יקבלו ערך ברירת מחדל.
   useEffect(() => {
     loadSaved<LearnerData>().then((saved) => {
-      if (saved) setData({ ...newLearner, ...saved });
+      // seedReview: שיעורים שהושלמו לפני שהייתה חזרה נכנסים לחזרה
+      if (saved) setData(seedReview({ ...newLearner, ...saved }));
       setLoaded(true);
     });
   }, []);
@@ -46,8 +52,10 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     setCurrentUnitId: (id) => setData((d) => ({ ...d, currentUnitId: id })),
     finishOnboarding: (name, unitId) =>
       setData((d) => ({ ...d, name: name.trim(), currentUnitId: unitId, onboarded: true })),
-    exerciseChecked: () => setData((d) => recordExercise(d)),
+    exerciseChecked: (exerciseId, correct, fromReview) =>
+      setData((d) => recordReviewAnswer(recordExercise(d), exerciseId, correct, fromReview)),
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
+    reviewCompleted: (seconds) => setData((d) => recordReviewComplete(d, seconds)),
     resetProgress: () => {
       clearSaved();
       setData(newLearner);
