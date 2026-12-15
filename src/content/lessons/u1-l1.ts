@@ -8,7 +8,11 @@ export const lesson: LessonContent = {
   subtitle: 'Hello, Hi, Goodbye, Thank you',
   tip: {
     title: 'Hello או Hi?',
-    body: 'שתיהן אומרות "שלום". Hi קלילה יותר, בין חברים. Good morning אומרים עד הצהריים, ו-Goodbye (או Bye) כשנפרדים.',
+    points: [
+      { text: 'שתי המילים אומרות "שלום". Hi קלילה יותר, ומתאימה לחברים.', example: 'Hi, Sam!' },
+      { text: 'בבוקר, עד הצהריים, אומרים:', example: 'Good morning!' },
+      { text: 'כשנפרדים אומרים:', example: 'Goodbye! / Bye!' },
+    ],
     examples: [
       { en: 'Hello!', he: 'שלום!' },
       { en: 'Hi, Sam!', he: 'היי, סאם!' },

@@ -9,6 +9,7 @@ import LessonItem from '../components/LessonItem';
 import { sampleUser } from '../data/sampleUser';
 import { getUnit, units } from '../content';
 import { getLessonStatuses } from '../services/progress';
+import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
 // ברכה לפי השעה ביום
@@ -21,7 +22,9 @@ function getGreeting() {
 
 // מסך הבית: ברכה, רצף ימים, יעד יומי וכפתור להמשך הלמידה.
 export default function HomeScreen() {
-  const { name, streakDays, dailyGoal, doneToday, currentUnitId, completedLessonIds } = sampleUser;
+  const { name, streakDays, dailyGoal, doneToday } = sampleUser;
+  // היחידה הנוכחית וההתקדמות מגיעות מהזיכרון המשותף (מבחן המיון יכול לשנות אותן)
+  const { currentUnitId, completedLessonIds } = useLearner();
   const goalReached = doneToday >= dailyGoal;
 
   // היחידה הנוכחית מתוך ספריית התוכן (אם המזהה לא נמצא, לוקחים את הראשונה)
@@ -88,6 +91,19 @@ export default function HomeScreen() {
             />
           ))}
         </View>
+
+        {/* מבחן מיון: למי שיודע כבר קצת אנגלית */}
+        <Card>
+          <AppText variant="subtitle">🧭 לא בטוח/ה ברמה?</AppText>
+          <AppText variant="caption">
+            מבחן קצר של 12 שאלות יתאים לך את הרמה: A1, A2 או B1.
+          </AppText>
+          <Button
+            title="למבחן המיון"
+            variant="secondary"
+            onPress={() => navigation.navigate('Placement')}
+          />
+        </Card>
       </Screen>
   );
 }

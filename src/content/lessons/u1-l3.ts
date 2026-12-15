@@ -8,7 +8,11 @@ export const lesson: LessonContent = {
   subtitle: 'one to ten, How old are you?',
   tip: {
     title: 'בן/בת כמה את/ה?',
-    body: 'באנגלית שואלים How old are you? ("כמה זקן את/ה?"). עונים I\'m ועוד מספר. אפשר להוסיף years old בסוף, אבל לא חייבים.',
+    points: [
+      { text: 'כדי לשאול בן/בת כמה מישהו, אומרים (מילולית: "כמה זקן את/ה?"):', example: 'How old are you?' },
+      { text: "עונים עם I'm ומספר:", example: "I'm ten." },
+      { text: 'אפשר להוסיף years old בסוף, אבל לא חייבים:', example: "I'm ten years old." },
+    ],
     examples: [
       { en: 'How old are you?', he: 'בן/בת כמה את/ה?' },
       { en: "I'm ten years old.", he: 'אני בן/בת עשר.' },

@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import LessonScreen from '../screens/LessonScreen';
+import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ReviewScreen from '../screens/ReviewScreen';
 import { colors, fonts } from '../theme/theme';
@@ -53,6 +54,11 @@ export default function RootNavigator() {
       <Stack.Screen
         name="Lesson"
         component={LessonScreen}
+        options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+      />
+      <Stack.Screen
+        name="Placement"
+        component={PlacementScreen}
         options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
       />
     </Stack.Navigator>

@@ -8,7 +8,10 @@ export const lesson: LessonContent = {
   subtitle: 'red, blue, green… a red car',
   tip: {
     title: 'הצבע בא קודם',
-    body: 'באנגלית הצבע בא לפני הדבר: a red car = מכונית אדומה. הפוך מעברית! אבל אחרי is הצבע בא בסוף, כמו בעברית: The car is red.',
+    points: [
+      { text: 'באנגלית הצבע בא לפני הדבר, הפוך מעברית. "מכונית אדומה" זה:', example: 'a red car' },
+      { text: 'אבל אחרי is הצבע בא בסוף, בדיוק כמו בעברית. "המכונית אדומה" זה:', example: 'The car is red.' },
+    ],
     examples: [
       { en: 'a red car', he: 'מכונית אדומה' },
       { en: 'a black cat', he: 'חתול שחור' },

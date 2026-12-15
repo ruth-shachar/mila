@@ -86,11 +86,18 @@ export type StoryExercise = {
   questions: StoryQuestion[];
 };
 
+// נקודה אחת בטיפ: משפט קצר בעברית, ודוגמה באנגלית בשורה נפרדת מתחתיו.
+// כך לא מערבבים עברית ואנגלית בפסקה אחת ארוכה, וקל לקרוא.
+export type TipPoint = {
+  text: string; // ההסבר בעברית (מילה או שתיים באנגלית זה בסדר)
+  example?: string; // דוגמה באנגלית (לא חובה)
+};
+
 // טיפ קצר שמופיע בתחילת שיעור, לפני התרגילים
 export type LessonTip = {
   title: string;
-  body: string; // ההסבר בעברית
-  examples?: { en: string; he: string }[];
+  points: TipPoint[]; // 2–4 נקודות קצרות
+  examples?: { en: string; he: string }[]; // משפטים לדוגמה עם תרגום והשמעה
 };
 
 // כל סוגי התרגילים שהמנוע מכיר.

@@ -11,9 +11,6 @@ export const sampleUser = {
   completedLessonIds: ['u1-l1', 'u1-l2', 'u1-l3', 'u1-l4'], // השיעורים שכבר סיימה
 
   // פרופיל
-  level: 'A1', // הרמה הנוכחית (לפי הסולם האירופי: A1 הכי בסיסי, C2 הכי מתקדם)
-  levelName: 'מתחילים',
-  nextLevel: 'A2',
   levelProgress: 0.65, // כמה מהדרך לרמה הבאה (0 עד 1)
   wordsLearned: 184,
   lessonsDone: 12,

@@ -9,6 +9,7 @@ import {
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { setupRTL } from './src/setup/rtl';
 import RootNavigator from './src/navigation/RootNavigator';
+import { LearnerProvider } from './src/state/LearnerContext';
 
 // מפעילים כיוון ימין-לשמאל לפני שמשהו מוצג
 setupRTL();
@@ -21,11 +22,14 @@ export default function App() {
   return (
     // SafeAreaProvider יודע איפה החריץ והפס של הטלפון, כדי שהתוכן לא יוסתר
     <SafeAreaProvider>
-      <NavigationContainer direction="rtl">
-        {/* כל המסכים והמעברים ביניהם מוגדרים ב-RootNavigator */}
-        <RootNavigator />
-        <StatusBar style="dark" />
-      </NavigationContainer>
+      {/* LearnerProvider: המידע על ההתקדמות, משותף לכל המסכים */}
+      <LearnerProvider>
+        <NavigationContainer direction="rtl">
+          {/* כל המסכים והמעברים ביניהם מוגדרים ב-RootNavigator */}
+          <RootNavigator />
+          <StatusBar style="dark" />
+        </NavigationContainer>
+      </LearnerProvider>
     </SafeAreaProvider>
   );
 }

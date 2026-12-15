@@ -5,6 +5,9 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import WeeklyChart from '../components/WeeklyChart';
 import { sampleUser } from '../data/sampleUser';
+import { getUnit, units } from '../content';
+import { levelInfo } from '../content/levels';
+import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
 // כרטיס קטן של נתון אחד: אייקון, מספר ותיאור
@@ -21,6 +24,10 @@ function Stat({ icon, value, label }: { icon: string; value: number; label: stri
 // מסך הפרופיל: רמה, התקדמות, נתונים וגרף שבועי.
 export default function ProfileScreen() {
   const u = sampleUser;
+  // הרמה נקבעת לפי היחידה הנוכחית (שמבחן המיון יכול לשנות)
+  const { currentUnitId } = useLearner();
+  const level = (getUnit(currentUnitId) ?? units[0]).level;
+  const info = levelInfo[level];
   const weekTotal = u.weeklyMinutes.reduce((sum, m) => sum + m, 0);
 
   return (
@@ -31,12 +38,12 @@ export default function ProfileScreen() {
         <Card>
           <View style={styles.levelRow}>
             <View style={styles.levelBadge}>
-              <AppText variant="subtitle" color={colors.onPrimary}>{u.level}</AppText>
+              <AppText variant="subtitle" color={colors.onPrimary}>{level}</AppText>
             </View>
             <View style={styles.levelText}>
-              <AppText variant="subtitle">רמה {u.level} · {u.levelName}</AppText>
+              <AppText variant="subtitle">רמה {level} · {info.name}</AppText>
               <AppText variant="caption">
-                {Math.round(u.levelProgress * 100)}% מהדרך לרמה {u.nextLevel}
+                {Math.round(u.levelProgress * 100)}% מהדרך לרמה {info.next}
               </AppText>
             </View>
           </View>

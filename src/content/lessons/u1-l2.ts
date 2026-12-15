@@ -8,7 +8,11 @@ export const lesson: LessonContent = {
   subtitle: "My name is, I'm, Where are you from?",
   tip: {
     title: "I am = I'm",
-    body: "בשיחה רגילה באנגלית מקצרים מילים. במקום I am אומרים I'm, והגרש (') מסמן שאות נעלמה. ועוד דבר חשוב: בעברית אומרים \"אני נועה\", אבל באנגלית חייבים את am: I am Noa.",
+    points: [
+      { text: 'בעברית אומרים "אני נועה". באנגלית חייבים להוסיף את המילה am:', example: 'I am Noa.' },
+      { text: "בשיחה רגילה מקצרים: I am הופך ל-I'm. הגרש (') מסמן שאות נעלמה.", example: "I'm Noa." },
+      { text: 'אותו דבר קורה עם What is:', example: "What's your name?" },
+    ],
     examples: [
       { en: "I'm Noa.", he: 'אני נועה.' },
       { en: "I'm from Israel.", he: 'אני מישראל.' },

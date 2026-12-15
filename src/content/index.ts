@@ -1,14 +1,21 @@
-import type { LessonContent, UnitContent } from './types';
+import type { Level, LessonContent, UnitContent } from './types';
 import { unit as a1u1 } from './units/a1-u1';
+import { unit as a2u1 } from './units/a2-u1';
+import { unit as b1u1 } from './units/b1-u1';
 
 // "ספרייה" של כל התוכן: רמות ← יחידות ← שיעורים ← תרגילים.
-// יחידה חדשה = קובץ חדש בתיקייה units + שורה אחת כאן.
+// יחידה חדשה = קובץ חדש בתיקייה units + שורה אחת כאן (לפי הסדר).
 // שיעור חדש = קובץ חדש בתיקייה lessons + להוסיף אותו לקובץ היחידה שלו.
-export const units: UnitContent[] = [a1u1];
+export const units: UnitContent[] = [a1u1, a2u1, b1u1];
 
 // מחזיר יחידה לפי המזהה שלה
 export function getUnit(id: string): UnitContent | undefined {
   return units.find((u) => u.id === id);
+}
+
+// היחידה הראשונה ברמה מסוימת (לשם מגיעים אחרי מבחן המיון)
+export function getFirstUnitOfLevel(level: Level): UnitContent {
+  return units.find((u) => u.level === level) ?? units[0];
 }
 
 // מחזיר שיעור לפי המזהה שלו, מכל היחידות, או undefined אם עוד לא כתבנו אותו.

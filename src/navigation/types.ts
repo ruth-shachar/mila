@@ -11,6 +11,7 @@ export type TabParamList = {
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList>;
   Lesson: { lessonId: string }; // איזה שיעור לפתוח
+  Placement: undefined; // מבחן המיון
 };
 
 // כך TypeScript יודע אילו מסכים קיימים, ויתריע אם ננווט למסך שלא קיים.
