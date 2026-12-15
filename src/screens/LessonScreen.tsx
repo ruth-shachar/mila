@@ -7,7 +7,7 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
 import { getLesson } from '../content';
-import { getAnswerText } from '../content/types';
+import { getAnswerText, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -135,9 +135,7 @@ export default function LessonScreen() {
             <AppText variant="subtitle">{isCorrect ? 'כל הכבוד! 🎉' : 'כמעט! 💪'}</AppText>
             <AppText>
               {isCorrect
-                ? exercise.type === 'choice'
-                  ? `${exercise.word} = ${answerText}`
-                  : answerText
+                ? `${getQuestionText(exercise)} = ${answerText}`
                 : `התשובה הנכונה: ${answerText}`}
             </AppText>
           </View>

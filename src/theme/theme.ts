@@ -1,7 +1,7 @@
 // קובץ העיצוב המרכזי של Mila.
 // כל המסכים לוקחים מכאן צבעים, גדלים ופונטים, כך ששינוי כאן משנה את כל האפליקציה.
 
-import { Platform, TextStyle } from 'react-native';
+import { I18nManager, Platform, TextStyle, ViewStyle } from 'react-native';
 
 // יישור טקסט ל"תחילת השורה": בעברית זה ימין.
 // בטלפון 'left' מתהפך לבד לימין במצב RTL. בדפדפן הוא לא מתהפך, אז כותבים שם 'right' במפורש.
@@ -9,6 +9,12 @@ export const textStart = Platform.select({
   web: 'right',
   default: 'left',
 }) as TextStyle['textAlign'];
+
+// שורה שמסודרת משמאל לימין (לאנגלית), גם כשכל האפליקציה בעברית.
+// במצב RTL 'row' מתחיל מימין, אז "הופכים" אותו עם 'row-reverse'.
+// בדפדפן הדף תמיד RTL (ראו setup/rtl.ts), בטלפון בודקים את I18nManager.
+export const ltrRow: ViewStyle['flexDirection'] =
+  Platform.OS === 'web' || I18nManager.isRTL ? 'row-reverse' : 'row';
 
 export const colors = {
   primary: '#0F766E', // טורקיז עמוק: כפתורים ראשיים, כותרות

@@ -37,5 +37,13 @@ export const lesson: LessonContent = {
       options: ['מי אתה?', 'מאיפה אתה?', 'בן כמה אתה?', 'מה שלומך?'],
       correctIndex: 3,
     },
+    {
+      type: 'order',
+      id: 'u1-l2-e5',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'קוראים לי דנה',
+      answer: ['My', 'name', 'is', 'Dana'],
+      extras: ['am'],
+    },
   ],
 };

@@ -11,9 +11,29 @@ export type ChoiceExercise = {
   correctIndex: number; // המיקום של התשובה הנכונה ברשימה (מתחיל מ-0)
 };
 
+// תרגיל בניית משפט: משפט בעברית, ובונים אותו באנגלית ממילים מעורבבות.
+export type OrderExercise = {
+  type: 'order';
+  id: string;
+  prompt: string; // ההוראה, למשל "בנו את המשפט באנגלית"
+  sentence: string; // המשפט בעברית
+  answer: string[]; // המילים באנגלית, בסדר הנכון
+  extras?: string[]; // מילים "מבלבלות" שלא שייכות למשפט (לא חובה)
+};
+
 // כל סוגי התרגילים שהמנוע מכיר.
 // סוג חדש = טיפוס חדש למעלה + להוסיף אותו כאן עם | ("או").
-export type Exercise = ChoiceExercise;
+export type Exercise = ChoiceExercise | OrderExercise;
+
+// מה שואלים בתרגיל (המילה או המשפט), להצגה במשוב.
+export function getQuestionText(exercise: Exercise): string {
+  switch (exercise.type) {
+    case 'choice':
+      return exercise.word;
+    case 'order':
+      return exercise.sentence;
+  }
+}
 
 // שיעור = שם + רשימת תרגילים שעוברים עליהם לפי הסדר.
 export type LessonContent = {
@@ -27,5 +47,7 @@ export function getAnswerText(exercise: Exercise): string {
   switch (exercise.type) {
     case 'choice':
       return exercise.options[exercise.correctIndex];
+    case 'order':
+      return exercise.answer.join(' ');
   }
 }
