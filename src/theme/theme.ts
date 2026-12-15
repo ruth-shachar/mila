@@ -16,6 +16,13 @@ export const textStart = Platform.select({
 export const ltrRow: ViewStyle['flexDirection'] =
   Platform.OS === 'web' || I18nManager.isRTL ? 'row-reverse' : 'row';
 
+// טקסט באנגלית: מיושר לשמאל, וגם סימני פיסוק (נקודה, סימן שאלה) נשארים בסוף המשפט.
+// בטלפון במצב RTL 'right' מתהפך לשמאל, לכן כותבים שם 'right'.
+export const englishText: TextStyle = {
+  textAlign: Platform.OS === 'web' || !I18nManager.isRTL ? 'left' : 'right',
+  writingDirection: 'ltr',
+};
+
 export const colors = {
   primary: '#0F766E', // טורקיז עמוק: כפתורים ראשיים, כותרות
   primarySoft: '#CCFBF1', // טורקיז רך: רקעים של כרטיסים מודגשים

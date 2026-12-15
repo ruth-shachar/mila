@@ -39,9 +39,34 @@ export type MatchExercise = {
   pairs: { en: string; he: string }[]; // הזוגות הנכונים (מומלץ 3–5)
 };
 
+// תרגיל השלמת משפט: משפט באנגלית עם מקום ריק (___), ובוחרים מה חסר.
+export type FillExercise = {
+  type: 'fill';
+  id: string;
+  prompt: string; // ההוראה, למשל "השלימו את המשפט"
+  sentence: string; // המשפט באנגלית, עם ___ במקום החסר. למשל "I ___ from Israel."
+  translation?: string; // תרגום לעברית, כרמז (לא חובה)
+  options: string[]; // המילים לבחירה
+  correctIndex: number; // המיקום של התשובה הנכונה ברשימה (מתחיל מ-0)
+  explanation?: string; // הסבר קצר בעברית שמופיע אחרי הבדיקה
+};
+
+// הסימן למקום הריק במשפט
+export const BLANK = '___';
+
 // כל סוגי התרגילים שהמנוע מכיר.
 // סוג חדש = טיפוס חדש למעלה + להוסיף אותו כאן עם | ("או").
-export type Exercise = ChoiceExercise | OrderExercise | ListenExercise | MatchExercise;
+export type Exercise =
+  | ChoiceExercise
+  | OrderExercise
+  | ListenExercise
+  | MatchExercise
+  | FillExercise;
+
+// הסבר שמופיע אחרי הבדיקה, אם יש לתרגיל כזה
+export function getExplanation(exercise: Exercise): string | undefined {
+  return exercise.type === 'fill' ? exercise.explanation : undefined;
+}
 
 // כל הזוגות כטקסט אחד, למשל "Hello = שלום · Goodbye = להתראות"
 const pairsText = (exercise: MatchExercise) =>
@@ -58,6 +83,9 @@ export function getQuestionText(exercise: Exercise): string {
       return exercise.audio;
     case 'match':
       return pairsText(exercise);
+    case 'fill':
+      // השאלה זהה לתשובה, כדי שהמשוב יציג רק את המשפט המלא (ולא "x = x")
+      return getAnswerText(exercise);
   }
 }
 
@@ -93,5 +121,8 @@ export function getAnswerText(exercise: Exercise): string {
       return exercise.options[exercise.correctIndex];
     case 'match':
       return pairsText(exercise);
+    case 'fill':
+      // המשפט המלא, עם התשובה הנכונה במקום הריק
+      return exercise.sentence.replace(BLANK, exercise.options[exercise.correctIndex]);
   }
 }

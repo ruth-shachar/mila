@@ -7,7 +7,7 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
 import { getLesson } from '../content';
-import { getAnswerText, getQuestionText } from '../content/types';
+import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -84,6 +84,7 @@ export default function LessonScreen() {
   const isCorrect = answer === true;
   const answerText = getAnswerText(exercise);
   const questionText = getQuestionText(exercise);
+  const explanation = getExplanation(exercise);
 
   function check() {
     setChecked(true);
@@ -142,6 +143,8 @@ export default function LessonScreen() {
                   : `${questionText} = ${answerText}`
                 : `התשובה הנכונה: ${answerText}`}
             </AppText>
+            {/* הסבר קצר (אם יש לתרגיל), גם בתשובה נכונה וגם בטעות */}
+            {explanation && <AppText variant="caption" color={colors.text}>💡 {explanation}</AppText>}
           </View>
         )}
 
