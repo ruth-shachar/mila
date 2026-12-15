@@ -1,21 +1,7 @@
-// תרגיל בחירה: שאלה, כמה תשובות, ואיזו מהן נכונה.
-export type ChoiceExercise = {
-  id: string;
-  prompt: string; // ההוראה, למשל "איך אומרים באנגלית?"
-  word: string; // המילה שמתרגמים
-  options: string[]; // התשובות לבחירה
-  correctIndex: number; // המיקום של התשובה הנכונה ברשימה (מתחיל מ-0)
-};
+import type { LessonContent } from '../types';
 
-// שיעור = שם + רשימת תרגילים שעוברים עליהם לפי הסדר.
-export type LessonContent = {
-  id: string;
-  title: string;
-  exercises: ChoiceExercise[];
-};
-
-// שיעור דוגמה, עד שיהיה לנו מנוע שיעורים (שלב 2).
-export const sampleLesson: LessonContent = {
+// יחידה 1, שיעור 1: שלום!
+export const lesson: LessonContent = {
   id: 'u1-l1',
   title: 'שלום!',
   exercises: [

@@ -1,21 +1,21 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Screen from '../components/Screen';
 import Button from '../components/Button';
 import ChoiceOption, { ChoiceState } from '../components/ChoiceOption';
 import ProgressBar from '../components/ProgressBar';
-import { sampleLesson } from '../data/sampleLesson';
+import { getLesson } from '../content';
+import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
 // מסך השיעור: עוברים על התרגילים אחד אחרי השני, ובסוף מסך סיום.
 export default function LessonScreen() {
   const navigation = useNavigation();
-  // בינתיים יש רק שיעור דוגמה אחד, אז כל שיעור פותח אותו.
-  // בשלב 2 נטען את השיעור לפי route.params.lessonId.
-  const lesson = sampleLesson;
-  const total = lesson.exercises.length;
+  // route.params = הפרטים שמסך הבית שלח כשפתח את השיעור (כאן: lessonId)
+  const route = useRoute<RouteProp<RootStackParamList, 'Lesson'>>();
+  const lesson = getLesson(route.params.lessonId);
 
   // index = באיזה תרגיל אנחנו (מתחיל מ-0)
   // selected = איזו תשובה נבחרה (null = עוד לא נבחרה)
@@ -26,6 +26,26 @@ export default function LessonScreen() {
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
 
+  // ---------- שיעור שעוד לא כתבנו ----------
+  // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
+  if (!lesson) {
+    return (
+      <Screen scroll={false} contentStyle={styles.finish}>
+        <AppText style={styles.finishEmoji}>🛠️</AppText>
+        <AppText variant="title" color={colors.primary} style={styles.center}>
+          השיעור הזה בדרך
+        </AppText>
+        <AppText variant="caption" style={styles.center}>
+          אנחנו עדיין כותבים אותו. בינתיים אפשר לתרגל שיעור אחר.
+        </AppText>
+        <View style={styles.finishButtons}>
+          <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
+        </View>
+      </Screen>
+    );
+  }
+
+  const total = lesson.exercises.length;
   const finished = index >= total;
 
   // מתחילים את השיעור מההתחלה

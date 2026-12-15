@@ -16,6 +16,8 @@ export type RootStackParamList = {
 // כך TypeScript יודע אילו מסכים קיימים, ויתריע אם ננווט למסך שלא קיים.
 declare global {
   namespace ReactNavigation {
+    // זו הדרך הרשמית של React Navigation, אז משתיקים כאן את האזהרה של הבודק
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
     interface RootParamList extends RootStackParamList {}
   }
 }

@@ -12,7 +12,11 @@ const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 // אייקון פשוט מאימוג'י. בהמשך אפשר להחליף לאייקונים מעוצבים.
-const tabIcon = (emoji: string) => () => <Text style={{ fontSize: 20 }}>{emoji}</Text>;
+function tabIcon(emoji: string) {
+  return function TabIcon() {
+    return <Text style={{ fontSize: 20 }}>{emoji}</Text>;
+  };
+}
 
 // הסרגל התחתון עם הלשוניות
 function Tabs() {
