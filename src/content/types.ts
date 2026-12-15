@@ -54,6 +54,45 @@ export type FillExercise = {
 // הסימן למקום הריק במשפט
 export const BLANK = '___';
 
+// שורה בדיאלוג: או שמישהו אחר אומר משהו, או שהלומד/ת בוחר/ת מה לענות.
+export type DialogueLine =
+  | { kind: 'say'; speaker: string; text: string; translation?: string }
+  | { kind: 'choose'; options: string[]; correctIndex: number };
+
+// תרגיל דיאלוג: שיחה קצרה בבועות, ובכל פעם שמגיע תורך בוחרים תשובה.
+export type DialogueExercise = {
+  type: 'dialogue';
+  id: string;
+  prompt: string; // ההוראה, למשל "בחרו מה לענות"
+  scene?: string; // איפה השיחה מתרחשת, למשל "☕ בבית קפה"
+  lines: DialogueLine[];
+};
+
+// שאלת הבנה על סיפור
+export type StoryQuestion = {
+  question: string; // השאלה (בעברית)
+  options: string[];
+  correctIndex: number;
+};
+
+// תרגיל סיפור קצר: קטע באנגלית (אפשר גם לשמוע), ואחריו שאלות הבנה.
+export type StoryExercise = {
+  type: 'story';
+  id: string;
+  prompt: string; // ההוראה, למשל "קראו או הקשיבו, וענו על השאלות"
+  title: string; // כותרת הסיפור
+  text: string; // הסיפור באנגלית
+  translation?: string; // תרגום לעברית (מוסתר עד שלוחצים)
+  questions: StoryQuestion[];
+};
+
+// טיפ קצר שמופיע בתחילת שיעור, לפני התרגילים
+export type LessonTip = {
+  title: string;
+  body: string; // ההסבר בעברית
+  examples?: { en: string; he: string }[];
+};
+
 // כל סוגי התרגילים שהמנוע מכיר.
 // סוג חדש = טיפוס חדש למעלה + להוסיף אותו כאן עם | ("או").
 export type Exercise =
@@ -61,7 +100,18 @@ export type Exercise =
   | OrderExercise
   | ListenExercise
   | MatchExercise
-  | FillExercise;
+  | FillExercise
+  | DialogueExercise
+  | StoryExercise;
+
+// התשובות הנכונות של הדיאלוג או של שאלות הסיפור, מחוברות בנקודה
+const dialogueAnswers = (exercise: DialogueExercise) =>
+  exercise.lines
+    .map((line) => (line.kind === 'choose' ? line.options[line.correctIndex] : null))
+    .filter((text) => text !== null)
+    .join(' · ');
+const storyAnswers = (exercise: StoryExercise) =>
+  exercise.questions.map((q) => q.options[q.correctIndex]).join(' · ');
 
 // הסבר שמופיע אחרי הבדיקה, אם יש לתרגיל כזה
 export function getExplanation(exercise: Exercise): string | undefined {
@@ -86,6 +136,9 @@ export function getQuestionText(exercise: Exercise): string {
     case 'fill':
       // השאלה זהה לתשובה, כדי שהמשוב יציג רק את המשפט המלא (ולא "x = x")
       return getAnswerText(exercise);
+    case 'dialogue':
+    case 'story':
+      return getAnswerText(exercise);
   }
 }
 
@@ -94,6 +147,7 @@ export type LessonContent = {
   id: string;
   title: string;
   subtitle: string; // מה לומדים בשיעור, מוצג ברשימת השיעורים
+  tip?: LessonTip; // הסבר קצר לפני התרגילים (לא חובה)
   exercises: Exercise[];
 };
 
@@ -124,5 +178,9 @@ export function getAnswerText(exercise: Exercise): string {
     case 'fill':
       // המשפט המלא, עם התשובה הנכונה במקום הריק
       return exercise.sentence.replace(BLANK, exercise.options[exercise.correctIndex]);
+    case 'dialogue':
+      return dialogueAnswers(exercise);
+    case 'story':
+      return storyAnswers(exercise);
   }
 }

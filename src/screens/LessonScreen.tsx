@@ -6,6 +6,7 @@ import Screen from '../components/Screen';
 import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
+import LessonTipView from '../components/LessonTipView';
 import { getLesson } from '../content';
 import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
@@ -26,6 +27,8 @@ export default function LessonScreen() {
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  // showTip = האם להציג את כרטיס הטיפ (רק אם לשיעור יש טיפ, ורק בהתחלה)
+  const [showTip, setShowTip] = useState(true);
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -75,6 +78,15 @@ export default function LessonScreen() {
           <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
           <Button title="לתרגל שוב" variant="secondary" onPress={restart} />
         </View>
+      </Screen>
+    );
+  }
+
+  // ---------- כרטיס טיפ (לפני התרגיל הראשון) ----------
+  if (lesson.tip && showTip) {
+    return (
+      <Screen>
+        <LessonTipView tip={lesson.tip} onStart={() => setShowTip(false)} />
       </Screen>
     );
   }

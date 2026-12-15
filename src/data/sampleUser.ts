@@ -8,7 +8,7 @@ export const sampleUser = {
 
   // התקדמות בשיעורים
   currentUnitId: 'a1-u1', // היחידה שהיא לומדת עכשיו
-  completedLessonIds: ['u1-l1', 'u1-l2'], // השיעורים שכבר סיימה
+  completedLessonIds: ['u1-l1', 'u1-l2', 'u1-l3'], // השיעורים שכבר סיימה
 
   // פרופיל
   level: 'A1', // הרמה הנוכחית (לפי הסולם האירופי: A1 הכי בסיסי, C2 הכי מתקדם)
