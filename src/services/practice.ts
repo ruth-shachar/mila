@@ -39,7 +39,8 @@ function parseSentence(raw: string) {
     en: raw.replace(/[[\]]/g, ''),
     key: match ? match[1] : '',
     blank: raw.replace(/\[[^\]]+\]/, BLANK),
-    atStart: raw.startsWith('['),
+    // בתחילת המשפט, או אחרי נקודה ("...long. [However], ...")
+    atStart: /(^|[.!?]\s+)\[/.test(raw),
   };
 }
 
@@ -182,13 +183,27 @@ function speakSentence(sentence: Sentence): Exercise {
 
 // ---------- סבב תרגול ----------
 
+// בוחר n פריטים: רובם (בערך 3 מתוך 4) מהרמה הנוכחית, והשאר מכל הרמות עד אליה (חזרה)
+function pickMixed<T extends { topic: string }>(all: T[], currentTopics: Set<string>, n: number): T[] {
+  const current = shuffle(all.filter((x) => currentTopics.has(x.topic)));
+  const rest = shuffle(all.filter((x) => !currentTopics.has(x.topic)));
+  const chosen: T[] = [];
+  while (chosen.length < n && (current.length || rest.length)) {
+    const fromCurrent = current.length > 0 && (rest.length === 0 || Math.random() < 0.75);
+    chosen.push((fromCurrent ? current : rest).pop() as T);
+  }
+  return chosen;
+}
+
 // סבב של 10 תרגילים מעורבים, ממילים ומשפטים שמתאימים לרמה
 export function buildPracticeLesson(level: Level): LessonContent | undefined {
-  const { words, sentences } = flatten(topicsUpTo(level));
+  const topics = topicsUpTo(level);
+  const { words, sentences } = flatten(topics);
   if (words.length < 8 || sentences.length < 8) return undefined;
+  const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
 
-  const ws = pick(words, 4); // מילים לתרגילי מילים
-  const ss = pick(sentences, 6); // משפטים לתרגילי משפטים
+  const ws = pickMixed(words, currentTopics, 4); // מילים לתרגילי מילים
+  const ss = pickMixed(sentences, currentTopics, 6); // משפטים לתרגילי משפטים
 
   const exercises = [
     choiceToEnglish(ws[0], words),

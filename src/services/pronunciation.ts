@@ -44,6 +44,7 @@ const SPELLING: Record<string, string> = {
   neighbour: 'neighbor',
   grey: 'gray',
   noah: 'noa',
+  apologise: 'apologize',
 };
 
 // "I'm sixteen!" → ['i', 'am', 'sixteen']

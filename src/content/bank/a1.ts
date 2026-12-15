@@ -127,7 +127,7 @@ export const a1Topics: BankTopic[] = [
     sentences: [
       ['I drink [milk] every morning.', 'אני שותה חלב כל בוקר.'],
       ['Grandma Ruth makes a chocolate [cake].', 'סבתא רות מכינה עוגת שוקולד.'],
-      ['Can I have an [apple]?', 'אפשר לקבל תפוח?'],
+      ['Noa eats a green [apple].', 'נועה אוכלת תפוח ירוק.'],
       ['We have [rice] and chicken for dinner.', 'יש לנו אורז ועוף לארוחת ערב.'],
       ['Do you want [tea] or coffee?', 'את/ה רוצה תה או קפה?'],
       ['Sam eats [bread] with cheese.', 'סאם אוכל לחם עם גבינה.'],
