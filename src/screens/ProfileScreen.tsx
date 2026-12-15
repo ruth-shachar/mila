@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
+import Button from '../components/Button';
 import Screen from '../components/Screen';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import WeeklyChart from '../components/WeeklyChart';
-import { sampleUser } from '../data/sampleUser';
 import { getUnit, units } from '../content';
+import { currentStreak, levelProgress } from '../services/progress';
+import { thisWeekKeys } from '../services/dates';
 import { levelInfo } from '../content/levels';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
@@ -23,16 +26,24 @@ function Stat({ icon, value, label }: { icon: string; value: number; label: stri
 
 // מסך הפרופיל: רמה, התקדמות, נתונים וגרף שבועי.
 export default function ProfileScreen() {
-  const u = sampleUser;
-  // הרמה נקבעת לפי היחידה הנוכחית (שמבחן המיון יכול לשנות)
-  const { currentUnitId } = useLearner();
-  const level = (getUnit(currentUnitId) ?? units[0]).level;
+  const learner = useLearner();
+  // הרמה נקבעת לפי היחידה הנוכחית
+  const level = (getUnit(learner.currentUnitId) ?? units[0]).level;
   const info = levelInfo[level];
-  const weekTotal = u.weeklyMinutes.reduce((sum, m) => sum + m, 0);
+  const progress = levelProgress(learner);
+
+  // דקות למידה בכל יום בשבוע הנוכחי (מעגלים למעלה, כדי שגם 20 שניות ייראו בגרף)
+  const weeklyMinutes = thisWeekKeys().map((day) =>
+    Math.ceil((learner.activity[day]?.seconds ?? 0) / 60),
+  );
+  const weekTotal = weeklyMinutes.reduce((sum, m) => sum + m, 0);
+
+  // איפוס: לחיצה ראשונה שואלת "בטוח/ה?", לחיצה שנייה מאפסת
+  const [confirmReset, setConfirmReset] = useState(false);
 
   return (
     <Screen>
-        <AppText variant="title" color={colors.primary}>{u.name}</AppText>
+        <AppText variant="title" color={colors.primary}>{learner.name || 'הפרופיל שלי'}</AppText>
 
         {/* הרמה וההתקדמות לרמה הבאה */}
         <Card>
@@ -43,26 +54,33 @@ export default function ProfileScreen() {
             <View style={styles.levelText}>
               <AppText variant="subtitle">רמה {level} · {info.name}</AppText>
               <AppText variant="caption">
-                {Math.round(u.levelProgress * 100)}% מהדרך לרמה {info.next}
+                {Math.round(progress * 100)}% מהשיעורים ברמה {level} הושלמו
               </AppText>
             </View>
           </View>
-          <ProgressBar progress={u.levelProgress} />
+          <ProgressBar progress={progress} />
         </Card>
 
         {/* שלושה נתונים בשורה */}
         <View style={styles.stats}>
-          <Stat icon="🔥" value={u.streakDays} label="ימים ברצף" />
-          <Stat icon="📚" value={u.wordsLearned} label="מילים" />
-          <Stat icon="✅" value={u.lessonsDone} label="שיעורים" />
+          <Stat icon="🔥" value={currentStreak(learner)} label="ימים ברצף" />
+          <Stat icon="✅" value={learner.completedLessonIds.length} label="שיעורים" />
+          <Stat icon="🎯" value={learner.totalExercises} label="תרגילים" />
         </View>
 
         {/* גרף הפעילות השבועית */}
         <Card>
           <AppText variant="subtitle">הפעילות השבוע</AppText>
           <AppText variant="caption">{weekTotal} דקות למידה השבוע</AppText>
-          <WeeklyChart minutes={u.weeklyMinutes} />
+          <WeeklyChart minutes={weeklyMinutes} />
         </Card>
+
+        {/* איפוס כל ההתקדמות (חוזרים למסך הפתיחה) */}
+        <Button
+          title={confirmReset ? 'בטוח/ה? לחצו שוב כדי למחוק הכול' : 'איפוס ההתקדמות'}
+          variant="secondary"
+          onPress={() => (confirmReset ? learner.resetProgress() : setConfirmReset(true))}
+        />
       </Screen>
   );
 }

@@ -6,6 +6,8 @@ import LessonScreen from '../screens/LessonScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ReviewScreen from '../screens/ReviewScreen';
+import WelcomeScreen from '../screens/WelcomeScreen';
+import { useLearner } from '../state/LearnerContext';
 import { colors, fonts } from '../theme/theme';
 import type { RootStackParamList, TabParamList } from './types';
 
@@ -46,21 +48,28 @@ function Tabs() {
   );
 }
 
-// המחסנית: הלשוניות הן המסך הבסיסי, והשיעור נפתח מעליהן במסך מלא (בלי הסרגל).
+const fullScreen = { animation: 'slide_from_bottom', gestureEnabled: false } as const;
+
+// המחסנית.
+// בפעם הראשונה: מסך פתיחה (ומבחן מיון). אחרי זה: הלשוניות, והשיעור נפתח מעליהן במסך מלא.
+// כש-onboarded משתנה, React Navigation מחליף לבד בין שתי הקבוצות.
 export default function RootNavigator() {
+  const { onboarded } = useLearner();
+
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Tabs" component={Tabs} />
-      <Stack.Screen
-        name="Lesson"
-        component={LessonScreen}
-        options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
-      />
-      <Stack.Screen
-        name="Placement"
-        component={PlacementScreen}
-        options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
-      />
+      {onboarded ? (
+        <>
+          <Stack.Screen name="Tabs" component={Tabs} />
+          <Stack.Screen name="Lesson" component={LessonScreen} options={fullScreen} />
+          <Stack.Screen name="Placement" component={PlacementScreen} options={fullScreen} />
+        </>
+      ) : (
+        <>
+          <Stack.Screen name="Welcome" component={WelcomeScreen} />
+          <Stack.Screen name="Placement" component={PlacementScreen} options={fullScreen} />
+        </>
+      )}
     </Stack.Navigator>
   );
 }

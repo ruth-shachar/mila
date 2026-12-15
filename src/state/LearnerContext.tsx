@@ -1,30 +1,63 @@
-import { createContext, ReactNode, useContext, useState } from 'react';
-import { sampleUser } from '../data/sampleUser';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import {
+  LearnerData,
+  newLearner,
+  recordExercise,
+  recordLessonComplete,
+} from '../services/progress';
+import { clearSaved, loadSaved, save } from '../services/storage';
 
-// "זיכרון" משותף לכל המסכים: איפה הלומד/ת נמצא/ת בתוכנית.
-// כל מסך יכול לקרוא אותו ולשנות אותו (למשל מבחן המיון קובע את היחידה).
-// כרגע הוא נשמר רק כל עוד האפליקציה פתוחה. בשלב 3 נשמור אותו לכל משתמש.
-type Learner = {
-  currentUnitId: string;
-  completedLessonIds: string[];
+// "זיכרון" משותף לכל המסכים: מי הלומד/ת ואיפה הוא/היא בתוכנית.
+// הנתונים נטענים מהמכשיר כשהאפליקציה עולה, ונשמרים בכל שינוי.
+type Learner = LearnerData & {
   setCurrentUnitId: (id: string) => void;
+  finishOnboarding: (name: string, unitId: string) => void;
+  exerciseChecked: () => void;
+  lessonCompleted: (lessonId: string, seconds: number) => void;
+  resetProgress: () => void;
 };
 
 const LearnerContext = createContext<Learner | null>(null);
 
 // עוטף את כל האפליקציה (ב-App.tsx), כדי שכל המסכים יגיעו לאותו מידע
 export function LearnerProvider({ children }: { children: ReactNode }) {
-  const [currentUnitId, setCurrentUnitId] = useState(sampleUser.currentUnitId);
-  const [completedLessonIds] = useState(sampleUser.completedLessonIds);
+  const [data, setData] = useState<LearnerData>(newLearner);
+  const [loaded, setLoaded] = useState(false);
 
-  return (
-    <LearnerContext.Provider value={{ currentUnitId, completedLessonIds, setCurrentUnitId }}>
-      {children}
-    </LearnerContext.Provider>
-  );
+  // טעינה פעם אחת כשהאפליקציה עולה.
+  // ...newLearner קודם: אם נוסיף בעתיד שדה חדש, נתונים ישנים יקבלו ערך ברירת מחדל.
+  useEffect(() => {
+    loadSaved<LearnerData>().then((saved) => {
+      if (saved) setData({ ...newLearner, ...saved });
+      setLoaded(true);
+    });
+  }, []);
+
+  // שמירה בכל פעם שהנתונים משתנים (רק אחרי שהטעינה הסתיימה, כדי לא לדרוס)
+  useEffect(() => {
+    if (loaded) save(data);
+  }, [data, loaded]);
+
+  // עד שהנתונים נטענים לא מציגים כלום (זה לוקח רגע קצר)
+  if (!loaded) return null;
+
+  const value: Learner = {
+    ...data,
+    setCurrentUnitId: (id) => setData((d) => ({ ...d, currentUnitId: id })),
+    finishOnboarding: (name, unitId) =>
+      setData((d) => ({ ...d, name: name.trim(), currentUnitId: unitId, onboarded: true })),
+    exerciseChecked: () => setData((d) => recordExercise(d)),
+    lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
+    resetProgress: () => {
+      clearSaved();
+      setData(newLearner);
+    },
+  };
+
+  return <LearnerContext.Provider value={value}>{children}</LearnerContext.Provider>;
 }
 
-// כך מסך מקבל את המידע: const { currentUnitId } = useLearner();
+// כך מסך מקבל את המידע: const { name, currentUnitId } = useLearner();
 export function useLearner(): Learner {
   const learner = useContext(LearnerContext);
   if (!learner) throw new Error('useLearner חייב להיות בתוך LearnerProvider');

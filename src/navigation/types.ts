@@ -9,9 +9,11 @@ export type TabParamList = {
 
 // כל המסכים באפליקציה. Tabs = הסרגל עם הלשוניות, Lesson = שיעור במסך מלא.
 export type RootStackParamList = {
+  Welcome: undefined; // מסך הפתיחה (רק בפעם הראשונה)
   Tabs: NavigatorScreenParams<TabParamList>;
   Lesson: { lessonId: string }; // איזה שיעור לפתוח
-  Placement: undefined; // מבחן המיון
+  // מבחן המיון. onboardingName = מגיעים ממסך הפתיחה (ואז מדלגים על ההקדמה)
+  Placement: { onboardingName?: string } | undefined;
 };
 
 // כך TypeScript יודע אילו מסכים קיימים, ויתריע אם ננווט למסך שלא קיים.

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import type { RootStackParamList } from '../navigation/types';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import Card from '../components/Card';
@@ -17,10 +18,15 @@ import { colors, spacing } from '../theme/theme';
 // מבחן מיון: פתיחה ← 12 שאלות (בלי משוב באמצע) ← תוצאה.
 export default function PlacementScreen() {
   const navigation = useNavigation();
-  const { setCurrentUnitId } = useLearner();
+  const { onboarded, setCurrentUnitId, finishOnboarding } = useLearner();
+  // אם הגענו ממסך הפתיחה, יש כאן את השם שהוקלד שם
+  const route = useRoute<RouteProp<RootStackParamList, 'Placement'>>();
+  const onboardingName = route.params?.onboardingName;
 
-  // stage = באיזה חלק של המבחן אנחנו
-  const [stage, setStage] = useState<'intro' | 'test' | 'result'>('intro');
+  // stage = באיזה חלק של המבחן אנחנו. ממסך הפתיחה מדלגים ישר לשאלות.
+  const [stage, setStage] = useState<'intro' | 'test' | 'result'>(
+    onboardingName !== undefined ? 'test' : 'intro',
+  );
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   // כמה תשובות נכונות בכל רמה
@@ -29,9 +35,16 @@ export default function PlacementScreen() {
   const total = placementQuestions.length;
   const level = getPlacementLevel(correctByLevel);
 
-  // מתחילים ללמוד מהיחידה הראשונה ברמה שנבחרה, וחוזרים למסך הבית
+  // מתחילים ללמוד מהיחידה הראשונה ברמה שנבחרה.
+  // בפעם הראשונה: מסיימים את הפתיחה, והאפליקציה עוברת לבד למסך הבית.
+  // אחרת: מעדכנים את היחידה וחוזרים למסך הבית.
   function startAt(chosen: Level) {
-    setCurrentUnitId(getFirstUnitOfLevel(chosen).id);
+    const unitId = getFirstUnitOfLevel(chosen).id;
+    if (!onboarded) {
+      finishOnboarding(onboardingName ?? '', unitId);
+      return;
+    }
+    setCurrentUnitId(unitId);
     navigation.goBack();
   }
 

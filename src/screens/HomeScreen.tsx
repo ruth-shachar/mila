@@ -6,9 +6,8 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
-import { sampleUser } from '../data/sampleUser';
 import { getUnit, units } from '../content';
-import { getLessonStatuses } from '../services/progress';
+import { currentStreak, doneToday, getLessonStatuses } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -22,10 +21,12 @@ function getGreeting() {
 
 // מסך הבית: ברכה, רצף ימים, יעד יומי וכפתור להמשך הלמידה.
 export default function HomeScreen() {
-  const { name, streakDays, dailyGoal, doneToday } = sampleUser;
-  // היחידה הנוכחית וההתקדמות מגיעות מהזיכרון המשותף (מבחן המיון יכול לשנות אותן)
-  const { currentUnitId, completedLessonIds } = useLearner();
-  const goalReached = doneToday >= dailyGoal;
+  // כל הנתונים מגיעים מהזיכרון המשותף, שנשמר במכשיר
+  const learner = useLearner();
+  const { name, dailyGoal, currentUnitId, completedLessonIds } = learner;
+  const streakDays = currentStreak(learner);
+  const exercisesToday = doneToday(learner);
+  const goalReached = exercisesToday >= dailyGoal;
 
   // היחידה הנוכחית מתוך ספריית התוכן (אם המזהה לא נמצא, לוקחים את הראשונה)
   const unit = getUnit(currentUnitId) ?? units[0];
@@ -48,7 +49,7 @@ export default function HomeScreen() {
         <View style={styles.header}>
           <View>
             <AppText variant="caption">{getGreeting()} 👋</AppText>
-            <AppText variant="title" color={colors.primary}>{name}</AppText>
+            <AppText variant="title" color={colors.primary}>{name || 'ברוכים הבאים'}</AppText>
           </View>
           <View style={styles.streak}>
             <AppText variant="subtitle" color={colors.onAccent}>🔥 {streakDays}</AppText>
@@ -59,11 +60,11 @@ export default function HomeScreen() {
         {/* כרטיס היעד היומי */}
         <Card>
           <AppText variant="subtitle">היעד היומי</AppText>
-          <ProgressBar progress={doneToday / dailyGoal} />
+          <ProgressBar progress={Math.min(exercisesToday / dailyGoal, 1)} />
           <AppText variant="caption">
             {goalReached
               ? 'עמדת ביעד של היום! 🎉'
-              : `${doneToday} מתוך ${dailyGoal} תרגילים · עוד ${dailyGoal - doneToday} ועמדת ביעד`}
+              : `${exercisesToday} מתוך ${dailyGoal} תרגילים · עוד ${dailyGoal - exercisesToday} ועמדת ביעד`}
           </AppText>
         </Card>
 

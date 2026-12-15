@@ -7,7 +7,8 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
 import LessonTipView from '../components/LessonTipView';
-import { getLesson } from '../content';
+import { getLesson, getUnit } from '../content';
+import { useLearner } from '../state/LearnerContext';
 import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
@@ -29,6 +30,11 @@ export default function LessonScreen() {
   const [correctCount, setCorrectCount] = useState(0);
   // showTip = האם להציג את כרטיס הטיפ (רק אם לשיעור יש טיפ, ורק בהתחלה)
   const [showTip, setShowTip] = useState(true);
+  // unitFinished = השיעור הזה סגר את היחידה (מציגים על זה הודעה במסך הסיום)
+  const [unitFinished, setUnitFinished] = useState(false);
+  // מתי התחיל השיעור, כדי לחשב כמה זמן למדו
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const learner = useLearner();
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -58,6 +64,8 @@ export default function LessonScreen() {
     setAnswer(null);
     setChecked(false);
     setCorrectCount(0);
+    setUnitFinished(false);
+    setStartedAt(Date.now());
   }
 
   // ---------- מסך סיום ----------
@@ -74,6 +82,11 @@ export default function LessonScreen() {
         <AppText variant="caption" style={styles.center}>
           {correctCount === total ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
         </AppText>
+        {unitFinished && (
+          <AppText variant="subtitle" color={colors.primary} style={styles.center}>
+            🏆 סיימת את כל היחידה! היחידה הבאה מחכה לך.
+          </AppText>
+        )}
         <View style={styles.finishButtons}>
           <Button title="לחזרה לבית" onPress={() => navigation.goBack()} />
           <Button title="לתרגל שוב" variant="secondary" onPress={restart} />
@@ -101,10 +114,22 @@ export default function LessonScreen() {
   function check() {
     setChecked(true);
     if (isCorrect) setCorrectCount(correctCount + 1);
+    learner.exerciseChecked(); // נספר ליעד היומי ולרצף
   }
 
-  // עוברים לתרגיל הבא ומנקים את התשובה
+  // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
   function next() {
+    if (lesson && index + 1 === total) {
+      // האם השיעור הזה סוגר את היחידה הנוכחית? (כל שאר השיעורים בה כבר הושלמו)
+      const unit = getUnit(learner.currentUnitId);
+      const closesUnit =
+        !!unit &&
+        unit.lessons.some((l) => l.id === lesson.id) &&
+        unit.lessons.every((l) => l.id === lesson.id || learner.completedLessonIds.includes(l.id));
+      setUnitFinished(closesUnit);
+      const seconds = Math.round((Date.now() - startedAt) / 1000);
+      learner.lessonCompleted(lesson.id, seconds);
+    }
     setIndex(index + 1);
     setAnswer(null);
     setChecked(false);
