@@ -36,7 +36,15 @@ const NUMBERS = [
 ];
 
 // כתיב בריטי ↔ אמריקאי: זיהוי הדיבור כותב באמריקאית
-const SPELLING: Record<string, string> = { practise: 'practice', colour: 'color', favourite: 'favorite' };
+// (וגם שמות שהוא כותב אחרת, כמו Noah במקום Noa)
+const SPELLING: Record<string, string> = {
+  practise: 'practice',
+  colour: 'color',
+  favourite: 'favorite',
+  neighbour: 'neighbor',
+  grey: 'gray',
+  noah: 'noa',
+};
 
 // "I'm sixteen!" → ['i', 'am', 'sixteen']
 export function toWords(text: string): string[] {

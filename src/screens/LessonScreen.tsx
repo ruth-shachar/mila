@@ -10,6 +10,7 @@ import LessonTipView from '../components/LessonTipView';
 import { getLesson, getUnit } from '../content';
 import { useLearner } from '../state/LearnerContext';
 import { buildReviewLesson } from '../services/progress';
+import { buildPracticeLesson } from '../services/practice';
 import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
@@ -23,8 +24,15 @@ export default function LessonScreen() {
   // סבב חזרה: בונים "שיעור" מהתרגילים שהגיע זמנם. פעם אחת בלבד, כשהמסך נפתח,
   // כדי שהרשימה לא תשתנה תוך כדי תשובות.
   const isReview = 'review' in route.params;
-  const [reviewLesson] = useState(() => (isReview ? buildReviewLesson(learner) : undefined));
-  const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : reviewLesson;
+  // תרגול חופשי: סבב חדש מבנק המילים, לפי הרמה של היחידה הנוכחית
+  const isPractice = 'practice' in route.params;
+  const level = getUnit(learner.currentUnitId)?.level ?? 'A1';
+  const [sessionLesson, setSessionLesson] = useState(() =>
+    isReview ? buildReviewLesson(learner) : isPractice ? buildPracticeLesson(level) : undefined,
+  );
+  const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : sessionLesson;
+  // סבב (חזרה או תרגול) ולא שיעור מהמסלול
+  const isSession = isReview || isPractice;
 
   // index = באיזה תרגיל אנחנו (מתחיל מ-0)
   // answer = מה התרגיל דיווח: true = נכון, false = לא נכון, null = עוד לא ענו
@@ -92,7 +100,7 @@ export default function LessonScreen() {
       <Screen scroll={false} contentStyle={styles.finish}>
         <AppText style={styles.finishEmoji}>🎉</AppText>
         <AppText variant="title" color={colors.primary} style={styles.center}>
-          {isReview ? 'סיימת את החזרה!' : 'סיימת את השיעור!'}
+          {isReview ? 'סיימת את החזרה!' : isPractice ? 'סיימת סבב תרגול!' : 'סיימת את השיעור!'}
         </AppText>
         <AppText variant="subtitle" style={styles.center}>
           {correctCount} מתוך {total} תשובות נכונות
@@ -106,8 +114,22 @@ export default function LessonScreen() {
           </AppText>
         )}
         <View style={styles.finishButtons}>
-          <Button title={isReview ? 'סגירה' : 'לחזרה לבית'} onPress={() => navigation.goBack()} />
-          {!isReview && <Button title="לתרגל שוב" variant="secondary" onPress={restart} />}
+          {/* בתרגול חופשי: סבב חדש עם תרגילים אחרים */}
+          {isPractice && (
+            <Button
+              title="עוד סבב 💪"
+              onPress={() => {
+                setSessionLesson(buildPracticeLesson(level));
+                restart();
+              }}
+            />
+          )}
+          <Button
+            title={isSession ? 'סגירה' : 'לחזרה לבית'}
+            variant={isPractice ? 'secondary' : 'primary'}
+            onPress={() => navigation.goBack()}
+          />
+          {!isSession && <Button title="לתרגל שוב" variant="secondary" onPress={restart} />}
         </View>
       </Screen>
     );
@@ -138,7 +160,8 @@ export default function LessonScreen() {
 
   // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
   function next() {
-    if (isReview && index + 1 === total) {
+    if (isSession && index + 1 === total) {
+      // סבב: רק מוסיפים את הזמן (אין שיעור לסמן כהושלם)
       learner.reviewCompleted(Math.round((Date.now() - startedAt) / 1000));
     } else if (lesson && index + 1 === total) {
       // האם השיעור הזה סוגר את היחידה הנוכחית? (כל שאר השיעורים בה כבר הושלמו)
@@ -209,7 +232,7 @@ export default function LessonScreen() {
         {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
         {checked ? (
           <Button
-            title={index + 1 === total ? (isReview ? 'לסיום החזרה' : 'לסיום השיעור') : 'המשך'}
+            title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : 'המשך'}
             onPress={next}
           />
         ) : (

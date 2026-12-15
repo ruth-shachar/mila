@@ -11,8 +11,8 @@ export type TabParamList = {
 export type RootStackParamList = {
   Welcome: undefined; // מסך הפתיחה (רק בפעם הראשונה)
   Tabs: NavigatorScreenParams<TabParamList>;
-  // איזה שיעור לפתוח, או review = סבב חזרה
-  Lesson: { lessonId: string } | { review: true };
+  // איזה שיעור לפתוח, או review = סבב חזרה, או practice = תרגול חופשי מבנק המילים
+  Lesson: { lessonId: string } | { review: true } | { practice: true };
   // מבחן המיון. onboardingName = מגיעים ממסך הפתיחה (ואז מדלגים על ההקדמה)
   Placement: { onboardingName?: string } | undefined;
 };

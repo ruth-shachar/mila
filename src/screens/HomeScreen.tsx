@@ -8,6 +8,7 @@ import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
 import { getUnit, units } from '../content';
 import { currentStreak, doneToday, getLessonStatuses, reviewStats } from '../services/progress';
+import { bankSize } from '../services/practice';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -71,6 +72,20 @@ export default function HomeScreen() {
 
         {/* פותח את השיעור הנוכחי במסך מלא */}
         <Button title="המשך ללמוד" onPress={() => openLesson(currentLesson?.id)} />
+
+        {/* תרגול חופשי: סבבים חדשים מבנק המילים, בלי סוף */}
+        <Card>
+          <AppText variant="subtitle">🏋️ תרגול חופשי</AppText>
+          <AppText variant="caption">
+            סבב של 10 תרגילים חדשים בכל פעם, מתוך {bankSize(unit.level).words} מילים ו-
+            {bankSize(unit.level).sentences} משפטים. תמיד יש עוד!
+          </AppText>
+          <Button
+            title="לתרגול"
+            variant="secondary"
+            onPress={() => navigation.navigate('Lesson', { practice: true })}
+          />
+        </Card>
 
         {/* תזכורת לחזרה, רק כשיש תרגילים שהגיע זמנם */}
         {reviewDue > 0 && (
