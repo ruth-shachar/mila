@@ -45,5 +45,22 @@ export const lesson: LessonContent = {
       options: ['won', 'one', 'on', 'own'],
       correctIndex: 1,
     },
+    {
+      // three מול tree: הבדל שדוברי עברית מתקשים לשמוע
+      type: 'listen',
+      id: 'u1-l3-e6',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'three',
+      options: ['tree', 'free', 'three', 'tea'],
+      correctIndex: 2,
+    },
+    {
+      type: 'listen',
+      id: 'u1-l3-e7',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'five',
+      options: ['five', 'fine', 'fire', 'nine'],
+      correctIndex: 0,
+    },
   ],
 };

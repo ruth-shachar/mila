@@ -21,9 +21,19 @@ export type OrderExercise = {
   extras?: string[]; // מילים "מבלבלות" שלא שייכות למשפט (לא חובה)
 };
 
+// תרגיל האזנה: שומעים מילה או משפט באנגלית ובוחרים מה שמעו.
+export type ListenExercise = {
+  type: 'listen';
+  id: string;
+  prompt: string; // ההוראה, למשל "מה שמעת?"
+  audio: string; // הטקסט באנגלית שמושמע
+  options: string[]; // התשובות לבחירה
+  correctIndex: number; // המיקום של התשובה הנכונה ברשימה (מתחיל מ-0)
+};
+
 // כל סוגי התרגילים שהמנוע מכיר.
 // סוג חדש = טיפוס חדש למעלה + להוסיף אותו כאן עם | ("או").
-export type Exercise = ChoiceExercise | OrderExercise;
+export type Exercise = ChoiceExercise | OrderExercise | ListenExercise;
 
 // מה שואלים בתרגיל (המילה או המשפט), להצגה במשוב.
 export function getQuestionText(exercise: Exercise): string {
@@ -32,6 +42,8 @@ export function getQuestionText(exercise: Exercise): string {
       return exercise.word;
     case 'order':
       return exercise.sentence;
+    case 'listen':
+      return exercise.audio;
   }
 }
 
@@ -49,5 +61,7 @@ export function getAnswerText(exercise: Exercise): string {
       return exercise.options[exercise.correctIndex];
     case 'order':
       return exercise.answer.join(' ');
+    case 'listen':
+      return exercise.options[exercise.correctIndex];
   }
 }

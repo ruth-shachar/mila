@@ -5,7 +5,7 @@ import * as Speech from 'expo-speech';
 
 // מהירות רגילה ומהירות איטית (1 = רגיל)
 const NORMAL_RATE = 0.9;
-const SLOW_RATE = 0.5;
+const SLOW_RATE = 0.3;
 
 // משמיע טקסט באנגלית. slow = השמעה איטית, ללמידה.
 export function speakEnglish(text: string, slow = false) {
@@ -15,4 +15,9 @@ export function speakEnglish(text: string, slow = false) {
     language: 'en-US',
     rate: slow ? SLOW_RATE : NORMAL_RATE,
   });
+}
+
+// עוצר הקראה, למשל כשיוצאים מתרגיל באמצע
+export function stopSpeaking() {
+  Speech.stop();
 }

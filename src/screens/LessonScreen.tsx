@@ -83,6 +83,7 @@ export default function LessonScreen() {
   const exercise = lesson.exercises[index];
   const isCorrect = answer === true;
   const answerText = getAnswerText(exercise);
+  const questionText = getQuestionText(exercise);
 
   function check() {
     setChecked(true);
@@ -135,7 +136,10 @@ export default function LessonScreen() {
             <AppText variant="subtitle">{isCorrect ? 'כל הכבוד! 🎉' : 'כמעט! 💪'}</AppText>
             <AppText>
               {isCorrect
-                ? `${getQuestionText(exercise)} = ${answerText}`
+                ? // בהאזנה השאלה והתשובה זהות, אז אין טעם לכתוב "three = three"
+                  questionText === answerText
+                  ? answerText
+                  : `${questionText} = ${answerText}`
                 : `התשובה הנכונה: ${answerText}`}
             </AppText>
           </View>
