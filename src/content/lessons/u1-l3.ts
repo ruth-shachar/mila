@@ -4,6 +4,7 @@ import type { LessonContent } from '../types';
 export const lesson: LessonContent = {
   id: 'u1-l3',
   title: 'מספרים 1–10',
+  subtitle: 'one, two, three…',
   exercises: [
     {
       type: 'choice',

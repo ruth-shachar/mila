@@ -65,7 +65,21 @@ export function getQuestionText(exercise: Exercise): string {
 export type LessonContent = {
   id: string;
   title: string;
+  subtitle: string; // מה לומדים בשיעור, מוצג ברשימת השיעורים
   exercises: Exercise[];
+};
+
+// הרמות לפי הסולם האירופי (CEFR): A1 מתחילים, A2 בסיסי, B1 בינוני.
+export type Level = 'A1' | 'A2' | 'B1';
+
+// יחידה = כמה שיעורים סביב נושא אחד, עם מטרה ברורה.
+export type UnitContent = {
+  id: string;
+  level: Level;
+  number: number; // מספר היחידה בתוך הרמה
+  title: string;
+  goal: string; // "עכשיו אני יכול/ה..." מה יודעים לעשות בסוף היחידה
+  lessons: LessonContent[];
 };
 
 // הטקסט של התשובה הנכונה, להצגה במשוב אחרי הבדיקה.

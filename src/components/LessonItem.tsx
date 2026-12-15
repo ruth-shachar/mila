@@ -1,20 +1,22 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
-import { Lesson } from '../data/sampleUnit';
+import type { LessonContent } from '../content/types';
+import type { LessonStatus } from '../services/progress';
 import { colors, radius, spacing } from '../theme/theme';
 
 // האייקון שמופיע ליד השיעור לפי המצב שלו
 const statusIcon = { done: '✅', current: '▶️', locked: '🔒' };
 
 type Props = {
-  lesson: Lesson;
+  lesson: LessonContent;
+  status: LessonStatus;
   onPress?: () => void;
 };
 
 // שורה אחת ברשימת השיעורים.
-export default function LessonItem({ lesson, onPress }: Props) {
-  const isCurrent = lesson.status === 'current';
-  const isLocked = lesson.status === 'locked';
+export default function LessonItem({ lesson, status, onPress }: Props) {
+  const isCurrent = status === 'current';
+  const isLocked = status === 'locked';
 
   return (
     <Pressable
@@ -28,7 +30,7 @@ export default function LessonItem({ lesson, onPress }: Props) {
         pressed && styles.pressed,
       ]}
     >
-      <AppText style={styles.icon}>{statusIcon[lesson.status]}</AppText>
+      <AppText style={styles.icon}>{statusIcon[status]}</AppText>
       <View style={styles.texts}>
         <AppText variant="subtitle" color={isCurrent ? colors.primary : colors.text}>
           {lesson.title}

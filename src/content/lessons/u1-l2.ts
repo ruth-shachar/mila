@@ -4,6 +4,7 @@ import type { LessonContent } from '../types';
 export const lesson: LessonContent = {
   id: 'u1-l2',
   title: 'מי אני',
+  subtitle: 'My name is, I am from',
   exercises: [
     {
       type: 'choice',

@@ -1,13 +1,21 @@
-import type { LessonContent } from './types';
-import { lesson as u1l1 } from './lessons/u1-l1';
-import { lesson as u1l2 } from './lessons/u1-l2';
-import { lesson as u1l3 } from './lessons/u1-l3';
+import type { LessonContent, UnitContent } from './types';
+import { unit as a1u1 } from './units/a1-u1';
 
-// "ספרייה" של כל השיעורים שכתבנו, לפי המזהה שלהם.
-// שיעור חדש = קובץ חדש בתיקייה lessons + שורה אחת כאן.
-const lessons: LessonContent[] = [u1l1, u1l2, u1l3];
+// "ספרייה" של כל התוכן: רמות ← יחידות ← שיעורים ← תרגילים.
+// יחידה חדשה = קובץ חדש בתיקייה units + שורה אחת כאן.
+// שיעור חדש = קובץ חדש בתיקייה lessons + להוסיף אותו לקובץ היחידה שלו.
+export const units: UnitContent[] = [a1u1];
 
-// מחזיר את השיעור לפי המזהה, או undefined אם עוד לא כתבנו אותו.
+// מחזיר יחידה לפי המזהה שלה
+export function getUnit(id: string): UnitContent | undefined {
+  return units.find((u) => u.id === id);
+}
+
+// מחזיר שיעור לפי המזהה שלו, מכל היחידות, או undefined אם עוד לא כתבנו אותו.
 export function getLesson(id: string): LessonContent | undefined {
-  return lessons.find((l) => l.id === id);
+  for (const unit of units) {
+    const lesson = unit.lessons.find((l) => l.id === id);
+    if (lesson) return lesson;
+  }
+  return undefined;
 }

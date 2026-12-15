@@ -7,7 +7,8 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
 import { sampleUser } from '../data/sampleUser';
-import { sampleUnit } from '../data/sampleUnit';
+import { getUnit, units } from '../content';
+import { getLessonStatuses } from '../services/progress';
 import { colors, radius, spacing } from '../theme/theme';
 
 // ברכה לפי השעה ביום
@@ -20,12 +21,16 @@ function getGreeting() {
 
 // מסך הבית: ברכה, רצף ימים, יעד יומי וכפתור להמשך הלמידה.
 export default function HomeScreen() {
-  const { name, streakDays, dailyGoal, doneToday } = sampleUser;
+  const { name, streakDays, dailyGoal, doneToday, currentUnitId, completedLessonIds } = sampleUser;
   const goalReached = doneToday >= dailyGoal;
-  // כמה שיעורים ביחידה כבר הושלמו
-  const doneLessons = sampleUnit.lessons.filter((l) => l.status === 'done').length;
-  // השיעור שמסומן כנוכחי. אליו מוביל "המשך ללמוד"
-  const currentLesson = sampleUnit.lessons.find((l) => l.status === 'current');
+
+  // היחידה הנוכחית מתוך ספריית התוכן (אם המזהה לא נמצא, לוקחים את הראשונה)
+  const unit = getUnit(currentUnitId) ?? units[0];
+  // המצב של כל שיעור (סיים / נוכחי / נעול) לפי ההתקדמות של המשתמש
+  const statuses = getLessonStatuses(unit, completedLessonIds);
+  const doneLessons = unit.lessons.filter((l) => statuses[l.id] === 'done').length;
+  // השיעור הנוכחי. אליו מוביל "המשך ללמוד"
+  const currentLesson = unit.lessons.find((l) => statuses[l.id] === 'current');
 
   // navigation = הכלי שמעביר בין מסכים
   const navigation = useNavigation();
@@ -64,15 +69,23 @@ export default function HomeScreen() {
 
         {/* היחידה הנוכחית ורשימת השיעורים שלה */}
         <View style={styles.unit}>
-          <AppText variant="caption">יחידה {sampleUnit.number}</AppText>
-          <AppText variant="subtitle">{sampleUnit.title}</AppText>
           <AppText variant="caption">
-            {doneLessons} מתוך {sampleUnit.lessons.length} שיעורים הושלמו
+            רמה {unit.level} · יחידה {unit.number}
+          </AppText>
+          <AppText variant="subtitle">{unit.title}</AppText>
+          <AppText variant="caption">🎯 בסוף היחידה: {unit.goal}</AppText>
+          <AppText variant="caption">
+            {doneLessons} מתוך {unit.lessons.length} שיעורים הושלמו
           </AppText>
         </View>
         <View style={styles.lessons}>
-          {sampleUnit.lessons.map((lesson) => (
-            <LessonItem key={lesson.id} lesson={lesson} onPress={() => openLesson(lesson.id)} />
+          {unit.lessons.map((lesson) => (
+            <LessonItem
+              key={lesson.id}
+              lesson={lesson}
+              status={statuses[lesson.id]}
+              onPress={() => openLesson(lesson.id)}
+            />
           ))}
         </View>
       </Screen>
