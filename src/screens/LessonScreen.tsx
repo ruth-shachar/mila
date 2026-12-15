@@ -162,7 +162,7 @@ export default function LessonScreen() {
   function next() {
     if (isSession && index + 1 === total) {
       // סבב: רק מוסיפים את הזמן (אין שיעור לסמן כהושלם)
-      learner.reviewCompleted(Math.round((Date.now() - startedAt) / 1000));
+      learner.sessionCompleted(isReview ? 'review' : 'practice', Math.round((Date.now() - startedAt) / 1000));
     } else if (lesson && index + 1 === total) {
       // האם השיעור הזה סוגר את היחידה הנוכחית? (כל שאר השיעורים בה כבר הושלמו)
       const unit = getUnit(learner.currentUnitId);

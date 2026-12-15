@@ -3,7 +3,7 @@ import { BLANK, Exercise, LessonContent, Level } from '../content/types';
 
 // מחולל תרגילים: בונה סבב תרגול חדש מבנק המילים והמשפטים, בכל פעם אחר.
 
-type Word = { en: string; he: string; topic: string };
+type Word = { en: string; he: string; emoji?: string; topic: string };
 // blank = המשפט עם ___ במקום מילת המפתח. atStart = מילת המפתח בתחילת המשפט (ולכן באות גדולה)
 type Sentence = { en: string; he: string; key: string; blank: string; atStart: boolean; topic: string };
 
@@ -45,7 +45,9 @@ function parseSentence(raw: string) {
 }
 
 function flatten(topics: BankTopic[]) {
-  const words: Word[] = topics.flatMap((t) => t.words.map(([en, he]) => ({ en, he, topic: t.id })));
+  const words: Word[] = topics.flatMap((t) =>
+    t.words.map(([en, he, emoji]) => ({ en, he, emoji, topic: t.id })),
+  );
   const sentences: Sentence[] = topics.flatMap((t) =>
     t.sentences.map(([raw, he]) => ({ ...parseSentence(raw), he, topic: t.id })),
   );
@@ -98,6 +100,20 @@ function choiceToHebrew(word: Word, words: Word[]): Exercise {
 function listenWord(word: Word, words: Word[]): Exercise {
   const distractors = wordDistractors(word, words, 3).map((w) => w.en);
   return { type: 'listen', id: newId(), prompt: 'מה שמעת?', audio: word.en, ...withAnswer(word.en, distractors) };
+}
+
+// תמונה: המסיחים הם מילים שיש להן תמונה, קודם מאותו נושא
+function pictureWord(word: Word, words: Word[]): Exercise | null {
+  if (!word.emoji) return null;
+  const distractors = wordDistractors(word, words.filter((w) => w.emoji), 3).map((w) => w.en);
+  if (distractors.length < 3) return null;
+  return {
+    type: 'picture',
+    id: newId(),
+    prompt: 'מה רואים בתמונה?',
+    emoji: word.emoji,
+    ...withAnswer(word.en, distractors),
+  };
 }
 
 function matchWords(words: Word[]): Exercise | null {
@@ -203,6 +219,7 @@ export function buildPracticeLesson(level: Level): LessonContent | undefined {
   const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
 
   const ws = pickMixed(words, currentTopics, 4); // מילים לתרגילי מילים
+  const ps = pickMixed(words.filter((w) => w.emoji), currentTopics, 2); // מילים עם תמונה
   const ss = pickMixed(sentences, currentTopics, 6); // משפטים לתרגילי משפטים
 
   const exercises = [
@@ -211,6 +228,7 @@ export function buildPracticeLesson(level: Level): LessonContent | undefined {
     listenWord(ws[2], words),
     choiceToEnglish(ws[3], words),
     matchWords(words),
+    ...ps.map((w) => pictureWord(w, words)),
     fillSentence(ss[0], sentences),
     fillSentence(ss[1], sentences),
     orderSentence(ss[2], sentences),

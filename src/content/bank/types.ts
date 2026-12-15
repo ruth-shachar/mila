@@ -10,6 +10,7 @@ export type BankTopic = {
   id: string;
   level: Level;
   title: string; // שם הנושא בעברית
-  words: [en: string, he: string][];
+  // אימוג'י (לא חובה) = תמונה למילה, לתרגיל "מה רואים בתמונה?". כל אימוג'י פעם אחת בבנק.
+  words: [en: string, he: string, emoji?: string][];
   sentences: [en: string, he: string][];
 };

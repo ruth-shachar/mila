@@ -5,7 +5,14 @@ import { addDaysKey, todayKey, yesterdayKey } from './dates';
 // ---------- המידע שנשמר על הלומד/ת ----------
 
 // פעילות של יום אחד
-export type DayActivity = { exercises: number; seconds: number };
+// lessons / reviews / practices = כמה שיעורים, סבבי חזרה וסבבי תרגול הושלמו באותו יום
+export type DayActivity = {
+  exercises: number;
+  seconds: number;
+  lessons?: number;
+  reviews?: number;
+  practices?: number;
+};
 
 // כרטיס חזרה של תרגיל אחד: באיזו "קופסה" הוא (1 = חדש/קשה, 5 = יודעים טוב) ומתי לחזור עליו
 export type ReviewCard = { box: number; due: string };
@@ -91,7 +98,10 @@ export function recordLessonComplete(data: LearnerData, lessonId: string, second
     ...addLessonToReview(data, lessonId, addDaysKey(1)),
     completedLessonIds,
     currentUnitId,
-    activity: { ...data.activity, [today]: { ...day, seconds: day.seconds + seconds } },
+    activity: {
+      ...data.activity,
+      [today]: { ...day, seconds: day.seconds + seconds, lessons: (day.lessons ?? 0) + 1 },
+    },
   });
 }
 
@@ -175,14 +185,34 @@ export function reviewStats(data: LearnerData) {
   };
 }
 
-// אחרי סבב חזרה: מוסיפים את הזמן לפעילות היומית
-export function recordReviewComplete(data: LearnerData, seconds: number): LearnerData {
+// אחרי סבב חזרה או תרגול: מוסיפים את הזמן ואת הסבב לפעילות היומית
+export type SessionKind = 'review' | 'practice';
+export function recordSessionComplete(data: LearnerData, kind: SessionKind, seconds: number): LearnerData {
   const today = todayKey();
   const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
+  const field = kind === 'review' ? 'reviews' : 'practices';
   return touchStreak({
     ...data,
-    activity: { ...data.activity, [today]: { ...day, seconds: day.seconds + seconds } },
+    activity: {
+      ...data.activity,
+      [today]: { ...day, seconds: day.seconds + seconds, [field]: (day[field] ?? 0) + 1 },
+    },
   });
+}
+
+// ---------- התוכנית של היום ----------
+// שלושה שלבים: שיעור חדש ← חזרה ← תרגול חופשי
+export function todayPlan(data: LearnerData, hasNextLesson: boolean) {
+  const day = data.activity[todayKey()];
+  const reviewDue = dueReviewIds(data).length;
+  return {
+    // אם אין שיעור הבא (סיימו את כל התוכן), השלב נחשב גמור
+    lessonDone: (day?.lessons ?? 0) > 0 || !hasNextLesson,
+    // חזרה גמורה כשאין יותר מה לחזור עליו היום
+    reviewDone: reviewDue === 0,
+    practiceDone: (day?.practices ?? 0) > 0,
+    reviewDue,
+  };
 }
 
 // למי שסיים שיעורים לפני שהייתה חזרה: מכניסים אותם עכשיו (זמינים כבר היום)

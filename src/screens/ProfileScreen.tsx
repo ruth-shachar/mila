@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import { StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
@@ -40,6 +41,7 @@ export default function ProfileScreen() {
 
   // איפוס: לחיצה ראשונה שואלת "בטוח/ה?", לחיצה שנייה מאפסת
   const [confirmReset, setConfirmReset] = useState(false);
+  const navigation = useNavigation();
 
   return (
     <Screen>
@@ -73,6 +75,19 @@ export default function ProfileScreen() {
           <AppText variant="subtitle">הפעילות השבוע</AppText>
           <AppText variant="caption">{weekTotal} דקות למידה השבוע</AppText>
           <WeeklyChart minutes={weeklyMinutes} />
+        </Card>
+
+        {/* מבחן מיון: למי שמרגיש/ה שהרמה לא מתאימה */}
+        <Card>
+          <AppText variant="subtitle">🧭 הרמה לא מתאימה?</AppText>
+          <AppText variant="caption">
+            מבחן קצר של 12 שאלות יתאים לך את הרמה: A1, A2 או B1.
+          </AppText>
+          <Button
+            title="למבחן המיון"
+            variant="secondary"
+            onPress={() => navigation.navigate('Placement')}
+          />
         </Card>
 
         {/* איפוס כל ההתקדמות (חוזרים למסך הפתיחה) */}

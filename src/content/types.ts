@@ -60,6 +60,16 @@ export type SpeakExercise = {
   translation?: string; // תרגום לעברית
 };
 
+// תרגיל תמונה: רואים תמונה (אימוג'י) ובוחרים את המילה באנגלית.
+export type PictureExercise = {
+  type: 'picture';
+  id: string;
+  prompt: string; // ההוראה, למשל "מה רואים בתמונה?"
+  emoji: string; // התמונה
+  options: string[]; // המילים לבחירה
+  correctIndex: number;
+};
+
 // הסימן למקום הריק במשפט
 export const BLANK = '___';
 
@@ -119,7 +129,8 @@ export type Exercise =
   | FillExercise
   | DialogueExercise
   | StoryExercise
-  | SpeakExercise;
+  | SpeakExercise
+  | PictureExercise;
 
 // התשובות הנכונות של הדיאלוג או של שאלות הסיפור, מחוברות בנקודה
 const dialogueAnswers = (exercise: DialogueExercise) =>
@@ -148,6 +159,8 @@ export function getQuestionText(exercise: Exercise): string {
       return exercise.sentence;
     case 'listen':
       return exercise.audio;
+    case 'picture':
+      return exercise.emoji;
     case 'match':
       return pairsText(exercise);
     case 'fill':
@@ -190,6 +203,7 @@ export function getAnswerText(exercise: Exercise): string {
     case 'order':
       return exercise.answer.join(' ');
     case 'listen':
+    case 'picture':
       return exercise.options[exercise.correctIndex];
     case 'match':
       return pairsText(exercise);

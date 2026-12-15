@@ -5,7 +5,8 @@ import {
   recordExercise,
   recordLessonComplete,
   recordReviewAnswer,
-  recordReviewComplete,
+  recordSessionComplete,
+  type SessionKind,
   seedReview,
 } from '../services/progress';
 import { clearSaved, loadSaved, save } from '../services/storage';
@@ -18,7 +19,7 @@ type Learner = LearnerData & {
   // fromReview = התרגיל נבדק בסבב חזרה (ולא בשיעור)
   exerciseChecked: (exerciseId: string, correct: boolean, fromReview: boolean) => void;
   lessonCompleted: (lessonId: string, seconds: number) => void;
-  reviewCompleted: (seconds: number) => void;
+  sessionCompleted: (kind: SessionKind, seconds: number) => void;
   resetProgress: () => void;
 };
 
@@ -55,7 +56,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     exerciseChecked: (exerciseId, correct, fromReview) =>
       setData((d) => recordReviewAnswer(recordExercise(d), exerciseId, correct, fromReview)),
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
-    reviewCompleted: (seconds) => setData((d) => recordReviewComplete(d, seconds)),
+    sessionCompleted: (kind, seconds) => setData((d) => recordSessionComplete(d, kind, seconds)),
     resetProgress: () => {
       clearSaved();
       setData(newLearner);

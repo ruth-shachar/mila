@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Screen from '../components/Screen';
@@ -7,8 +7,7 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
 import { getUnit, units } from '../content';
-import { currentStreak, doneToday, getLessonStatuses, reviewStats } from '../services/progress';
-import { bankSize } from '../services/practice';
+import { currentStreak, doneToday, getLessonStatuses, todayPlan } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -20,121 +19,155 @@ function getGreeting() {
   return 'ערב טוב';
 }
 
-// מסך הבית: ברכה, רצף ימים, יעד יומי וכפתור להמשך הלמידה.
+type StepProps = {
+  number: number;
+  title: string;
+  detail: string;
+  done: boolean;
+  active: boolean; // השלב הבא שצריך לעשות
+  onPress?: () => void;
+};
+
+// שורה אחת בתוכנית של היום: עיגול (מספר או ✓), כותרת והסבר קצר
+function PlanStep({ number, title, detail, done, active, onPress }: StepProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}${done ? ', הושלם' : ''}`}
+      style={({ pressed }) => [styles.step, active && styles.stepActive, pressed && styles.pressed]}
+    >
+      <View style={[styles.circle, done && styles.circleDone, active && styles.circleActive]}>
+        <AppText variant="subtitle" color={active ? colors.onPrimary : done ? colors.text : colors.textMuted}>
+          {done ? '✓' : number}
+        </AppText>
+      </View>
+      <View style={styles.stepText}>
+        <AppText variant="subtitle" color={done ? colors.textMuted : colors.text}>{title}</AppText>
+        <AppText variant="caption">{detail}</AppText>
+      </View>
+    </Pressable>
+  );
+}
+
+// מסך הבית: ברכה, התוכנית של היום (3 שלבים), והשיעורים ביחידה הנוכחית.
 export default function HomeScreen() {
-  // כל הנתונים מגיעים מהזיכרון המשותף, שנשמר במכשיר
   const learner = useLearner();
+  const navigation = useNavigation();
   const { name, dailyGoal, currentUnitId, completedLessonIds } = learner;
   const streakDays = currentStreak(learner);
   const exercisesToday = doneToday(learner);
-  const goalReached = exercisesToday >= dailyGoal;
-  const reviewDue = reviewStats(learner).due;
 
-  // היחידה הנוכחית מתוך ספריית התוכן (אם המזהה לא נמצא, לוקחים את הראשונה)
+  // היחידה הנוכחית, המצב של כל שיעור בה, והשיעור הבא
   const unit = getUnit(currentUnitId) ?? units[0];
-  // המצב של כל שיעור (סיים / נוכחי / נעול) לפי ההתקדמות של המשתמש
   const statuses = getLessonStatuses(unit, completedLessonIds);
   const doneLessons = unit.lessons.filter((l) => statuses[l.id] === 'done').length;
-  // השיעור הנוכחי. אליו מוביל "המשך ללמוד"
   const currentLesson = unit.lessons.find((l) => statuses[l.id] === 'current');
 
-  // navigation = הכלי שמעביר בין מסכים
-  const navigation = useNavigation();
-  function openLesson(lessonId?: string) {
-    if (!lessonId) return;
-    navigation.navigate('Lesson', { lessonId });
-  }
+  const plan = todayPlan(learner, !!currentLesson);
+
+  const openLesson = (lessonId: string) => navigation.navigate('Lesson', { lessonId });
+  const openReview = () => navigation.navigate('Lesson', { review: true });
+  const openPractice = () => navigation.navigate('Lesson', { practice: true });
+
+  // השלבים לפי הסדר. השלב הפעיל = הראשון שעוד לא הושלם.
+  const steps = [
+    {
+      title: 'שיעור חדש',
+      detail: currentLesson ? currentLesson.title : 'סיימת את כל השיעורים הזמינים 🎉',
+      done: plan.lessonDone,
+      onPress: currentLesson ? () => openLesson(currentLesson.id) : undefined,
+    },
+    {
+      title: 'חזרה',
+      detail: plan.reviewDue > 0 ? `${plan.reviewDue} תרגילים מחכים` : 'אין מה לחזור כרגע',
+      done: plan.reviewDone,
+      onPress: plan.reviewDue > 0 ? openReview : undefined,
+    },
+    {
+      title: 'תרגול חופשי',
+      detail: '10 תרגילים, בכל פעם חדשים',
+      done: plan.practiceDone,
+      onPress: openPractice,
+    },
+  ];
+  const activeIndex = steps.findIndex((s) => !s.done);
+  const allDone = activeIndex === -1;
 
   return (
     <Screen>
-        {/* שורה עליונה: ברכה בצד אחד ותג רצף הימים בצד השני */}
-        <View style={styles.header}>
-          <View>
-            <AppText variant="caption">{getGreeting()} 👋</AppText>
-            <AppText variant="title" color={colors.primary}>{name || 'ברוכים הבאים'}</AppText>
-          </View>
-          <View style={styles.streak}>
-            <AppText variant="subtitle" color={colors.onAccent}>🔥 {streakDays}</AppText>
-            <AppText variant="caption" color={colors.onAccent}>ימים ברצף</AppText>
-          </View>
+      {/* שורה עליונה: ברכה ותג רצף הימים */}
+      <View style={styles.header}>
+        <View>
+          <AppText variant="caption">{getGreeting()} 👋</AppText>
+          <AppText variant="title" color={colors.primary}>{name || 'ברוכים הבאים'}</AppText>
         </View>
-
-        {/* כרטיס היעד היומי */}
-        <Card>
-          <AppText variant="subtitle">היעד היומי</AppText>
-          <ProgressBar progress={Math.min(exercisesToday / dailyGoal, 1)} />
-          <AppText variant="caption">
-            {goalReached
-              ? 'עמדת ביעד של היום! 🎉'
-              : `${exercisesToday} מתוך ${dailyGoal} תרגילים · עוד ${dailyGoal - exercisesToday} ועמדת ביעד`}
-          </AppText>
-        </Card>
-
-        {/* פותח את השיעור הנוכחי במסך מלא */}
-        <Button title="המשך ללמוד" onPress={() => openLesson(currentLesson?.id)} />
-
-        {/* תרגול חופשי: סבבים חדשים מבנק המילים, בלי סוף */}
-        <Card>
-          <AppText variant="subtitle">🏋️ תרגול חופשי</AppText>
-          <AppText variant="caption">
-            סבב של 10 תרגילים חדשים בכל פעם, מתוך {bankSize(unit.level).words} מילים ו-
-            {bankSize(unit.level).sentences} משפטים. תמיד יש עוד!
-          </AppText>
-          <Button
-            title="לתרגול"
-            variant="secondary"
-            onPress={() => navigation.navigate('Lesson', { practice: true })}
-          />
-        </Card>
-
-        {/* תזכורת לחזרה, רק כשיש תרגילים שהגיע זמנם */}
-        {reviewDue > 0 && (
-          <Card>
-            <AppText variant="subtitle">🧠 {reviewDue} תרגילים מחכים לחזרה</AppText>
-            <AppText variant="caption">כמה דקות של חזרה עכשיו ישמרו את מה שלמדת בזיכרון.</AppText>
-            <Button
-              title="לחזרה"
-              variant="secondary"
-              onPress={() => navigation.navigate('Lesson', { review: true })}
-            />
-          </Card>
-        )}
-
-        {/* היחידה הנוכחית ורשימת השיעורים שלה */}
-        <View style={styles.unit}>
-          <AppText variant="caption">
-            רמה {unit.level} · יחידה {unit.number}
-          </AppText>
-          <AppText variant="subtitle">{unit.title}</AppText>
-          <AppText variant="caption">🎯 בסוף היחידה: {unit.goal}</AppText>
-          <AppText variant="caption">
-            {doneLessons} מתוך {unit.lessons.length} שיעורים הושלמו
-          </AppText>
+        <View style={styles.streak}>
+          <AppText variant="subtitle" color={colors.onAccent}>🔥 {streakDays}</AppText>
+          <AppText variant="caption" color={colors.onAccent}>ימים ברצף</AppText>
         </View>
-        <View style={styles.lessons}>
-          {unit.lessons.map((lesson) => (
-            <LessonItem
-              key={lesson.id}
-              lesson={lesson}
-              status={statuses[lesson.id]}
-              onPress={() => openLesson(lesson.id)}
+      </View>
+
+      {/* התוכנית של היום */}
+      <Card>
+        <AppText variant="subtitle">התוכנית של היום</AppText>
+        <View style={styles.steps}>
+          {steps.map((step, i) => (
+            <PlanStep
+              key={step.title}
+              number={i + 1}
+              title={step.title}
+              detail={step.detail}
+              done={step.done}
+              active={i === activeIndex}
+              onPress={step.onPress}
             />
           ))}
         </View>
 
-        {/* מבחן מיון: למי שיודע כבר קצת אנגלית */}
-        <Card>
-          <AppText variant="subtitle">🧭 לא בטוח/ה ברמה?</AppText>
-          <AppText variant="caption">
-            מבחן קצר של 12 שאלות יתאים לך את הרמה: A1, A2 או B1.
-          </AppText>
+        {allDone ? (
+          <>
+            <AppText style={styles.center}>סיימת את התוכנית של היום! 🎉</AppText>
+            <Button title="עוד סבב תרגול 💪" onPress={openPractice} />
+          </>
+        ) : (
           <Button
-            title="למבחן המיון"
-            variant="secondary"
-            onPress={() => navigation.navigate('Placement')}
+            title={`לשלב הבא: ${steps[activeIndex].title}`}
+            onPress={steps[activeIndex].onPress ?? openPractice}
           />
-        </Card>
-      </Screen>
+        )}
+
+        {/* היעד היומי */}
+        <View style={styles.goal}>
+          <ProgressBar progress={Math.min(exercisesToday / dailyGoal, 1)} />
+          <AppText variant="caption">
+            {exercisesToday >= dailyGoal
+              ? `עמדת ביעד היומי של ${dailyGoal} תרגילים ⭐`
+              : `היעד היומי: ${exercisesToday} מתוך ${dailyGoal} תרגילים`}
+          </AppText>
+        </View>
+      </Card>
+
+      {/* היחידה הנוכחית ורשימת השיעורים שלה */}
+      <View style={styles.unit}>
+        <AppText variant="caption">
+          רמה {unit.level} · יחידה {unit.number} · {doneLessons} מתוך {unit.lessons.length} שיעורים
+        </AppText>
+        <AppText variant="subtitle">{unit.title}</AppText>
+        <AppText variant="caption">🎯 בסוף היחידה: {unit.goal}</AppText>
+      </View>
+      <View style={styles.lessons}>
+        {unit.lessons.map((lesson) => (
+          <LessonItem
+            key={lesson.id}
+            lesson={lesson}
+            status={statuses[lesson.id]}
+            onPress={() => openLesson(lesson.id)}
+          />
+        ))}
+      </View>
+    </Screen>
   );
 }
 
@@ -144,8 +177,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  unit: { gap: 2, marginTop: spacing.sm },
-  lessons: { gap: spacing.sm },
   streak: {
     backgroundColor: colors.accent,
     borderRadius: radius.md,
@@ -153,4 +184,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     alignItems: 'center',
   },
+  steps: { gap: spacing.xs },
+  step: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+  },
+  stepActive: { backgroundColor: colors.primarySoft },
+  pressed: { opacity: 0.7 },
+  circle: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    borderColor: colors.textMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // ירוק רך עם טקסט כהה (טקסט לבן על ירוק לא קריא מספיק)
+  circleDone: { backgroundColor: colors.successSoft, borderColor: colors.success },
+  circleActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  stepText: { flex: 1, gap: 2 },
+  center: { textAlign: 'center' },
+  goal: { gap: spacing.xs, marginTop: spacing.xs },
+  unit: { gap: 2, marginTop: spacing.sm },
+  lessons: { gap: spacing.sm },
 });
