@@ -1,10 +1,20 @@
 import type { LessonContent } from '../types';
 
-// יחידה 1, שיעור 2: מי אני
+// A1 · יחידה 1 · שיעור 2: מי אני
+// בסיפור: סאם מכיר לנועה את סבתא רות.
 export const lesson: LessonContent = {
   id: 'u1-l2',
   title: 'מי אני',
-  subtitle: 'My name is, I am from',
+  subtitle: "My name is, I'm, Where are you from?",
+  tip: {
+    title: "I am = I'm",
+    body: "בשיחה רגילה באנגלית מקצרים מילים. במקום I am אומרים I'm, והגרש (') מסמן שאות נעלמה. ועוד דבר חשוב: בעברית אומרים \"אני נועה\", אבל באנגלית חייבים את am: I am Noa.",
+    examples: [
+      { en: "I'm Noa.", he: 'אני נועה.' },
+      { en: "I'm from Israel.", he: 'אני מישראל.' },
+      { en: "What's your name?", he: "איך קוראים לך? (What is = What's)" },
+    ],
+  },
   exercises: [
     {
       type: 'choice',
@@ -15,32 +25,8 @@ export const lesson: LessonContent = {
       correctIndex: 0,
     },
     {
-      type: 'choice',
-      id: 'u1-l2-e2',
-      prompt: 'מה הפירוש בעברית?',
-      word: 'I am from Israel',
-      options: ['אני גר בישראל', 'אני מישראל', 'אני אוהב את ישראל', 'אני נוסע לישראל'],
-      correctIndex: 1,
-    },
-    {
-      type: 'choice',
-      id: 'u1-l2-e3',
-      prompt: 'איך אומרים באנגלית?',
-      word: 'נעים להכיר',
-      options: ['See you later', 'Good morning', 'Nice to meet you', 'Thank you'],
-      correctIndex: 2,
-    },
-    {
-      type: 'choice',
-      id: 'u1-l2-e4',
-      prompt: 'מה הפירוש בעברית?',
-      word: 'How are you?',
-      options: ['מי אתה?', 'מאיפה אתה?', 'בן כמה אתה?', 'מה שלומך?'],
-      correctIndex: 3,
-    },
-    {
       type: 'fill',
-      id: 'u1-l2-e6',
+      id: 'u1-l2-e2',
       prompt: 'השלימו את המשפט',
       sentence: 'I ___ from Israel.',
       translation: 'אני מישראל.',
@@ -50,21 +36,51 @@ export const lesson: LessonContent = {
     },
     {
       type: 'fill',
-      id: 'u1-l2-e7',
+      id: 'u1-l2-e3',
       prompt: 'השלימו את המשפט',
-      sentence: 'My name ___ Dana.',
-      translation: 'קוראים לי דנה.',
+      sentence: 'My name ___ Sam.',
+      translation: 'קוראים לי סאם.',
       options: ['am', 'is', 'are'],
       correctIndex: 1,
-      explanation: 'My name (השם שלי) הוא דבר אחד, ולכן משתמשים ב-is. בעברית אפשר לדלג על המילה הזו, באנגלית חייבים אותה.',
+      explanation: 'My name (השם שלי) הוא דבר אחד, ולכן משתמשים ב-is. בעברית מדלגים על המילה הזו, באנגלית חייבים אותה.',
+    },
+    {
+      type: 'listen',
+      id: 'u1-l2-e4',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'Nice to meet you',
+      options: ['Nice to see you', 'Nice to meet you', 'Nice to eat you'],
+      correctIndex: 1,
+    },
+    {
+      type: 'dialogue',
+      id: 'u1-l2-e5',
+      prompt: 'את/ה נועה. בחרו מה לענות',
+      scene: '🏠 סאם מכיר לנועה את סבתא שלו, רות',
+      lines: [
+        { kind: 'say', speaker: 'Grandma Ruth', text: "Hello, dear! What's your name?", translation: 'שלום, יקירתי! איך קוראים לך?' },
+        { kind: 'choose', options: ["I'm Ruth.", 'My name is Noa.', "I'm from London."], correctIndex: 1 },
+        { kind: 'say', speaker: 'Grandma Ruth', text: 'Nice to meet you, Noa! Where are you from?', translation: 'נעים להכיר, נועה! מאיפה את?' },
+        { kind: 'choose', options: ["I'm from Israel.", "I'm Israel.", 'My name is Israel.'], correctIndex: 0 },
+        { kind: 'say', speaker: 'Grandma Ruth', text: 'Israel! How lovely. Come in, come in!', translation: 'ישראל! איזה יופי. היכנסי, היכנסי!' },
+        { kind: 'choose', options: ["I'm fine.", 'Goodbye!', 'Thank you!'], correctIndex: 2 },
+      ],
     },
     {
       type: 'order',
-      id: 'u1-l2-e5',
+      id: 'u1-l2-e6',
       prompt: 'בנו את המשפט באנגלית',
-      sentence: 'קוראים לי דנה',
-      answer: ['My', 'name', 'is', 'Dana'],
+      sentence: 'אני מישראל.',
+      answer: ["I'm", 'from', 'Israel.'],
       extras: ['am'],
+    },
+    {
+      type: 'choice',
+      id: 'u1-l2-e7',
+      prompt: 'מה הפירוש בעברית?',
+      word: 'Where are you from?',
+      options: ['מי את/ה?', 'מאיפה את/ה?', 'איך קוראים לך?', 'מה שלומך?'],
+      correctIndex: 1,
     },
   ],
 };
