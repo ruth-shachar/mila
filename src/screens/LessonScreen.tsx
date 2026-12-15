@@ -4,9 +4,10 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Screen from '../components/Screen';
 import Button from '../components/Button';
-import ChoiceOption, { ChoiceState } from '../components/ChoiceOption';
 import ProgressBar from '../components/ProgressBar';
+import ExerciseView from '../components/exercises/ExerciseView';
 import { getLesson } from '../content';
+import { getAnswerText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -18,11 +19,11 @@ export default function LessonScreen() {
   const lesson = getLesson(route.params.lessonId);
 
   // index = באיזה תרגיל אנחנו (מתחיל מ-0)
-  // selected = איזו תשובה נבחרה (null = עוד לא נבחרה)
+  // answer = מה התרגיל דיווח: true = נכון, false = לא נכון, null = עוד לא ענו
   // checked = האם כבר לחצו "בדיקה" בתרגיל הנוכחי
   // correctCount = כמה תשובות נכונות היו עד עכשיו
   const [index, setIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
 
@@ -51,7 +52,7 @@ export default function LessonScreen() {
   // מתחילים את השיעור מההתחלה
   function restart() {
     setIndex(0);
-    setSelected(null);
+    setAnswer(null);
     setChecked(false);
     setCorrectCount(0);
   }
@@ -80,25 +81,18 @@ export default function LessonScreen() {
 
   // ---------- תרגיל ----------
   const exercise = lesson.exercises[index];
-  const isCorrect = selected === exercise.correctIndex;
-
-  // מחשבים את המצב של כל תשובה לפי מה שקרה עד עכשיו
-  function getState(i: number): ChoiceState {
-    if (!checked) return i === selected ? 'selected' : 'idle';
-    if (i === exercise.correctIndex) return 'correct'; // אחרי בדיקה תמיד מראים את הנכונה
-    if (i === selected) return 'wrong';
-    return 'faded';
-  }
+  const isCorrect = answer === true;
+  const answerText = getAnswerText(exercise);
 
   function check() {
     setChecked(true);
     if (isCorrect) setCorrectCount(correctCount + 1);
   }
 
-  // עוברים לתרגיל הבא ומנקים את הבחירה
+  // עוברים לתרגיל הבא ומנקים את התשובה
   function next() {
     setIndex(index + 1);
-    setSelected(null);
+    setAnswer(null);
     setChecked(false);
   }
 
@@ -127,24 +121,13 @@ export default function LessonScreen() {
           </AppText>
         </View>
 
-        {/* השאלה */}
-        <View style={styles.question}>
-          <AppText variant="caption">{exercise.prompt}</AppText>
-          <AppText variant="title" color={colors.primary}>{exercise.word}</AppText>
-        </View>
-
-        {/* התשובות. אחרי הבדיקה אי אפשר לשנות בחירה */}
-        <View style={styles.options}>
-          {exercise.options.map((option, i) => (
-            <ChoiceOption
-              key={`${exercise.id}-${i}`}
-              label={option}
-              state={getState(i)}
-              disabled={checked}
-              onPress={() => setSelected(i)}
-            />
-          ))}
-        </View>
+        {/* התרגיל עצמו. key = מזהה התרגיל, כדי שכל תרגיל חדש יתחיל נקי */}
+        <ExerciseView
+          key={exercise.id}
+          exercise={exercise}
+          checked={checked}
+          onAnswerChange={setAnswer}
+        />
 
         {/* משוב אחרי הבדיקה */}
         {checked && (
@@ -152,17 +135,19 @@ export default function LessonScreen() {
             <AppText variant="subtitle">{isCorrect ? 'כל הכבוד! 🎉' : 'כמעט! 💪'}</AppText>
             <AppText>
               {isCorrect
-                ? `${exercise.word} = ${exercise.options[exercise.correctIndex]}`
-                : `התשובה הנכונה: ${exercise.options[exercise.correctIndex]}`}
+                ? exercise.type === 'choice'
+                  ? `${exercise.word} = ${answerText}`
+                  : answerText
+                : `התשובה הנכונה: ${answerText}`}
             </AppText>
           </View>
         )}
 
-        {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שבחרו). אחרי: "המשך" */}
+        {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
         {checked ? (
           <Button title={index + 1 === total ? 'לסיום השיעור' : 'המשך'} onPress={next} />
         ) : (
-          <Button title="בדיקה" disabled={selected === null} onPress={check} />
+          <Button title="בדיקה" disabled={answer === null} onPress={check} />
         )}
       </Screen>
   );
@@ -170,8 +155,6 @@ export default function LessonScreen() {
 
 const styles = StyleSheet.create({
   top: { gap: spacing.xs },
-  question: { gap: spacing.xs },
-  options: { gap: spacing.sm },
   feedback: { padding: spacing.md, borderRadius: radius.md, gap: spacing.xs },
   feedbackCorrect: { backgroundColor: colors.successSoft },
   feedbackWrong: { backgroundColor: colors.accentSoft },

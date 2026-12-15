@@ -6,6 +6,7 @@ export const lesson: LessonContent = {
   title: 'מי אני',
   exercises: [
     {
+      type: 'choice',
       id: 'u1-l2-e1',
       prompt: 'איך אומרים באנגלית?',
       word: 'קוראים לי…',
@@ -13,6 +14,7 @@ export const lesson: LessonContent = {
       correctIndex: 0,
     },
     {
+      type: 'choice',
       id: 'u1-l2-e2',
       prompt: 'מה הפירוש בעברית?',
       word: 'I am from Israel',
@@ -20,6 +22,7 @@ export const lesson: LessonContent = {
       correctIndex: 1,
     },
     {
+      type: 'choice',
       id: 'u1-l2-e3',
       prompt: 'איך אומרים באנגלית?',
       word: 'נעים להכיר',
@@ -27,6 +30,7 @@ export const lesson: LessonContent = {
       correctIndex: 2,
     },
     {
+      type: 'choice',
       id: 'u1-l2-e4',
       prompt: 'מה הפירוש בעברית?',
       word: 'How are you?',

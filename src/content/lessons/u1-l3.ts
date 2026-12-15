@@ -6,6 +6,7 @@ export const lesson: LessonContent = {
   title: 'מספרים 1–10',
   exercises: [
     {
+      type: 'choice',
       id: 'u1-l3-e1',
       prompt: 'איך אומרים באנגלית?',
       word: '3',
@@ -13,6 +14,7 @@ export const lesson: LessonContent = {
       correctIndex: 1,
     },
     {
+      type: 'choice',
       id: 'u1-l3-e2',
       prompt: 'איזה מספר זה?',
       word: 'seven',
@@ -20,6 +22,7 @@ export const lesson: LessonContent = {
       correctIndex: 0,
     },
     {
+      type: 'choice',
       id: 'u1-l3-e3',
       prompt: 'איך אומרים באנגלית?',
       word: '8',
@@ -27,6 +30,7 @@ export const lesson: LessonContent = {
       correctIndex: 2,
     },
     {
+      type: 'choice',
       id: 'u1-l3-e4',
       prompt: 'איזה מספר זה?',
       word: 'ten',
@@ -34,6 +38,7 @@ export const lesson: LessonContent = {
       correctIndex: 3,
     },
     {
+      type: 'choice',
       id: 'u1-l3-e5',
       prompt: 'איך אומרים באנגלית?',
       word: '1',

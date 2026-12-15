@@ -6,6 +6,7 @@ export const lesson: LessonContent = {
   title: 'שלום!',
   exercises: [
     {
+      type: 'choice',
       id: 'u1-l1-e1',
       prompt: 'איך אומרים באנגלית?',
       word: 'שלום',
@@ -13,6 +14,7 @@ export const lesson: LessonContent = {
       correctIndex: 1,
     },
     {
+      type: 'choice',
       id: 'u1-l1-e2',
       prompt: 'איך אומרים באנגלית?',
       word: 'להתראות',
@@ -20,6 +22,7 @@ export const lesson: LessonContent = {
       correctIndex: 0,
     },
     {
+      type: 'choice',
       id: 'u1-l1-e3',
       prompt: 'מה הפירוש בעברית?',
       word: 'Thank you',
@@ -27,6 +30,7 @@ export const lesson: LessonContent = {
       correctIndex: 2,
     },
     {
+      type: 'choice',
       id: 'u1-l1-e4',
       prompt: 'איך אומרים באנגלית?',
       word: 'בבקשה',
