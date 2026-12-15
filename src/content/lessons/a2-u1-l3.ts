@@ -81,5 +81,12 @@ export const lesson: LessonContent = {
       options: ['אני לא ישן/ה טוב.', 'לא ישנתי טוב.', 'לא אישן טוב.', 'ישנתי טוב.'],
       correctIndex: 1,
     },
+    {
+      type: 'speak',
+      id: 'a2-u1-l3-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Do you like football?',
+      translation: 'את/ה אוהב/ת כדורגל?',
+    },
   ],
 };

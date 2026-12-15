@@ -69,5 +69,12 @@ export const lesson: LessonContent = {
         { en: 'Goodbye', he: 'להתראות' },
       ],
     },
+    {
+      type: 'speak',
+      id: 'u1-l5-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Welcome to London!',
+      translation: 'ברוכים הבאים ללונדון!',
+    },
   ],
 };

@@ -81,5 +81,12 @@ export const lesson: LessonContent = {
       options: ['Could I have the ball, please?', 'Could I have the bill, please?', 'Could I have the bell, please?'],
       correctIndex: 1,
     },
+    {
+      type: 'speak',
+      id: 'b1-u1-l2-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Could I have a latte, please?',
+      translation: 'אפשר לקבל לאטה, בבקשה?',
+    },
   ],
 };

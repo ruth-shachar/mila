@@ -86,5 +86,12 @@ export const lesson: LessonContent = {
       options: ['מי את/ה?', 'מאיפה את/ה?', 'איך קוראים לך?', 'מה שלומך?'],
       correctIndex: 1,
     },
+    {
+      type: 'speak',
+      id: 'u1-l2-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Nice to meet you.',
+      translation: 'נעים להכיר.',
+    },
   ],
 };

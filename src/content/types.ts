@@ -51,6 +51,15 @@ export type FillExercise = {
   explanation?: string; // הסבר קצר בעברית שמופיע אחרי הבדיקה
 };
 
+// תרגיל דיבור: קוראים משפט באנגלית בקול, והאפליקציה בודקת מה שמעה.
+export type SpeakExercise = {
+  type: 'speak';
+  id: string;
+  prompt: string; // ההוראה, למשל "הקריאו את המשפט בקול"
+  sentence: string; // המשפט באנגלית
+  translation?: string; // תרגום לעברית
+};
+
 // הסימן למקום הריק במשפט
 export const BLANK = '___';
 
@@ -109,7 +118,8 @@ export type Exercise =
   | MatchExercise
   | FillExercise
   | DialogueExercise
-  | StoryExercise;
+  | StoryExercise
+  | SpeakExercise;
 
 // התשובות הנכונות של הדיאלוג או של שאלות הסיפור, מחוברות בנקודה
 const dialogueAnswers = (exercise: DialogueExercise) =>
@@ -145,6 +155,7 @@ export function getQuestionText(exercise: Exercise): string {
       return getAnswerText(exercise);
     case 'dialogue':
     case 'story':
+    case 'speak':
       return getAnswerText(exercise);
   }
 }
@@ -189,5 +200,7 @@ export function getAnswerText(exercise: Exercise): string {
       return dialogueAnswers(exercise);
     case 'story':
       return storyAnswers(exercise);
+    case 'speak':
+      return exercise.sentence;
   }
 }

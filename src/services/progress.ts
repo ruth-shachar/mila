@@ -106,9 +106,10 @@ const MAX_BOX = BOX_DAYS.length;
 // כמה תרגילים בכל סבב חזרה
 const REVIEW_SIZE = 10;
 
-// רק תרגילים קצרים נכנסים לחזרה (דיאלוג וסיפור ארוכים מדי לסבב מהיר)
+// רק תרגילים קצרים נכנסים לחזרה (דיאלוג וסיפור ארוכים מדי לסבב מהיר,
+// ודיבור צריך מיקרופון, שלא תמיד אפשר בחזרה מהירה)
 export function isReviewable(exercise: Exercise): boolean {
-  return exercise.type !== 'dialogue' && exercise.type !== 'story';
+  return exercise.type !== 'dialogue' && exercise.type !== 'story' && exercise.type !== 'speak';
 }
 
 // מוסיף את תרגילי השיעור לחזרה (רק כאלה שעוד לא שם)

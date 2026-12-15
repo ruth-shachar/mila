@@ -6,6 +6,7 @@ import StoryExerciseView from './StoryExerciseView';
 import ListenExerciseView from './ListenExerciseView';
 import MatchExerciseView from './MatchExerciseView';
 import OrderExerciseView from './OrderExerciseView';
+import SpeakExerciseView from './SpeakExerciseView';
 
 type Props = {
   exercise: Exercise;
@@ -44,6 +45,10 @@ export default function ExerciseView({ exercise, checked, onAnswerChange }: Prop
     case 'story':
       return (
         <StoryExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+      );
+    case 'speak':
+      return (
+        <SpeakExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
       );
   }
 }

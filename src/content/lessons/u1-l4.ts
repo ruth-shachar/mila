@@ -87,5 +87,12 @@ export const lesson: LessonContent = {
       options: ['תיק כחול', 'תיק ירוק', 'דשא ירוק', 'כובע ירוק'],
       correctIndex: 1,
     },
+    {
+      type: 'speak',
+      id: 'u1-l4-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'The sky is blue.',
+      translation: 'השמיים כחולים.',
+    },
   ],
 };

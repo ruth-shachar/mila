@@ -70,5 +70,12 @@ export const lesson: LessonContent = {
       answer: ['I', "didn't", 'go', 'to', 'school.'],
       extras: ['went'],
     },
+    {
+      type: 'speak',
+      id: 'a2-u1-l4-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'How was your day?',
+      translation: 'איך היה היום שלך?',
+    },
   ],
 };

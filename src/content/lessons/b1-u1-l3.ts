@@ -84,5 +84,12 @@ export const lesson: LessonContent = {
       options: ['כל אחד עושה את הטעות.', 'אף אחד לא טועה.', 'כולם עושים טעויות.', 'כולם טעו פעם אחת.'],
       correctIndex: 2,
     },
+    {
+      type: 'speak',
+      id: 'b1-u1-l3-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'If it rains, we will stay at home.',
+      translation: 'אם ירד גשם, נישאר בבית.',
+    },
   ],
 };

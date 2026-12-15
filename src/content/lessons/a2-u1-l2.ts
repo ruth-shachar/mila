@@ -82,5 +82,12 @@ export const lesson: LessonContent = {
       answer: ['I', 'saw', 'Sam', 'yesterday.'],
       extras: ['see'],
     },
+    {
+      type: 'speak',
+      id: 'a2-u1-l2-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Yesterday I played football.',
+      translation: 'אתמול שיחקתי כדורגל.',
+    },
   ],
 };

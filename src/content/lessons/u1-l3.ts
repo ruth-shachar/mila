@@ -88,5 +88,12 @@ export const lesson: LessonContent = {
       answer: ["I'm", 'ten', 'years', 'old.'],
       extras: ['have'],
     },
+    {
+      type: 'speak',
+      id: 'u1-l3-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I'm sixteen years old.",
+      translation: 'אני בן/בת 16.',
+    },
   ],
 };

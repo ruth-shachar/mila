@@ -94,5 +94,12 @@ export const lesson: LessonContent = {
       ],
       correctIndex: 0,
     },
+    {
+      type: 'speak',
+      id: 'a2-u1-l1-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'I wake up at seven.',
+      translation: 'אני מתעורר/ת בשבע.',
+    },
   ],
 };

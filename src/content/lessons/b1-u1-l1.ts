@@ -92,5 +92,12 @@ export const lesson: LessonContent = {
       options: ['Have you ever seen a board?', 'Have you never been abroad?', 'Have you ever been abroad?'],
       correctIndex: 2,
     },
+    {
+      type: 'speak',
+      id: 'b1-u1-l1-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Have you ever been to London?',
+      translation: 'היית פעם בלונדון?',
+    },
   ],
 };

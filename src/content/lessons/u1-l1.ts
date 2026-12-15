@@ -89,5 +89,12 @@ export const lesson: LessonContent = {
       correctIndex: 1,
       explanation: 'כשנפרדים אומרים Goodbye (או Bye). את Hello אומרים כשנפגשים.',
     },
+    {
+      type: 'speak',
+      id: 'u1-l1-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Good morning, Sam!',
+      translation: 'בוקר טוב, סאם!',
+    },
   ],
 };

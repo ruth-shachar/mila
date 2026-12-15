@@ -72,5 +72,12 @@ export const lesson: LessonContent = {
       answer: ["I've", 'already', 'finished', 'my', 'shift.'],
       extras: ['did'],
     },
+    {
+      type: 'speak',
+      id: 'b1-u1-l4-e7',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I've already finished my shift.",
+      translation: 'כבר סיימתי את המשמרת שלי.',
+    },
   ],
 };
