@@ -31,9 +31,21 @@ export type ListenExercise = {
   correctIndex: number; // המיקום של התשובה הנכונה ברשימה (מתחיל מ-0)
 };
 
+// תרגיל התאמת זוגות: מחברים כל מילה באנגלית לתרגום שלה בעברית.
+export type MatchExercise = {
+  type: 'match';
+  id: string;
+  prompt: string; // ההוראה, למשל "התאימו כל מילה לתרגום שלה"
+  pairs: { en: string; he: string }[]; // הזוגות הנכונים (מומלץ 3–5)
+};
+
 // כל סוגי התרגילים שהמנוע מכיר.
 // סוג חדש = טיפוס חדש למעלה + להוסיף אותו כאן עם | ("או").
-export type Exercise = ChoiceExercise | OrderExercise | ListenExercise;
+export type Exercise = ChoiceExercise | OrderExercise | ListenExercise | MatchExercise;
+
+// כל הזוגות כטקסט אחד, למשל "Hello = שלום · Goodbye = להתראות"
+const pairsText = (exercise: MatchExercise) =>
+  exercise.pairs.map((p) => `${p.en} = ${p.he}`).join(' · ');
 
 // מה שואלים בתרגיל (המילה או המשפט), להצגה במשוב.
 export function getQuestionText(exercise: Exercise): string {
@@ -44,6 +56,8 @@ export function getQuestionText(exercise: Exercise): string {
       return exercise.sentence;
     case 'listen':
       return exercise.audio;
+    case 'match':
+      return pairsText(exercise);
   }
 }
 
@@ -63,5 +77,7 @@ export function getAnswerText(exercise: Exercise): string {
       return exercise.answer.join(' ');
     case 'listen':
       return exercise.options[exercise.correctIndex];
+    case 'match':
+      return pairsText(exercise);
   }
 }

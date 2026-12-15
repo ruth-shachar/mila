@@ -37,5 +37,16 @@ export const lesson: LessonContent = {
       options: ['Sorry', 'Thank you', 'No', 'Please'],
       correctIndex: 3,
     },
+    {
+      type: 'match',
+      id: 'u1-l1-e5',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'Hello', he: 'שלום' },
+        { en: 'Goodbye', he: 'להתראות' },
+        { en: 'Thank you', he: 'תודה' },
+        { en: 'Please', he: 'בבקשה' },
+      ],
+    },
   ],
 };

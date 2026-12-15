@@ -1,6 +1,7 @@
 import type { Exercise } from '../../content/types';
 import ChoiceExerciseView from './ChoiceExerciseView';
 import ListenExerciseView from './ListenExerciseView';
+import MatchExerciseView from './MatchExerciseView';
 import OrderExerciseView from './OrderExerciseView';
 
 type Props = {
@@ -24,6 +25,10 @@ export default function ExerciseView({ exercise, checked, onAnswerChange }: Prop
     case 'listen':
       return (
         <ListenExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+      );
+    case 'match':
+      return (
+        <MatchExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
       );
   }
 }
