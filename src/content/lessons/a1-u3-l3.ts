@@ -1,0 +1,106 @@
+import type { LessonContent } from '../types';
+
+// A1 · יחידה 3 · שיעור 3: אני אוהב/ת, אני לא אוהב/ת
+// בסיפור: ארוחת צהריים אצל סבתא רות. מי אוהב מה?
+export const lesson: LessonContent = {
+  id: 'a1-u3-l3',
+  title: 'אוהב, לא אוהב',
+  subtitle: "I like… · I don't like…",
+  tip: {
+    title: "like ו-don't like",
+    points: [
+      { text: 'אוהבים משהו:', example: 'I like pizza.' },
+      { text: 'לא אוהבים: מוסיפים don\'t לפני like:', example: "I don't like fish." },
+      { text: 'עם he, she ו-it מוסיפים s ל-like, ובשלילה אומרים doesn\'t:', example: "Sam likes cake. Leo doesn't like water." },
+    ],
+    examples: [
+      { en: 'I like chocolate.', he: 'אני אוהב/ת שוקולד.' },
+      { en: "I don't like tea.", he: 'אני לא אוהב/ת תה.' },
+      { en: "Leo doesn't like water.", he: 'ליאו לא אוהב מים.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'a1-u3-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Lunch at Grandma Ruth’s',
+      place: '🍽️',
+      props: ['🥗', '🍞', '🥛'],
+      lines: [
+        { speaker: 'Grandma Ruth', text: 'Do you like fish, Noa?', translation: 'את אוהבת דג, נועה?', show: '🐟' },
+        { speaker: 'Noa', text: "Sorry, I don't like fish.", translation: 'סליחה, אני לא אוהבת דג.' },
+        { speaker: 'Grandma Ruth', text: 'And soup?', translation: 'ומרק?', show: '🥣' },
+        { speaker: 'Noa', text: 'Yes! I like soup.', translation: 'כן! אני אוהבת מרק.' },
+        { speaker: 'Sam', text: 'I like everything!', translation: 'אני אוהב הכול!', show: '😋' },
+        { speaker: 'Leo', text: 'Meow!', translation: 'מיאו!' },
+        { speaker: 'Grandma Ruth', text: 'Leo likes fish!', translation: 'ליאו אוהב דג!', show: '🐱🐟' },
+      ],
+      questions: [
+        { question: 'מה נועה לא אוהבת?', options: ['מרק', 'דג', 'עוגה'], correctIndex: 1 },
+        { question: 'מי אוהב דג?', options: ['נועה', 'ליאו', 'אף אחד'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'a1-u3-l3-e2',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I ___ like fish.',
+      translation: 'אני לא אוהב/ת דג.',
+      options: ["don't", "doesn't", 'not'],
+      correctIndex: 0,
+      explanation: "עם I אומרים don't: I don't like.",
+    },
+    {
+      type: 'fill',
+      id: 'a1-u3-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Sam ___ chocolate cake.',
+      translation: 'סאם אוהב עוגת שוקולד.',
+      options: ['like', 'likes', 'liking'],
+      correctIndex: 1,
+      explanation: 'סאם הוא he, אז מוסיפים s: likes.',
+    },
+    {
+      type: 'fill',
+      id: 'a1-u3-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Leo ___ like water.',
+      translation: 'ליאו לא אוהב מים.',
+      options: ["don't", "doesn't", 'no'],
+      correctIndex: 1,
+      explanation: "עם he, she ו-it השלילה היא doesn't.",
+    },
+    {
+      type: 'choice',
+      id: 'a1-u3-l3-e5',
+      prompt: 'איך אומרים באנגלית?',
+      word: 'אני לא אוהב/ת תה.',
+      options: ['I not like tea.', "I don't like tea.", "I doesn't like tea.", 'I like no tea.'],
+      correctIndex: 1,
+    },
+    {
+      type: 'order',
+      id: 'a1-u3-l3-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'סבתא רות אוהבת ספרים.',
+      answer: ['Grandma', 'Ruth', 'likes', 'books.'],
+      extras: ['like'],
+    },
+    {
+      type: 'listen',
+      id: 'a1-u3-l3-e7',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "I don't like fish.",
+      options: ['I like fish.', "I don't like fish.", "I don't like milk."],
+      correctIndex: 1,
+    },
+    {
+      type: 'speak',
+      id: 'a1-u3-l3-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I like soup, but I don't like fish.",
+      translation: 'אני אוהב/ת מרק, אבל אני לא אוהב/ת דג.',
+    },
+  ],
+};

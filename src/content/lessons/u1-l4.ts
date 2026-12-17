@@ -20,6 +20,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'u1-l4-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "At the shop",
+      place: "🛍️",
+      props: ["👕","🪞","👗"],
+      lines: [
+        { speaker: "Sam", text: "Look! A red T-shirt.", translation: "תראי! חולצה אדומה.", show: "👕" },
+        { speaker: "Noa", text: "No, thank you. I like blue.", translation: "לא, תודה. אני אוהבת כחול.", show: "🔵" },
+        { speaker: "Sam", text: "OK! Here is a blue T-shirt.", translation: "אוקיי! הנה חולצה כחולה." },
+        { speaker: "Noa", text: "Thank you, Sam!", translation: "תודה, סאם!" },
+        { speaker: "Sam", text: "And this green hat is for me!", translation: "והכובע הירוק הזה בשבילי!", show: "🧢" },
+      ],
+      questions: [
+        { question: "איזה צבע נועה אוהבת?", options: ["אדום","כחול","ירוק"], correctIndex: 1 },
+        { question: "מה סאם לוקח לעצמו?", options: ["כובע ירוק","חולצה אדומה","שמלה"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'match',
       id: 'u1-l4-e1',
       prompt: 'התאימו כל צבע לתרגום שלו',

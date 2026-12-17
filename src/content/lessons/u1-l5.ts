@@ -7,6 +7,26 @@ export const lesson: LessonContent = {
   subtitle: 'חזרה על היחידה: סיפור ושיחה',
   exercises: [
     {
+      type: 'video',
+      id: 'u1-l5-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Tea with Grandma Ruth",
+      place: "☕",
+      props: ["🫖","🛋️","🪴"],
+      lines: [
+        { speaker: "Grandma Ruth", text: "Welcome, Noa! Tea?", translation: "ברוכה הבאה, נועה! תה?", show: "🍵" },
+        { speaker: "Noa", text: "Yes, please!", translation: "כן, בבקשה!" },
+        { speaker: "Grandma Ruth", text: "And cake?", translation: "ועוגה?", show: "🍰" },
+        { speaker: "Noa", text: "No, thank you.", translation: "לא, תודה." },
+        { speaker: "Sam", text: "More cake for me!", translation: "יותר עוגה בשבילי!" },
+        { speaker: "Leo", text: "Meow!", translation: "מיאו!", show: "🐱" },
+      ],
+      questions: [
+        { question: "מה נועה שותה?", options: ["תה","קפה","מים"], correctIndex: 0 },
+        { question: "מי רוצה עוד עוגה?", options: ["נועה","סאם","סבתא רות"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'story',
       id: 'u1-l5-e1',
       prompt: 'קראו או הקשיבו, וענו על השאלות',

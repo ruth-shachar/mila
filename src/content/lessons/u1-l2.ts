@@ -21,6 +21,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'u1-l2-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Nice to meet you",
+      place: "🏡",
+      props: ["🌷","🚪","🪴"],
+      lines: [
+        { speaker: "Sam", text: "Hi! I'm Sam. What's your name?", translation: "היי! אני סאם. איך קוראים לך?" },
+        { speaker: "Noa", text: "I'm Noa. Nice to meet you!", translation: "אני נועה. נעים להכיר!", show: "🤝" },
+        { speaker: "Sam", text: "Nice to meet you too. Where are you from?", translation: "גם לי נעים. מאיפה את?" },
+        { speaker: "Noa", text: "I'm from Israel.", translation: "אני מישראל.", show: "🌍" },
+        { speaker: "Sam", text: "Cool! I'm from London.", translation: "מגניב! אני מלונדון.", show: "🏙️" },
+      ],
+      questions: [
+        { question: "מאיפה נועה?", options: ["מלונדון","מישראל","מסקוטלנד"], correctIndex: 1 },
+        { question: "מה נועה אומרת כשהיא מכירה את סאם?", options: ["Nice to meet you","Good night","Thank you"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'choice',
       id: 'u1-l2-e1',
       prompt: 'איך אומרים באנגלית?',

@@ -49,6 +49,8 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
   // token = מספר "ההפעלה" הנוכחית. עצירה או הפעלה מחדש מחליפות אותו,
   // וכך הודעות מאוחרות מהקראה ישנה לא מקדמות את הסרטון בטעות.
   const token = useRef(0);
+  // הקצב נשמר גם ב-ref, כדי שהשורות הבאות בסרטון ישתמשו תמיד בקצב העדכני
+  const slowRef = useRef(false);
   const [bounce] = useState(() => new Animated.Value(1));
   // תמונה שקופצת: מתחילה קטנה וגדלה
   const [pop] = useState(() => new Animated.Value(1));
@@ -105,8 +107,17 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
         if (token.current === myToken) playFrom(i + 1);
       }, 450);
     };
-    const fallback = setTimeout(advance, maxLineTime(line.text, slow));
-    speakLine(line.text, { pitch: getCastMember(line.speaker).pitch, slow, onDone: advance });
+    const isSlow = slowRef.current;
+    const fallback = setTimeout(advance, maxLineTime(line.text, isSlow));
+    speakLine(line.text, { pitch: getCastMember(line.speaker).pitch, slow: isSlow, onDone: advance });
+  }
+
+  // מחליפים קצב. אם הסרטון מתנגן, השורה הנוכחית מתחילה מחדש בקצב החדש
+  function toggleSlow() {
+    const next = !slowRef.current;
+    slowRef.current = next;
+    setSlow(next);
+    if (playing) playFrom(lineIndex);
   }
 
   function pause() {
@@ -228,7 +239,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
           />
         )}
         <ControlButton label="⟲ מההתחלה" a11y="ניגון מההתחלה" onPress={() => playFrom(0)} />
-        <ControlButton label="🐢 איטי" a11y="קצב איטי" active={slow} onPress={() => setSlow(!slow)} />
+        <ControlButton label="🐢 איטי" a11y="קצב איטי" active={slow} onPress={toggleSlow} />
         <ControlButton label="כתוביות" a11y="כתוביות בעברית" active={subtitles} onPress={() => setSubtitles(!subtitles)} />
       </View>
       {started && (

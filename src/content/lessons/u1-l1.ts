@@ -22,6 +22,27 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'u1-l1-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Hello, London!",
+      place: "🛬",
+      props: ["🧳","🚕","🌳"],
+      lines: [
+        { speaker: "Noa", text: "Hello, London!", translation: "שלום, לונדון!", show: "💂" },
+        { speaker: "Sam", text: "Hi! Are you the new neighbour?", translation: "היי! את השכנה החדשה?" },
+        { speaker: "Noa", text: "Yes! Hi!", translation: "כן! היי!" },
+        { speaker: "Sam", text: "Good morning and welcome!", translation: "בוקר טוב וברוכה הבאה!", show: "🌅" },
+        { speaker: "Noa", text: "Thank you!", translation: "תודה!" },
+        { speaker: "Leo", text: "Meow!", translation: "מיאו!", show: "🐱" },
+        { speaker: "Sam", text: "Ha! Leo says hello too.", translation: "חה! גם ליאו אומר שלום." },
+      ],
+      questions: [
+        { question: "מה סאם אומר לנועה?", options: ["Good morning","Good night","Goodbye"], correctIndex: 0 },
+        { question: "מי אומר Meow?", options: ["סאם","נועה","ליאו"], correctIndex: 2 },
+      ],
+    },
+    {
       type: 'choice',
       id: 'u1-l1-e1',
       prompt: 'איך אומרים באנגלית?',

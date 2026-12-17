@@ -21,6 +21,26 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'u1-l3-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "How old are you?",
+      place: "🎂",
+      props: ["🎈","🎁","🎈"],
+      lines: [
+        { speaker: "Sam", text: "How old are you, Noa?", translation: "בת כמה את, נועה?" },
+        { speaker: "Noa", text: "I'm sixteen. And you?", translation: "אני בת שש-עשרה. ואתה?", show: "1️⃣6️⃣" },
+        { speaker: "Sam", text: "I'm sixteen too!", translation: "גם אני בן שש-עשרה!" },
+        { speaker: "Noa", text: "And how old is Leo?", translation: "ובן כמה ליאו?" },
+        { speaker: "Sam", text: "Leo is two.", translation: "ליאו בן שנתיים.", show: "🐱 2️⃣" },
+        { speaker: "Leo", text: "Meow!", translation: "מיאו!" },
+      ],
+      questions: [
+        { question: "בת כמה נועה?", options: ["15","16","2"], correctIndex: 1 },
+        { question: "בן כמה ליאו?", options: ["שנתיים","שש-עשרה","עשר"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'match',
       id: 'u1-l3-e1',
       prompt: 'התאימו כל מספר לתרגום שלו',
