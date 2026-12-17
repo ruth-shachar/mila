@@ -7,12 +7,12 @@ import ProgressBar from '../components/ProgressBar';
 import Screen from '../components/Screen';
 import { units } from '../content';
 import { levelInfo } from '../content/levels';
-import type { Level, UnitContent } from '../content/types';
+import { LEVELS, type Level, type UnitContent } from '../content/types';
 import { getUnitLessonStatuses, getUnitStatus, UnitStatus } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
-const levels: Level[] = ['A1', 'A2', 'B1'];
+const levels: Level[] = LEVELS;
 
 // מה מופיע בעיגול של כל יחידה
 function circleLabel(status: UnitStatus, number: number) {

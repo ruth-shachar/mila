@@ -5,7 +5,7 @@ import type { LessonStatus } from '../services/progress';
 import { colors, radius, spacing } from '../theme/theme';
 
 // האייקון שמופיע ליד השיעור לפי המצב שלו
-const statusIcon = { done: '✅', current: '▶️', locked: '🔒' };
+const statusIcon = { done: '✅', current: '▶️', open: '📖', locked: '🔒' };
 
 type Props = {
   lesson: LessonContent;

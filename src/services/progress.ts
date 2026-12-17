@@ -1,5 +1,7 @@
 import { getExercise, getLesson, getUnit, units } from '../content';
-import type { Exercise, LessonContent, UnitContent } from '../content/types';
+import { grammarFor } from '../content/grammar';
+import { levelBelow, type Exercise, type LessonContent, type Level, type UnitContent } from '../content/types';
+import type { Focus, Goal } from '../content/preferences';
 import { addDaysKey, todayKey, yesterdayKey } from './dates';
 
 // ---------- המידע שנשמר על הלומד/ת ----------
@@ -21,6 +23,9 @@ export type ReviewCard = { box: number; due: string };
 export type LearnerData = {
   name: string;
   onboarded: boolean; // האם כבר עברו את מסך הפתיחה
+  level: Level; // הרמה של הלומד/ת (מהמבחן, או כשמסיימים רמה)
+  goal: Goal | null; // למה לומדים (משאלון הפתיחה)
+  focus: Focus | null; // מה הכי חשוב לשפר
   currentUnitId: string;
   completedLessonIds: string[];
   dailyGoal: number; // כמה תרגילים ביום
@@ -38,6 +43,9 @@ export type LearnerData = {
 export const newLearner: LearnerData = {
   name: '',
   onboarded: false,
+  level: 'A1',
+  goal: null,
+  focus: null,
   currentUnitId: units[0].id,
   completedLessonIds: [],
   dailyGoal: 10,
@@ -128,11 +136,15 @@ export function recordLessonComplete(data: LearnerData, lessonId: string, second
     const nextUnit = units[units.indexOf(unit) + 1];
     if (nextUnit) currentUnitId = nextUnit.id;
   }
+  // עברו ליחידה ברמה גבוהה יותר? הרמה עולה איתה
+  const newUnit = getUnit(currentUnitId);
+  const level = newUnit && levelBelow(data.level, newUnit.level) ? newUnit.level : data.level;
 
   return touchStreak({
     ...addLessonToReview(data, lessonId, addDaysKey(1)),
     completedLessonIds,
     currentUnitId,
+    level,
     activity: {
       ...data.activity,
       [today]: { ...day, seconds: day.seconds + seconds, lessons: (day.lessons ?? 0) + 1 },
@@ -258,7 +270,8 @@ export function seedReview(data: LearnerData): LearnerData {
 // ---------- מצב השיעורים ביחידה ----------
 
 // מצבים אפשריים של שיעור עבור הלומד/ת
-export type LessonStatus = 'done' | 'current' | 'locked';
+// open = פתוח ללמידה, בלי להיות "הבא בתור" (למשל נושאי דקדוק)
+export type LessonStatus = 'done' | 'current' | 'open' | 'locked';
 
 // done = סיים, current = השיעור הראשון שעוד לא סיים, locked = כל השאר.
 export function getLessonStatuses(
@@ -282,8 +295,10 @@ export function getLessonStatuses(
 
 // כמה מהדרך ברמה הנוכחית: שיעורים שהושלמו מתוך כל השיעורים ברמה (0 עד 1)
 export function levelProgress(data: LearnerData): number {
-  const level = (getUnit(data.currentUnitId) ?? units[0]).level;
-  const lessons = units.filter((u) => u.level === level).flatMap((u) => u.lessons);
+  const lessons = [
+    ...units.filter((u) => u.level === data.level).flatMap((u) => u.lessons),
+    ...grammarFor(data.level),
+  ];
   const done = lessons.filter((l) => data.completedLessonIds.includes(l.id)).length;
   return lessons.length ? done / lessons.length : 0;
 }
@@ -328,7 +343,7 @@ export function getUnitLessonStatuses(data: LearnerData, unit: UnitContent): Rec
   for (const lesson of unit.lessons) {
     const done = data.completedLessonIds.includes(lesson.id);
     // ביחידה פתוחה אפשר להיכנס לכל שיעור. ביחידה נעולה אי אפשר
-    result[lesson.id] = done ? 'done' : status === 'locked' ? 'locked' : 'current';
+    result[lesson.id] = done ? 'done' : status === 'locked' ? 'locked' : 'open';
   }
   return result;
 }

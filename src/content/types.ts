@@ -198,8 +198,14 @@ export type LessonContent = {
   exercises: Exercise[];
 };
 
-// הרמות לפי הסולם האירופי (CEFR): A1 מתחילים, A2 בסיסי, B1 בינוני.
-export type Level = 'A1' | 'A2' | 'B1';
+// הרמות לפי הסולם האירופי (CEFR): A1 מתחילים, A2 בסיסי, B1 בינוני, B2 מתקדם, C1 מתקדם מאוד.
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
+
+// כל הרמות לפי הסדר, מהקלה לקשה
+export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
+// האם רמה a נמוכה מרמה b
+export const levelBelow = (a: Level, b: Level) => LEVELS.indexOf(a) < LEVELS.indexOf(b);
 
 // יחידה = כמה שיעורים סביב נושא אחד, עם מטרה ברורה.
 export type UnitContent = {

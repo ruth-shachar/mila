@@ -7,7 +7,7 @@ import Screen from '../components/Screen';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import WeeklyChart from '../components/WeeklyChart';
-import { getUnit, units } from '../content';
+import { focusOptions, goalOptions } from '../content/preferences';
 import { currentStreak, levelProgress } from '../services/progress';
 import { thisWeekKeys } from '../services/dates';
 import { levelInfo } from '../content/levels';
@@ -30,7 +30,9 @@ function Stat({ icon, value, label }: { icon: string; value: number; label: stri
 export default function ProfileScreen() {
   const learner = useLearner();
   // הרמה נקבעת לפי היחידה הנוכחית
-  const level = (getUnit(learner.currentUnitId) ?? units[0]).level;
+  const level = learner.level;
+  const goal = goalOptions.find((g) => g.id === learner.goal);
+  const focus = focusOptions.find((f) => f.id === learner.focus);
   const info = levelInfo[level];
   const progress = levelProgress(learner);
 
@@ -103,6 +105,15 @@ export default function ProfileScreen() {
           <AppText variant="subtitle">הפעילות השבוע</AppText>
           <AppText variant="caption">{weekTotal} דקות למידה השבוע</AppText>
           <WeeklyChart minutes={weeklyMinutes} />
+        </Card>
+
+        {/* ההעדפות מהשאלון */}
+        <Card>
+          <AppText variant="subtitle">ההעדפות שלי</AppText>
+          <AppText>{goal ? `${goal.emoji} מטרה: ${goal.label}` : '🎯 מטרה: עוד לא נבחרה'}</AppText>
+          <AppText>{focus ? `${focus.emoji} דגש: ${focus.label}` : '✨ דגש: עוד לא נבחר'}</AppText>
+          <AppText>⏱️ {learner.dailyGoal} תרגילים ביום</AppText>
+          <Button title="עריכה" variant="secondary" onPress={() => navigation.navigate('Preferences')} />
         </Card>
 
         {/* מבחן מיון: למי שמרגיש/ה שהרמה לא מתאימה */}

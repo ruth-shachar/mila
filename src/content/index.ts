@@ -1,4 +1,5 @@
-import type { Exercise, Level, LessonContent, UnitContent } from './types';
+import { levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
+import { allGrammar } from './grammar';
 import { unit as a1u1 } from './units/a1-u1';
 import { unit as a1u2 } from './units/a1-u2';
 import { unit as a1u3 } from './units/a1-u3';
@@ -20,22 +21,30 @@ export function getFirstUnitOfLevel(level: Level): UnitContent {
   return units.find((u) => u.level === level) ?? units[0];
 }
 
+// יחידת הסיפור שבה מתחילים ברמה מסוימת: הראשונה ברמה, ואם עוד אין יחידות ברמה הזו
+// (למשל B2), היחידה האחרונה שיש מתחתיה
+export function storyUnitFor(level: Level): UnitContent {
+  const atLevel = units.find((u) => u.level === level);
+  if (atLevel) return atLevel;
+  const below = units.filter((u) => levelBelow(u.level, level));
+  return below[below.length - 1] ?? units[0];
+}
+
 // מחזיר שיעור לפי המזהה שלו, מכל היחידות, או undefined אם עוד לא כתבנו אותו.
 export function getLesson(id: string): LessonContent | undefined {
   for (const unit of units) {
     const lesson = unit.lessons.find((l) => l.id === id);
     if (lesson) return lesson;
   }
-  return undefined;
+  // גם נושאי הדקדוק הם שיעורים
+  return allGrammar.find((l) => l.id === id);
 }
 
 // מחזיר תרגיל לפי המזהה שלו, מכל השיעורים (משמש את מסך החזרה)
 export function getExercise(id: string): Exercise | undefined {
-  for (const unit of units) {
-    for (const lesson of unit.lessons) {
-      const exercise = lesson.exercises.find((e) => e.id === id);
-      if (exercise) return exercise;
-    }
+  for (const lesson of [...units.flatMap((u) => u.lessons), ...allGrammar]) {
+    const exercise = lesson.exercises.find((e) => e.id === id);
+    if (exercise) return exercise;
   }
   return undefined;
 }

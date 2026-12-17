@@ -1,9 +1,12 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { OnboardingProfile } from '../content/preferences';
+import type { Level } from '../content/types';
 
 // הלשוניות בסרגל התחתון. undefined = המסך לא מקבל פרטים נוספים.
 export type TabParamList = {
   Home: undefined;
   Map: undefined;
+  Grammar: undefined;
   Review: undefined;
   Profile: undefined;
 };
@@ -14,8 +17,10 @@ export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList>;
   // איזה שיעור לפתוח, או review = סבב חזרה, או practice = תרגול חופשי מבנק המילים
   Lesson: { lessonId: string } | { review: true } | { practice: true };
-  // מבחן המיון. onboardingName = מגיעים ממסך הפתיחה (ואז מדלגים על ההקדמה)
-  Placement: { onboardingName?: string } | undefined;
+  // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
+  // startLevel = מאיזו רמה להתחיל לבדוק
+  Placement: { onboarding?: OnboardingProfile; startLevel?: Level } | undefined;
+  Preferences: undefined; // עריכת ההעדפות (מטרה, מה לשפר, זמן ביום)
 };
 
 // כך TypeScript יודע אילו מסכים קיימים, ויתריע אם ננווט למסך שלא קיים.

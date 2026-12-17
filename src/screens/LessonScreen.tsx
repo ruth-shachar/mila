@@ -28,9 +28,11 @@ export default function LessonScreen() {
   const isReview = 'review' in route.params;
   // תרגול חופשי: סבב חדש מבנק המילים, לפי הרמה של היחידה הנוכחית
   const isPractice = 'practice' in route.params;
-  const level = getUnit(learner.currentUnitId)?.level ?? 'A1';
+  const level = learner.level;
+  // העדפות מהשאלון: התרגול החופשי מותאם להן
+  const prefs = { goal: learner.goal, focus: learner.focus };
   const [sessionLesson, setSessionLesson] = useState(() =>
-    isReview ? buildReviewLesson(learner) : isPractice ? buildPracticeLesson(level) : undefined,
+    isReview ? buildReviewLesson(learner) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
   );
   const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : sessionLesson;
   // סבב (חזרה או תרגול) ולא שיעור מהמסלול
@@ -152,7 +154,7 @@ export default function LessonScreen() {
             <Button
               title="עוד סבב 💪"
               onPress={() => {
-                setSessionLesson(buildPracticeLesson(level));
+                setSessionLesson(buildPracticeLesson(level, prefs));
                 restart();
               }}
             />

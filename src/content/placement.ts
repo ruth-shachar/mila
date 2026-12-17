@@ -1,9 +1,9 @@
-import type { ChoiceExercise, FillExercise, Level } from './types';
+import { LEVELS, type ChoiceExercise, type FillExercise, type Level } from './types';
 
 // שאלה במבחן המיון: תרגיל רגיל (בחירה או השלמה) + לאיזו רמה הוא שייך
 export type PlacementQuestion = { level: Level; exercise: ChoiceExercise | FillExercise };
 
-// 12 שאלות: 4 לכל רמה, מהקל לקשה.
+// 20 שאלות: 4 לכל רמה, מ-A1 ועד C1.
 export const placementQuestions: PlacementQuestion[] = [
   // ---------- A1 ----------
   {
@@ -98,12 +98,91 @@ export const placementQuestions: PlacementQuestion[] = [
       options: ['drink', 'to drink', 'drinking'], correctIndex: 0,
     },
   },
+  // ---------- B2 ----------
+  {
+    level: 'B2',
+    exercise: {
+      type: 'fill', id: 'p13', prompt: 'השלימו את המשפט', sentence: 'If I ___ you, I would talk to her.',
+      options: ['am', 'were', 'will be'], correctIndex: 1,
+    },
+  },
+  {
+    level: 'B2',
+    exercise: {
+      type: 'fill', id: 'p14', prompt: 'השלימו את המשפט', sentence: 'The museum ___ built in 1850.',
+      options: ['is', 'was', 'has'], correctIndex: 1,
+    },
+  },
+  {
+    level: 'B2',
+    exercise: {
+      type: 'fill', id: 'p15', prompt: 'השלימו את המשפט', sentence: '"I will come later." → She said she ___ come later.',
+      options: ['will', 'would', 'can'], correctIndex: 1,
+    },
+  },
+  {
+    level: 'B2',
+    exercise: {
+      type: 'fill', id: 'p16', prompt: 'השלימו את המשפט', sentence: 'If we had left earlier, we ___ missed the train.',
+      options: ["wouldn't have", "didn't", "won't"], correctIndex: 0,
+    },
+  },
+  // ---------- C1 ----------
+  {
+    level: 'C1',
+    exercise: {
+      type: 'fill', id: 'p17', prompt: 'השלימו את המשפט', sentence: 'Never ___ I seen such a mess!',
+      options: ['have', 'did', 'was'], correctIndex: 0,
+    },
+  },
+  {
+    level: 'C1',
+    exercise: {
+      type: 'fill', id: 'p18', prompt: 'השלימו את המשפט', sentence: "My keys aren't here. Someone ___ have taken them by mistake.",
+      options: ['must', 'should', 'would'], correctIndex: 0,
+    },
+  },
+  {
+    level: 'C1',
+    exercise: {
+      type: 'fill', id: 'p19', prompt: 'השלימו את המשפט', sentence: 'I wish I ___ to her yesterday.',
+      options: ['talked', 'had talked', 'have talked'], correctIndex: 1,
+    },
+  },
+  {
+    level: 'C1',
+    exercise: {
+      type: 'choice', id: 'p20', prompt: 'מה הפירוש בעברית?', word: 'It was Sam who told me.',
+      options: ['סאם אמר לי שזה היה.', 'זה היה סאם שסיפר לי.', 'סאם יספר לי.', 'לא סאם סיפר לי.'], correctIndex: 1,
+    },
+  },
 ];
 
-// הרמה לפי התוצאות: עוברים רמה אם עונים נכון על 3 מתוך 4 לפחות.
-// מי שעבר את A1 ואת A2 מתחיל ב-B1.
-export function getPlacementLevel(correctByLevel: Record<Level, number>): Level {
-  if (correctByLevel.A1 < 3) return 'A1';
-  if (correctByLevel.A2 < 3) return 'A2';
-  return 'B1';
+// ---------- מבחן מסתגל ----------
+// בודקים רמה אחת בכל פעם (4 שאלות). עוברים רמה אם עונים נכון על 3 לפחות.
+// מתחילים מהרמה שהלומד/ת סימן/ה, עולים כל עוד מצליחים,
+// ואם נכשלים מאוד (1 או פחות) ברמה הראשונה, יורדים לבדוק את הרמה שמתחת.
+export const PASS_SCORE = 3;
+
+export function questionsFor(level: Level): PlacementQuestion[] {
+  return placementQuestions.filter((q) => q.level === level);
+}
+
+// scores = כמה נכונות בכל רמה שנבדקה. current = הרמה שסיימו עכשיו.
+// מחזיר את הרמה הבאה לבדיקה, או את התוצאה הסופית.
+export function nextStep(
+  scores: Partial<Record<Level, number>>,
+  current: Level,
+): { test: Level } | { result: Level } {
+  const i = LEVELS.indexOf(current);
+  const score = scores[current] ?? 0;
+  if (score >= PASS_SCORE) {
+    const up = LEVELS[i + 1];
+    if (!up) return { result: current }; // עברו את הרמה הכי גבוהה
+    if (scores[up] !== undefined) return { result: up }; // כבר נכשלו ברמה שמעל
+    return { test: up };
+  }
+  const down = LEVELS[i - 1];
+  if (score <= 1 && down && scores[down] === undefined) return { test: down };
+  return { result: current };
 }

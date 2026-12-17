@@ -4,6 +4,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import LessonScreen from '../screens/LessonScreen';
 import MapScreen from '../screens/MapScreen';
+import GrammarScreen from '../screens/GrammarScreen';
+import PreferencesScreen from '../screens/PreferencesScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ReviewScreen from '../screens/ReviewScreen';
@@ -37,6 +39,11 @@ function Tabs() {
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'בית', tabBarIcon: tabIcon('🏠') }} />
       <Tab.Screen name="Map" component={MapScreen} options={{ title: 'מסלול', tabBarIcon: tabIcon('🗺️') }} />
       <Tab.Screen
+        name="Grammar"
+        component={GrammarScreen}
+        options={{ title: 'דקדוק', tabBarIcon: tabIcon('📘') }}
+      />
+      <Tab.Screen
         name="Review"
         component={ReviewScreen}
         options={{ title: 'חזרה', tabBarIcon: tabIcon('🔁') }}
@@ -65,6 +72,7 @@ export default function RootNavigator() {
           <Stack.Screen name="Tabs" component={Tabs} />
           <Stack.Screen name="Lesson" component={LessonScreen} options={fullScreen} />
           <Stack.Screen name="Placement" component={PlacementScreen} options={fullScreen} />
+          <Stack.Screen name="Preferences" component={PreferencesScreen} options={fullScreen} />
         </>
       ) : (
         <>

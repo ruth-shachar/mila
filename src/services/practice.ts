@@ -1,5 +1,7 @@
 import { BankTopic, topicsUpTo } from '../content/bank';
-import { BLANK, Exercise, LessonContent, Level } from '../content/types';
+import { BLANK, Exercise, LessonContent, LEVELS, Level } from '../content/types';
+import { grammarByLevel } from '../content/grammar';
+import type { Focus, Goal } from '../content/preferences';
 
 // מחולל תרגילים: בונה סבב תרגול חדש מבנק המילים והמשפטים, בכל פעם אחר.
 
@@ -211,16 +213,45 @@ function pickMixed<T extends { topic: string }>(all: T[], currentTopics: Set<str
   return chosen;
 }
 
-// סבב של 10 תרגילים מעורבים, ממילים ומשפטים שמתאימים לרמה
-export function buildPracticeLesson(level: Level): LessonContent | undefined {
+// ---------- התאמה אישית ----------
+
+// נושאים בבנק שמתאימים לכל מטרה
+const GOAL_TOPICS: Record<Goal, string[]> = {
+  travel: ['a1-food', 'a1-weather', 'a1-places', 'a2-travel', 'a2-town', 'a2-shopping', 'b2-travel'],
+  work: ['a1-people', 'b1-work', 'b1-tech', 'b1-problems', 'b1-money', 'b2-workplace', 'c1-formal'],
+  school: ['a1-places', 'a1-people', 'a2-school', 'b1-media', 'b2-opinions', 'c1-formal'],
+  exams: ['b1-connectors', 'b1-perfect', 'b2-opinions', 'c1-formal'],
+  fun: ['a1-animals', 'a2-hobbies', 'a2-feelings', 'a2-nature', 'b1-media', 'c1-idioms'],
+};
+
+// תרגילי דקדוק לתרגול: מנושאי הדקדוק של הרמה ומתחתיה (השלמה ובחירה בלבד, קצרים)
+function grammarExercises(level: Level, n: number): Exercise[] {
+  const levels = LEVELS.slice(0, LEVELS.indexOf(level) + 1);
+  const pool = levels
+    .flatMap((l) => grammarByLevel[l])
+    .flatMap((topic) => topic.exercises)
+    .filter((e) => e.type === 'fill' || e.type === 'choice');
+  return pick(pool, n).map((e) => ({ ...e, id: newId() }));
+}
+
+export type PracticePrefs = { goal?: Goal | null; focus?: Focus | null };
+
+// סבב של 10 תרגילים מעורבים, ממילים ומשפטים שמתאימים לרמה,
+// עם דגש לפי המטרה (נושאים) ולפי מה שרוצים לשפר (סוגי תרגילים)
+export function buildPracticeLesson(level: Level, prefs: PracticePrefs = {}): LessonContent | undefined {
   const topics = topicsUpTo(level);
   const { words, sentences } = flatten(topics);
   if (words.length < 8 || sentences.length < 8) return undefined;
   const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
 
-  const ws = pickMixed(words, currentTopics, 4); // מילים לתרגילי מילים
+  // לפי המטרה: חלק מהמילים והמשפטים מנושאים שקשורים אליה
+  const goalTopics = new Set(prefs.goal ? GOAL_TOPICS[prefs.goal] : []);
+  const goalWords = pick(words.filter((w) => goalTopics.has(w.topic)), 1);
+  const goalSentences = pick(sentences.filter((s) => goalTopics.has(s.topic)), 2);
+
+  const ws = [...goalWords, ...pickMixed(words, currentTopics, 4)].slice(0, 4); // מילים לתרגילי מילים
   const ps = pickMixed(words.filter((w) => w.emoji), currentTopics, 2); // מילים עם תמונה
-  const ss = pickMixed(sentences, currentTopics, 6); // משפטים לתרגילי משפטים
+  const ss = [...goalSentences, ...pickMixed(sentences, currentTopics, 6)].slice(0, 6); // משפטים
 
   const exercises = [
     choiceToEnglish(ws[0], words),
@@ -237,7 +268,18 @@ export function buildPracticeLesson(level: Level): LessonContent | undefined {
     speakSentence(ss[5]),
   ].filter((e): e is Exercise => e !== null);
 
-  return { id: 'practice', title: 'תרגול חופשי', subtitle: '', exercises: shuffle(exercises).slice(0, 10) };
+  // לפי מה שרוצים לשפר: 2–3 תרגילים מהסוג הזה תמיד בסבב
+  const extra = pickMixed(sentences, currentTopics, 2);
+  const extraWords = pickMixed(words, currentTopics, 2);
+  let focus: (Exercise | null)[] = [];
+  if (prefs.focus === 'speaking') focus = extra.map((s) => speakSentence(s));
+  else if (prefs.focus === 'listening') focus = [listenSentence(extra[0], sentences), listenWord(extraWords[0], words)];
+  else if (prefs.focus === 'vocabulary') focus = [choiceToEnglish(extraWords[0], words), matchWords(words)];
+  else if (prefs.focus === 'grammar' || prefs.goal === 'exams') focus = grammarExercises(level, 3);
+  const focused = focus.filter((e): e is Exercise => !!e);
+
+  const rest = shuffle(exercises).slice(0, 10 - focused.length);
+  return { id: 'practice', title: 'תרגול חופשי', subtitle: '', exercises: shuffle([...focused, ...rest]) };
 }
 
 // כמה יש בבנק לרמה הזו (להצגה במסך הבית)

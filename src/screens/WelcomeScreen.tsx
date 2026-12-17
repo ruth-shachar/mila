@@ -1,52 +1,147 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
+import OptionCard from '../components/OptionCard';
 import Screen from '../components/Screen';
-import { units } from '../content';
+import {
+  focusOptions,
+  goalOptions,
+  OnboardingProfile,
+  selfLevelOptions,
+  timeOptions,
+} from '../content/preferences';
 import { useLearner } from '../state/LearnerContext';
 import { colors, fonts, radius, spacing, textStart } from '../theme/theme';
 
-// מסך הפתיחה: מופיע רק בפעם הראשונה. שואלים שם, ובוחרים מאיפה להתחיל.
+// כמה שלבים יש בשאלון (בשביל הנקודות למעלה)
+const STEPS = 5;
+
+// שאלון הפתיחה: מופיע רק בפעם הראשונה.
+// שם ← למה לומדים ← מה לשפר ← כמה זמן ביום ← מה הרמה (ואז מבחן מיון, אם צריך).
+// בכל שאלה, בחירה מעבירה לבד לשאלה הבאה.
 export default function WelcomeScreen() {
   const navigation = useNavigation();
   const { finishOnboarding } = useLearner();
-  const [name, setName] = useState('');
+  const [step, setStep] = useState(0);
+  const [profile, setProfile] = useState<OnboardingProfile>({
+    name: '',
+    goal: null,
+    focus: null,
+    dailyGoal: 10,
+  });
+
+  // שומרים תשובה ועוברים לשאלה הבאה
+  function answer(update: Partial<OnboardingProfile>) {
+    setProfile({ ...profile, ...update });
+    setStep(step + 1);
+  }
+
+  // השאלה האחרונה: מתחילים מאפס, או ממשיכים למבחן מיון מהרמה שנבחרה
+  function chooseLevel(start: (typeof selfLevelOptions)[number]['start']) {
+    if (start === null) finishOnboarding(profile, 'A1');
+    else navigation.navigate('Placement', { onboarding: profile, startLevel: start });
+  }
+
+  // נקודות התקדמות וכפתור "חזרה"
+  const header = (
+    <View style={styles.header}>
+      {step > 0 ? (
+        <Pressable onPress={() => setStep(step - 1)} accessibilityRole="button" hitSlop={12}>
+          <AppText variant="subtitle" color={colors.textMuted}>→ חזרה</AppText>
+        </Pressable>
+      ) : (
+        <View />
+      )}
+      <View style={styles.dots} accessibilityLabel={`שלב ${step + 1} מתוך ${STEPS}`}>
+        {Array.from({ length: STEPS }, (_, i) => (
+          <View key={i} style={[styles.dot, i <= step && styles.dotActive]} />
+        ))}
+      </View>
+    </View>
+  );
+
+  // ---------- שלב 1: ברוכים הבאים + שם ----------
+  if (step === 0) {
+    return (
+      <Screen contentStyle={styles.content}>
+        {header}
+        <AppText style={styles.logo} color={colors.primary}>Mila</AppText>
+        <AppText variant="title" style={styles.center}>ברוכים הבאים! 👋</AppText>
+        <AppText style={styles.center}>
+          כמה שאלות קצרות, ונבנה לך תוכנית לימוד שמתאימה בדיוק לך.
+        </AppText>
+        <View style={styles.field}>
+          <AppText variant="subtitle">איך קוראים לך?</AppText>
+          <TextInput
+            value={profile.name}
+            onChangeText={(name) => setProfile({ ...profile, name })}
+            placeholder="השם שלך"
+            placeholderTextColor={colors.textMuted}
+            style={styles.input}
+            maxLength={30}
+            accessibilityLabel="השם שלך"
+          />
+        </View>
+        <Button title="בואו נתחיל" onPress={() => setStep(1)} />
+      </Screen>
+    );
+  }
+
+  // ---------- שלבים 2–5: שאלות בחירה ----------
+  let title = '';
+  let options: ReactNode = null;
+
+  if (step === 1) {
+    title = 'למה את/ה לומד/ת אנגלית?';
+    options = goalOptions.map((o) => (
+      <OptionCard key={o.id} emoji={o.emoji} label={o.label} selected={profile.goal === o.id} onPress={() => answer({ goal: o.id })} />
+    ));
+  } else if (step === 2) {
+    title = 'מה הכי חשוב לך לשפר?';
+    options = focusOptions.map((o) => (
+      <OptionCard key={o.id} emoji={o.emoji} label={o.label} selected={profile.focus === o.id} onPress={() => answer({ focus: o.id })} />
+    ));
+  } else if (step === 3) {
+    title = 'כמה זמן ביום מתאים לך?';
+    options = timeOptions.map((o) => (
+      <OptionCard
+        key={o.goal}
+        emoji={o.emoji}
+        label={o.label}
+        hint={`${o.goal} תרגילים ביום`}
+        selected={profile.dailyGoal === o.goal}
+        onPress={() => answer({ dailyGoal: o.goal })}
+      />
+    ));
+  } else {
+    title = 'איך האנגלית שלך היום?';
+    options = selfLevelOptions.map((o) => (
+      <OptionCard key={o.label} emoji={o.emoji} label={o.label} hint={o.hint} onPress={() => chooseLevel(o.start)} />
+    ));
+  }
 
   return (
     <Screen contentStyle={styles.content}>
-      <AppText style={styles.logo} color={colors.primary}>Mila</AppText>
-      <AppText variant="title" style={styles.center}>ברוכים הבאים! 👋</AppText>
-      <AppText style={styles.center}>
-        כמה דקות ביום, ואנגלית שבאמת אפשר להשתמש בה. נתחיל?
-      </AppText>
-
-      <View style={styles.field}>
-        <AppText variant="subtitle">איך קוראים לך?</AppText>
-        <TextInput
-          value={name}
-          onChangeText={setName}
-          placeholder="השם שלך"
-          placeholderTextColor={colors.textMuted}
-          style={styles.input}
-          maxLength={30}
-          accessibilityLabel="השם שלך"
-        />
-      </View>
-
-      <Button title="מתחילים מאפס" onPress={() => finishOnboarding(name, units[0].id)} />
-      <Button
-        title="יש לי בסיס, בואו נבדוק את הרמה"
-        variant="secondary"
-        onPress={() => navigation.navigate('Placement', { onboardingName: name })}
-      />
+      {header}
+      <AppText variant="title" color={colors.primary}>{title}</AppText>
+      {step === 4 && (
+        <AppText variant="caption">
+          לא צריך להתחיל מההתחלה אם יש לך בסיס: מבחן קצר יתאים לך את הרמה, מ-A1 ועד C1.
+        </AppText>
+      )}
+      <View style={styles.options}>{options}</View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { justifyContent: 'center', gap: spacing.md },
+  content: { gap: spacing.md },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  dots: { flexDirection: 'row', gap: spacing.xs },
+  dot: { width: 8, height: 8, borderRadius: radius.pill, backgroundColor: colors.border },
+  dotActive: { backgroundColor: colors.primary, width: 20 },
   logo: { fontFamily: fonts.bold, fontSize: 48, lineHeight: 60, textAlign: 'center' },
   center: { textAlign: 'center' },
   field: { gap: spacing.xs, marginVertical: spacing.md },
@@ -62,4 +157,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     color: colors.text,
   },
+  options: { gap: spacing.sm },
 });

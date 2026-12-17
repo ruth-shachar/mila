@@ -7,6 +7,7 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
 import { getUnit, units } from '../content';
+import { grammarFor } from '../content/grammar';
 import { currentStreak, doneToday, getLessonStatuses, todayPlan, xpToday } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
@@ -65,7 +66,15 @@ export default function HomeScreen() {
   const doneLessons = unit.lessons.filter((l) => statuses[l.id] === 'done').length;
   const currentLesson = unit.lessons.find((l) => statuses[l.id] === 'current');
 
-  const plan = todayPlan(learner, !!currentLesson);
+  // יש יחידת סיפור ברמה של הלומד/ת? אז השיעור הבא ממנה.
+  // אחרת (למשל B2, שעוד אין בה סיפור): נושא הדקדוק הבא ברמה.
+  const storyFits = unit.level === learner.level;
+  const grammarTopics = grammarFor(learner.level);
+  const nextGrammar = grammarTopics.find((g) => !completedLessonIds.includes(g.id));
+  const nextLesson = (storyFits ? currentLesson : undefined) ?? nextGrammar;
+  const isGrammarNext = !!nextLesson && nextLesson === nextGrammar;
+
+  const plan = todayPlan(learner, !!nextLesson);
 
   const openLesson = (lessonId: string) => navigation.navigate('Lesson', { lessonId });
   const openReview = () => navigation.navigate('Lesson', { review: true });
@@ -74,10 +83,10 @@ export default function HomeScreen() {
   // השלבים לפי הסדר. השלב הפעיל = הראשון שעוד לא הושלם.
   const steps = [
     {
-      title: 'שיעור חדש',
-      detail: currentLesson ? currentLesson.title : 'סיימת את כל השיעורים הזמינים 🎉',
+      title: isGrammarNext ? 'שיעור דקדוק' : 'שיעור חדש',
+      detail: nextLesson ? nextLesson.title : 'סיימת את כל השיעורים הזמינים 🎉',
       done: plan.lessonDone,
-      onPress: currentLesson ? () => openLesson(currentLesson.id) : undefined,
+      onPress: nextLesson ? () => openLesson(nextLesson.id) : undefined,
     },
     {
       title: 'חזרה',
@@ -155,7 +164,32 @@ export default function HomeScreen() {
         </View>
       </Card>
 
+      {/* ברמה בלי יחידות סיפור: נושאי הדקדוק של הרמה */}
+      {!storyFits && (
+        <>
+          <View style={styles.unit}>
+            <AppText variant="caption">רמה {learner.level} · יחידות סיפור בדרך</AppText>
+            <AppText variant="subtitle">📘 דקדוק ברמה שלך</AppText>
+            <AppText variant="caption">
+              {grammarTopics.filter((g) => completedLessonIds.includes(g.id)).length} מתוך {grammarTopics.length} נושאים נלמדו
+            </AppText>
+          </View>
+          <View style={styles.lessons}>
+            {grammarTopics.map((topic) => (
+              <LessonItem
+                key={topic.id}
+                lesson={topic}
+                status={completedLessonIds.includes(topic.id) ? 'done' : topic.id === nextGrammar?.id ? 'current' : 'open'}
+                onPress={() => openLesson(topic.id)}
+              />
+            ))}
+          </View>
+        </>
+      )}
+
       {/* היחידה הנוכחית ורשימת השיעורים שלה */}
+      {storyFits && (
+      <>
       <View style={styles.unit}>
         <AppText variant="caption">
           רמה {unit.level} · יחידה {unit.number} · {doneLessons} מתוך {unit.lessons.length} שיעורים
@@ -173,6 +207,8 @@ export default function HomeScreen() {
           />
         ))}
       </View>
+      </>
+      )}
     </Screen>
   );
 }

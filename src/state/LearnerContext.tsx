@@ -12,12 +12,18 @@ import {
   seedReview,
 } from '../services/progress';
 import { clearSaved, loadSaved, save } from '../services/storage';
+import { getUnit, storyUnitFor } from '../content';
+import type { Level } from '../content/types';
+import type { Focus, Goal, OnboardingProfile } from '../content/preferences';
 
 // "זיכרון" משותף לכל המסכים: מי הלומד/ת ואיפה הוא/היא בתוכנית.
 // הנתונים נטענים מהמכשיר כשהאפליקציה עולה, ונשמרים בכל שינוי.
 type Learner = LearnerData & {
-  setCurrentUnitId: (id: string) => void;
-  finishOnboarding: (name: string, unitId: string) => void;
+  // סיום שאלון הפתיחה: הפרופיל + הרמה שנקבעה (מהמבחן או "מתחילים מאפס")
+  finishOnboarding: (profile: OnboardingProfile, level: Level) => void;
+  // שינוי רמה (למשל אחרי מבחן מיון חוזר): גם יחידת הסיפור מתעדכנת
+  setLevel: (level: Level) => void;
+  setPreferences: (prefs: { goal?: Goal | null; focus?: Focus | null; dailyGoal?: number }) => void;
   // fromReview = התרגיל נבדק בסבב חזרה (ולא בשיעור)
   exerciseChecked: (exerciseId: string, correct: boolean, fromReview: boolean) => void;
   lessonCompleted: (lessonId: string, seconds: number) => void;
@@ -40,7 +46,12 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     loadSaved<LearnerData>().then((saved) => {
       // seedReview: שיעורים שהושלמו לפני שהייתה חזרה נכנסים לחזרה
       // fixCurrentUnit: אם נוספה יחידה חדשה לפני היחידה הנוכחית, חוזרים אליה
-      if (saved) setData(fixCurrentUnit(seedReview({ ...newLearner, ...saved })));
+      if (saved) {
+        const merged = { ...newLearner, ...saved };
+        // נתונים מלפני שהייתה "רמה": לוקחים אותה מהיחידה הנוכחית
+        if (!saved.level) merged.level = getUnit(merged.currentUnitId)?.level ?? 'A1';
+        setData(fixCurrentUnit(seedReview(merged)));
+      }
       setLoaded(true);
     });
   }, []);
@@ -55,9 +66,19 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
 
   const value: Learner = {
     ...data,
-    setCurrentUnitId: (id) => setData((d) => ({ ...d, currentUnitId: id })),
-    finishOnboarding: (name, unitId) =>
-      setData((d) => ({ ...d, name: name.trim(), currentUnitId: unitId, onboarded: true })),
+    finishOnboarding: (profile, level) =>
+      setData((d) => ({
+        ...d,
+        name: profile.name.trim(),
+        goal: profile.goal,
+        focus: profile.focus,
+        dailyGoal: profile.dailyGoal,
+        level,
+        currentUnitId: storyUnitFor(level).id,
+        onboarded: true,
+      })),
+    setLevel: (level) => setData((d) => ({ ...d, level, currentUnitId: storyUnitFor(level).id })),
+    setPreferences: (prefs) => setData((d) => ({ ...d, ...prefs })),
     exerciseChecked: (exerciseId, correct, fromReview) =>
       setData((d) => recordReviewAnswer(recordExercise(d), exerciseId, correct, fromReview)),
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
