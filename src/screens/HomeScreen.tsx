@@ -7,7 +7,7 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
 import { getUnit, units } from '../content';
-import { currentStreak, doneToday, getLessonStatuses, todayPlan } from '../services/progress';
+import { currentStreak, doneToday, getLessonStatuses, todayPlan, xpToday } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -103,9 +103,15 @@ export default function HomeScreen() {
           <AppText variant="caption">{getGreeting()} 👋</AppText>
           <AppText variant="title" color={colors.primary}>{name || 'ברוכים הבאים'}</AppText>
         </View>
-        <View style={styles.streak}>
-          <AppText variant="subtitle" color={colors.onAccent}>🔥 {streakDays}</AppText>
-          <AppText variant="caption" color={colors.onAccent}>ימים ברצף</AppText>
+        <View style={styles.badges}>
+          <View style={[styles.streak, styles.xp]}>
+            <AppText variant="subtitle">⭐ {learner.xp}</AppText>
+            <AppText variant="caption" color={colors.text}>+{xpToday(learner)} היום</AppText>
+          </View>
+          <View style={styles.streak}>
+            <AppText variant="subtitle" color={colors.onAccent}>🔥 {streakDays}</AppText>
+            <AppText variant="caption" color={colors.onAccent}>ימים ברצף</AppText>
+          </View>
         </View>
       </View>
 
@@ -184,6 +190,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     alignItems: 'center',
   },
+  badges: { flexDirection: 'row', gap: spacing.sm },
+  xp: { backgroundColor: colors.primarySoft },
   steps: { gap: spacing.xs },
   step: {
     flexDirection: 'row',

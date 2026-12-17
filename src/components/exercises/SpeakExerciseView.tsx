@@ -14,6 +14,9 @@ type Props = {
   onAnswerChange: (isCorrect: boolean | null) => void;
 };
 
+// אחרי כמה ניסיונות לא מוצלחים מאפשרים להמשיך
+const MAX_TRIES = 3;
+
 // הודעה ברורה לכל סוג תקלה
 function errorText(code: string): string {
   switch (code) {
@@ -39,6 +42,9 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
   const [result, setResult] = useState<SpeechResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(false);
+  // כמה ניסיונות היו, והאם כבר הצליחו פעם אחת
+  const [attempts, setAttempts] = useState(0);
+  const [passedOnce, setPassedOnce] = useState(false);
   // הפונקציה שעוצרת את ההקשבה (כדי לעצור אם יוצאים מהתרגיל באמצע)
   const stopRef = useRef<(() => void) | null>(null);
 
@@ -52,7 +58,15 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
       onResult: (alternatives) => {
         const checkedSpeech = checkSpeech(exercise.sentence, alternatives);
         setResult(checkedSpeech);
-        onAnswerChange(checkedSpeech.passed);
+        const tries = attempts + 1;
+        setAttempts(tries);
+        if (checkedSpeech.passed || passedOnce) {
+          setPassedOnce(true);
+          onAnswerChange(true);
+        } else {
+          // לא הצליח: ממשיכים לנסות ("בדיקה" כבוי). אחרי 3 ניסיונות אפשר להמשיך הלאה.
+          onAnswerChange(tries >= MAX_TRIES ? false : null);
+        }
       },
       onError: (code) => setError(errorText(code)),
       onEnd: () => setListening(false),
@@ -134,7 +148,11 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
       {result && !listening && (
         <View style={[styles.note, result.passed ? styles.noteOk : styles.noteMissed]}>
           <AppText variant="subtitle">
-            {result.passed ? 'מצוין! הבנו את המשפט 🎉' : 'כמעט! נסו שוב, בעיקר את המילים המסומנות'}
+            {result.passed
+              ? 'מצוין! הבנו את המשפט 🎉'
+              : attempts >= MAX_TRIES
+                ? 'אפשר לנסות שוב, או ללחוץ "בדיקה" כדי להמשיך'
+                : 'כמעט! לחצו על המיקרופון ונסו שוב, בעיקר את המילים המסומנות'}
           </AppText>
           <AppText variant="caption" color={colors.text}>
             שמענו: {result.heard || '…'}

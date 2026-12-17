@@ -12,6 +12,7 @@ export type DayActivity = {
   lessons?: number;
   reviews?: number;
   practices?: number;
+  xp?: number; // נקודות שנצברו באותו יום
 };
 
 // כרטיס חזרה של תרגיל אחד: באיזו "קופסה" הוא (1 = חדש/קשה, 5 = יודעים טוב) ומתי לחזור עליו
@@ -28,6 +29,9 @@ export type LearnerData = {
   totalExercises: number;
   activity: Record<string, DayActivity>; // פעילות לפי תאריך
   review: Record<string, ReviewCard>; // כרטיסי חזרה לפי מזהה תרגיל
+  xp: number; // סך כל הנקודות
+  bestStreak: number; // הרצף הכי ארוך אי פעם (להישגים)
+  perfectLessons: number; // כמה שיעורים הושלמו בלי אף טעות
 };
 
 // לומד/ת חדש/ה, לפני מסך הפתיחה
@@ -42,6 +46,9 @@ export const newLearner: LearnerData = {
   totalExercises: 0,
   activity: {},
   review: {},
+  xp: 0,
+  bestStreak: 0,
+  perfectLessons: 0,
 };
 
 // ---------- חישובים (פונקציות "טהורות": מקבלות מצב ומחזירות מצב חדש) ----------
@@ -64,7 +71,35 @@ function touchStreak(data: LearnerData): LearnerData {
   const today = todayKey();
   if (data.lastStudyDate === today) return data; // כבר למדו היום
   const streakDays = data.lastStudyDate === yesterdayKey() ? data.streakDays + 1 : 1;
-  return { ...data, streakDays, lastStudyDate: today };
+  return { ...data, streakDays, bestStreak: Math.max(data.bestStreak, streakDays), lastStudyDate: today };
+}
+
+// ---------- נקודות (XP) ----------
+// כמה נקודות מקבלים על כל דבר
+export const XP = {
+  correct: 10, // תשובה נכונה
+  tried: 2, // גם ניסיון שלא הצליח שווה משהו
+  comboBonus: 5, // תוספת על כל תשובה נכונה מהשלישית ברצף והלאה
+  lesson: 20, // סיום שיעור
+  perfect: 20, // תוספת לשיעור בלי טעויות
+  session: 10, // סיום סבב חזרה או תרגול
+};
+
+// מוסיף נקודות (לסך הכול וליום של היום)
+export function addXp(data: LearnerData, amount: number, perfectLesson = false): LearnerData {
+  const today = todayKey();
+  const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
+  return {
+    ...data,
+    xp: data.xp + amount,
+    perfectLessons: data.perfectLessons + (perfectLesson ? 1 : 0),
+    activity: { ...data.activity, [today]: { ...day, xp: (day.xp ?? 0) + amount } },
+  };
+}
+
+// נקודות היום
+export function xpToday(data: LearnerData): number {
+  return data.activity[todayKey()]?.xp ?? 0;
 }
 
 // אחרי כל תרגיל שנבדק
@@ -251,4 +286,49 @@ export function levelProgress(data: LearnerData): number {
   const lessons = units.filter((u) => u.level === level).flatMap((u) => u.lessons);
   const done = lessons.filter((l) => data.completedLessonIds.includes(l.id)).length;
   return lessons.length ? done / lessons.length : 0;
+}
+
+// ---------- תיקון היחידה הנוכחית כשנוסף תוכן ----------
+// כשמוסיפים יחידה חדשה באמצע (למשל A1 יחידה 2), מי שכבר עבר הלאה צריך לחזור אליה.
+// הכלל: אחרי היחידה האחרונה שבה הלומד/ת למד/ה משהו, היחידה הנוכחית היא הראשונה שלא הושלמה.
+// (מי שדילג/ה ברמות במבחן המיון ולא למד/ה ביחידות המוקדמות לא מושפע/ת)
+export function fixCurrentUnit(data: LearnerData): LearnerData {
+  const touched = units
+    .map((u, i) => (u.lessons.some((l) => data.completedLessonIds.includes(l.id)) ? i : -1))
+    .filter((i) => i >= 0);
+  if (touched.length === 0) return data;
+  const currentIndex = units.findIndex((u) => u.id === data.currentUnitId);
+  const firstTouched = touched[0];
+  // היחידה הראשונה מאז שהתחילו ללמוד שעוד לא הושלמה
+  const firstOpen = units.findIndex(
+    (u, i) => i >= firstTouched && !u.lessons.every((l) => data.completedLessonIds.includes(l.id)),
+  );
+  if (firstOpen >= 0 && firstOpen < currentIndex) return { ...data, currentUnitId: units[firstOpen].id };
+  return data;
+}
+
+// ---------- מצב היחידות (למפת הלמידה) ----------
+// done = כל השיעורים הושלמו, current = היחידה הנוכחית,
+// open = יחידה מוקדמת שעוד לא הושלמה (למשל דילגו עליה במבחן המיון), locked = עוד לא הגיעו אליה
+export type UnitStatus = 'done' | 'current' | 'open' | 'locked';
+
+export function getUnitStatus(data: LearnerData, unit: UnitContent): UnitStatus {
+  const allDone = unit.lessons.every((l) => data.completedLessonIds.includes(l.id));
+  if (unit.id === data.currentUnitId) return allDone ? 'done' : 'current';
+  if (allDone) return 'done';
+  const currentIndex = units.findIndex((u) => u.id === data.currentUnitId);
+  return units.indexOf(unit) < currentIndex ? 'open' : 'locked';
+}
+
+// מצב כל שיעור ביחידה, לפי מצב היחידה
+export function getUnitLessonStatuses(data: LearnerData, unit: UnitContent): Record<string, LessonStatus> {
+  const status = getUnitStatus(data, unit);
+  if (status === 'current') return getLessonStatuses(unit, data.completedLessonIds);
+  const result: Record<string, LessonStatus> = {};
+  for (const lesson of unit.lessons) {
+    const done = data.completedLessonIds.includes(lesson.id);
+    // ביחידה פתוחה אפשר להיכנס לכל שיעור. ביחידה נעולה אי אפשר
+    result[lesson.id] = done ? 'done' : status === 'locked' ? 'locked' : 'current';
+  }
+  return result;
 }

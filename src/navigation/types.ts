@@ -3,6 +3,7 @@ import type { NavigatorScreenParams } from '@react-navigation/native';
 // הלשוניות בסרגל התחתון. undefined = המסך לא מקבל פרטים נוספים.
 export type TabParamList = {
   Home: undefined;
+  Map: undefined;
   Review: undefined;
   Profile: undefined;
 };

@@ -1,20 +1,28 @@
 import type { Level } from './types';
 
-// מידע על כל רמה: שם בעברית, תיאור קצר, והרמה הבאה
-export const levelInfo: Record<Level, { name: string; description: string; next: string }> = {
+// מידע על כל רמה: שם בעברית, תיאור קצר, הרמה הבאה,
+// story = מה קורה בסיפור ברמה הזו, upcoming = יחידות מתוכננות (מוצגות במפה כ"בקרוב")
+type LevelInfo = { name: string; description: string; next: string; story: string; upcoming: string[] };
+export const levelInfo: Record<Level, LevelInfo> = {
   A1: {
     name: 'מתחילים',
     description: 'מתחילים מההתחלה: ברכות, היכרות, מספרים וצבעים.',
     next: 'A2',
+    story: 'נועה מגיעה ללונדון ופוגשת את סאם, סבתא רות וליאו',
+    upcoming: ['בבית של סבתא רות', 'יום בעיר הגדולה', 'אוכל בריטי'],
   },
   A2: {
     name: 'בסיסי',
     description: 'יש לך בסיס. עכשיו לומדים לספר מה עשית ולדבר על היום-יום.',
     next: 'B1',
+    story: 'בית ספר חדש, קניות, טיולים והרפתקאות עם סאם',
+    upcoming: ['קניות בשוק', 'טיול לסקוטלנד', 'יום הולדת לסאם', 'מזג אוויר בריטי'],
   },
   B1: {
     name: 'בינוני',
     description: 'את/ה מסתדר/ת יפה! עכשיו מדברים על ניסיון, נותנים עצות ומנהלים שיחות אמיתיות.',
     next: 'B2',
+    story: 'עבודה ראשונה בבית הקפה של קייט, בעיות והחלטות',
+    upcoming: ['בעיה בעבודה', 'החלטות גדולות', 'חדשות מהשכונה', 'פרידה והתחלה חדשה'],
   },
 };

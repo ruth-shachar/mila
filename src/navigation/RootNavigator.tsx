@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import LessonScreen from '../screens/LessonScreen';
+import MapScreen from '../screens/MapScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ReviewScreen from '../screens/ReviewScreen';
@@ -34,6 +35,7 @@ function Tabs() {
       }}
     >
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'בית', tabBarIcon: tabIcon('🏠') }} />
+      <Tab.Screen name="Map" component={MapScreen} options={{ title: 'מסלול', tabBarIcon: tabIcon('🗺️') }} />
       <Tab.Screen
         name="Review"
         component={ReviewScreen}

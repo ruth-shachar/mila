@@ -12,6 +12,7 @@ import { currentStreak, levelProgress } from '../services/progress';
 import { thisWeekKeys } from '../services/dates';
 import { levelInfo } from '../content/levels';
 import { useLearner } from '../state/LearnerContext';
+import { achievements, isUnlocked } from '../services/achievements';
 import { colors, radius, spacing } from '../theme/theme';
 
 // כרטיס קטן של נתון אחד: אייקון, מספר ותיאור
@@ -68,7 +69,34 @@ export default function ProfileScreen() {
           <Stat icon="🔥" value={currentStreak(learner)} label="ימים ברצף" />
           <Stat icon="✅" value={learner.completedLessonIds.length} label="שיעורים" />
           <Stat icon="🎯" value={learner.totalExercises} label="תרגילים" />
+          <Stat icon="⭐" value={learner.xp} label="נקודות" />
         </View>
+
+        {/* הישגים: פתוחים בצבע מלא, נעולים חלשים עם כמה נשאר */}
+        <Card>
+          <AppText variant="subtitle">
+            הישגים · {achievements.filter((a) => isUnlocked(a, learner)).length} מתוך {achievements.length}
+          </AppText>
+          <View style={styles.badges}>
+            {achievements.map((a) => {
+              const unlocked = isUnlocked(a, learner);
+              return (
+                <View
+                  key={a.id}
+                  style={[styles.badge, !unlocked && styles.badgeLocked]}
+                  accessible
+                  accessibilityLabel={`${a.title}: ${a.description}${unlocked ? ', הושג' : ''}`}
+                >
+                  <AppText style={styles.badgeEmoji}>{unlocked ? a.emoji : '🔒'}</AppText>
+                  <AppText variant="caption" color={colors.text} style={styles.center}>{a.title}</AppText>
+                  <AppText variant="caption" style={styles.center}>
+                    {unlocked ? a.description : `${Math.min(a.value(learner), a.goal)}/${a.goal} · ${a.description}`}
+                  </AppText>
+                </View>
+              );
+            })}
+          </View>
+        </Card>
 
         {/* גרף הפעילות השבועית */}
         <Card>
@@ -114,4 +142,16 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: spacing.sm },
   stat: { flex: 1, alignItems: 'center', gap: 2 },
   center: { textAlign: 'center' },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  badge: {
+    width: '31%',
+    flexGrow: 1,
+    alignItems: 'center',
+    gap: 2,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.primarySoft,
+  },
+  badgeLocked: { backgroundColor: colors.background, opacity: 0.6 },
+  badgeEmoji: { fontSize: 30, lineHeight: 40 },
 });

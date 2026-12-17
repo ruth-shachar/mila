@@ -6,8 +6,14 @@
 const SMALL_WORDS = ['a', 'an', 'the', 'at', 'to', 'of', 'in', 'on'];
 const LONG_SENTENCE = 5;
 
+// שמות של הדמויות: זיהוי הדיבור מתבלבל בהם הרבה (Leo → Lio, Ruth → roof),
+// אז שם שלא זוהה לא נחשב טעות. גם עם s' בסוף (Ruth's → ruths).
+const NAMES = ['noa', 'sam', 'leo', 'ruth', 'itai', 'kate', 'tom', 'maya'];
+const isName = (text: string) =>
+  toWords(text).every((w) => NAMES.includes(w) || (w.endsWith('s') && NAMES.includes(w.slice(0, -1))));
+
 function isPassed(words: { text: string; ok: boolean }[]): boolean {
-  const missed = words.filter((w) => !w.ok);
+  const missed = words.filter((w) => !w.ok && !isName(w.text));
   if (missed.length === 0) return true;
   return (
     missed.length === 1 &&

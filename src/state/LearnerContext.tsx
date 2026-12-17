@@ -1,5 +1,7 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import {
+  addXp,
+  fixCurrentUnit,
   LearnerData,
   newLearner,
   recordExercise,
@@ -20,6 +22,8 @@ type Learner = LearnerData & {
   exerciseChecked: (exerciseId: string, correct: boolean, fromReview: boolean) => void;
   lessonCompleted: (lessonId: string, seconds: number) => void;
   sessionCompleted: (kind: SessionKind, seconds: number) => void;
+  // נקודות. perfectLesson = השיעור הושלם בלי טעויות (נספר להישגים)
+  earnXp: (amount: number, perfectLesson?: boolean) => void;
   resetProgress: () => void;
 };
 
@@ -35,7 +39,8 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     loadSaved<LearnerData>().then((saved) => {
       // seedReview: שיעורים שהושלמו לפני שהייתה חזרה נכנסים לחזרה
-      if (saved) setData(seedReview({ ...newLearner, ...saved }));
+      // fixCurrentUnit: אם נוספה יחידה חדשה לפני היחידה הנוכחית, חוזרים אליה
+      if (saved) setData(fixCurrentUnit(seedReview({ ...newLearner, ...saved })));
       setLoaded(true);
     });
   }, []);
@@ -57,6 +62,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
       setData((d) => recordReviewAnswer(recordExercise(d), exerciseId, correct, fromReview)),
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
     sessionCompleted: (kind, seconds) => setData((d) => recordSessionComplete(d, kind, seconds)),
+    earnXp: (amount, perfectLesson) => setData((d) => addXp(d, amount, perfectLesson)),
     resetProgress: () => {
       clearSaved();
       setData(newLearner);

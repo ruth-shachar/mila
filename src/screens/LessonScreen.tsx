@@ -7,9 +7,11 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
 import LessonTipView from '../components/LessonTipView';
-import { getLesson, getUnit } from '../content';
+import { getLesson, getUnit, units } from '../content';
 import { useLearner } from '../state/LearnerContext';
-import { buildReviewLesson } from '../services/progress';
+import { buildReviewLesson, XP } from '../services/progress';
+import { achievements, isUnlocked, unlockedIds } from '../services/achievements';
+import { pickReaction } from '../content/reactions';
 import { buildPracticeLesson } from '../services/practice';
 import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
@@ -46,8 +48,18 @@ export default function LessonScreen() {
   const [showTip, setShowTip] = useState(true);
   // unitFinished = השיעור הזה סגר את היחידה (מציגים על זה הודעה במסך הסיום)
   const [unitFinished, setUnitFinished] = useState(false);
+  // nextLevel = אם השיעור סגר את הרמה כולה, הרמה החדשה (למשל A2)
+  const [nextLevel, setNextLevel] = useState<string | null>(null);
   // מתי התחיל השיעור, כדי לחשב כמה זמן למדו
   const [startedAt, setStartedAt] = useState(() => Date.now());
+  // combo = כמה תשובות נכונות ברצף, earned = נקודות בשיעור הזה, lastGain = נקודות בתרגיל האחרון
+  const [combo, setCombo] = useState(0);
+  const [earned, setEarned] = useState(0);
+  const [lastGain, setLastGain] = useState(0);
+  // reaction = המשפט במשוב (נבחר באקראי בזמן הבדיקה)
+  const [reaction, setReaction] = useState('');
+  // ההישגים שכבר היו פתוחים בהתחלה, כדי להראות בסוף מה חדש
+  const [unlockedAtStart, setUnlockedAtStart] = useState(() => unlockedIds(learner));
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -92,10 +104,17 @@ export default function LessonScreen() {
     setCorrectCount(0);
     setUnitFinished(false);
     setStartedAt(Date.now());
+    setCombo(0);
+    setEarned(0);
+    setUnlockedAtStart(unlockedIds(learner));
   }
 
   // ---------- מסך סיום ----------
   if (finished) {
+    // הישגים שנפתחו עכשיו
+    const newAchievements = achievements.filter(
+      (a) => isUnlocked(a, learner) && !unlockedAtStart.includes(a.id),
+    );
     return (
       <Screen scroll={false} contentStyle={styles.finish}>
         <AppText style={styles.finishEmoji}>🎉</AppText>
@@ -108,9 +127,23 @@ export default function LessonScreen() {
         <AppText variant="caption" style={styles.center}>
           {correctCount === total ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
         </AppText>
+        <View style={styles.xpBadge}>
+          <AppText variant="subtitle" color={colors.onAccent}>⭐ {earned} נקודות</AppText>
+        </View>
+        {newAchievements.map((a) => (
+          <View key={a.id} style={styles.achievement}>
+            <AppText style={styles.achievementEmoji}>{a.emoji}</AppText>
+            <View style={styles.achievementText}>
+              <AppText variant="caption">הישג חדש!</AppText>
+              <AppText variant="subtitle">{a.title}</AppText>
+            </View>
+          </View>
+        ))}
         {unitFinished && (
           <AppText variant="subtitle" color={colors.primary} style={styles.center}>
-            🏆 סיימת את כל היחידה! היחידה הבאה מחכה לך.
+            {nextLevel
+              ? `🚀 סיימת את כל הרמה! עלית לרמה ${nextLevel}`
+              : '🏆 סיימת את כל היחידה! היחידה הבאה מחכה לך.'}
           </AppText>
         )}
         <View style={styles.finishButtons}>
@@ -154,12 +187,27 @@ export default function LessonScreen() {
   function check() {
     setChecked(true);
     if (isCorrect) setCorrectCount(correctCount + 1);
+    // נקודות: על תשובה נכונה, ובונוס מהשלישית ברצף
+    const streak = isCorrect ? combo + 1 : 0;
+    const gain = isCorrect ? XP.correct + (streak >= 3 ? XP.comboBonus : 0) : XP.tried;
+    setCombo(streak);
+    setLastGain(gain);
+    setEarned(earned + gain);
+    setReaction(pickReaction(isCorrect, streak));
+    learner.earnXp(gain);
     // נספר ליעד היומי ולרצף, ומעדכן את כרטיס החזרה של התרגיל
     learner.exerciseChecked(exercise.id, isCorrect, isReview);
   }
 
   // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
   function next() {
+    // בונוס סיום: סבב, או שיעור (ועוד בונוס אם לא היו טעויות)
+    if (index + 1 === total) {
+      const perfect = !isSession && correctCount === total;
+      const bonus = isSession ? XP.session : XP.lesson + (perfect ? XP.perfect : 0);
+      setEarned(earned + bonus);
+      learner.earnXp(bonus, perfect);
+    }
     if (isSession && index + 1 === total) {
       // סבב: רק מוסיפים את הזמן (אין שיעור לסמן כהושלם)
       learner.sessionCompleted(isReview ? 'review' : 'practice', Math.round((Date.now() - startedAt) / 1000));
@@ -171,6 +219,8 @@ export default function LessonScreen() {
         unit.lessons.some((l) => l.id === lesson.id) &&
         unit.lessons.every((l) => l.id === lesson.id || learner.completedLessonIds.includes(l.id));
       setUnitFinished(closesUnit);
+      const nextUnit = unit && closesUnit ? units[units.indexOf(unit) + 1] : undefined;
+      setNextLevel(nextUnit && nextUnit.level !== unit?.level ? nextUnit.level : null);
       const seconds = Math.round((Date.now() - startedAt) / 1000);
       learner.lessonCompleted(lesson.id, seconds);
     }
@@ -201,6 +251,7 @@ export default function LessonScreen() {
           </View>
           <AppText variant="caption">
             {lesson.title} · תרגיל {index + 1} מתוך {total}
+            {combo >= 3 ? ` · 🔥 ${combo} ברצף` : ''}
           </AppText>
         </View>
 
@@ -215,7 +266,10 @@ export default function LessonScreen() {
         {/* משוב אחרי הבדיקה */}
         {checked && (
           <View style={[styles.feedback, isCorrect ? styles.feedbackCorrect : styles.feedbackWrong]}>
-            <AppText variant="subtitle">{isCorrect ? 'כל הכבוד! 🎉' : 'כמעט! 💪'}</AppText>
+            <View style={styles.feedbackTitle}>
+              <AppText variant="subtitle" style={styles.flex}>{reaction}</AppText>
+              <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
+            </View>
             <AppText>
               {isCorrect
                 ? // בהאזנה השאלה והתשובה זהות, אז אין טעם לכתוב "three = three"
@@ -254,4 +308,23 @@ const styles = StyleSheet.create({
   finishButtons: { marginTop: spacing.md, gap: spacing.sm },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   bar: { flex: 1 },
+  flex: { flex: 1 },
+  feedbackTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  xpBadge: {
+    alignSelf: 'center',
+    backgroundColor: colors.accent,
+    borderRadius: radius.pill,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.md,
+  },
+  achievement: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.primarySoft,
+  },
+  achievementEmoji: { fontSize: 36, lineHeight: 46 },
+  achievementText: { flex: 1 },
 });
