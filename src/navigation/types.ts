@@ -13,11 +13,14 @@ export type TabParamList = {
 
 // כל המסכים באפליקציה. Tabs = הסרגל עם הלשוניות, Lesson = שיעור במסך מלא.
 export type RootStackParamList = {
-  Welcome: undefined; // מסך הפתיחה (רק בפעם הראשונה)
+  Auth: undefined; // מסך ההתחברות
+  Welcome: undefined; // שאלון הפתיחה (רק בפעם הראשונה)
   Tabs: NavigatorScreenParams<TabParamList>;
   // איזה שיעור לפתוח, או review = סבב חזרה, או practice = תרגול חופשי מבנק המילים
   Lesson: { lessonId: string } | { review: true } | { practice: true } | { myWords: true };
   MyWords: undefined; // המילים שלי
+  Talk: undefined; // בחירת שיחה עם AI
+  Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק
   Placement: { onboarding?: OnboardingProfile; startLevel?: Level } | undefined;

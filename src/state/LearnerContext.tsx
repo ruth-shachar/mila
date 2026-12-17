@@ -21,6 +21,7 @@ import {
 } from '../services/progress';
 import { clearSaved, loadSaved, save } from '../services/storage';
 import { setSoundsEnabled } from '../services/sounds';
+import { hashPassword } from '../services/auth';
 import { getUnit, storyUnitFor } from '../content';
 import type { Exercise, Level } from '../content/types';
 import type { DictEntry } from '../services/dictionary';
@@ -41,6 +42,11 @@ type Learner = LearnerData & {
   removeWord: (en: string) => void;
   wordResult: (entry: DictEntry, correct: boolean) => void;
   claimQuest: (questId: string) => void;
+  // התחברות
+  signUp: (name: string, email: string, password: string) => void;
+  signIn: (email: string, password: string) => string | null; // מחזיר הודעת שגיאה, או null אם הצליח
+  continueAsGuest: () => void;
+  signOut: () => void;
   lessonCompleted: (lessonId: string, seconds: number) => void;
   sessionCompleted: (kind: SessionKind, seconds: number) => void;
   // נקודות. perfectLesson = השיעור הושלם בלי טעויות (נספר להישגים)
@@ -112,6 +118,25 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     removeWord: (en) => setData((d) => removeMyWord(d, en)),
     wordResult: (entry, correct) => setData((d) => (correct ? markLearned(d, entry) : markDifficult(d, entry))),
     claimQuest: (questId) => setData((d) => claimQuest(d, questId)),
+    signUp: (name, email, password) =>
+      setData((d) => ({
+        ...d,
+        name: name.trim(),
+        signedIn: true,
+        account: { name: name.trim(), email: email.trim().toLowerCase(), passwordHash: hashPassword(password, email) },
+      })),
+    // כרגע החשבון שמור במכשיר, אז בודקים מולו. (בשלב הבא: מול השרת)
+    signIn: (email, password) => {
+      const account = data.account;
+      if (!account || account.email !== email.trim().toLowerCase()) {
+        return 'לא מצאנו חשבון עם המייל הזה. אפשר להירשם בלשונית "הרשמה".';
+      }
+      if (account.passwordHash !== hashPassword(password, email)) return 'הסיסמה לא נכונה. נסו שוב.';
+      setData((d) => ({ ...d, signedIn: true }));
+      return null;
+    },
+    continueAsGuest: () => setData((d) => ({ ...d, signedIn: true })),
+    signOut: () => setData((d) => ({ ...d, signedIn: false })),
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
     sessionCompleted: (kind, seconds) => setData((d) => recordSessionComplete(d, kind, seconds)),
     earnXp: (amount, perfectLesson) => setData((d) => addXp(d, amount, perfectLesson)),

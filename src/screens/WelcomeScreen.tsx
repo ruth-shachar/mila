@@ -23,10 +23,11 @@ const STEPS = 5;
 // בכל שאלה, בחירה מעבירה לבד לשאלה הבאה.
 export default function WelcomeScreen() {
   const navigation = useNavigation();
-  const { finishOnboarding } = useLearner();
+  const learner = useLearner();
+  const { finishOnboarding } = learner;
   const [step, setStep] = useState(0);
   const [profile, setProfile] = useState<OnboardingProfile>({
-    name: '',
+    name: learner.name, // אם נרשמו עם שם, הוא כבר כאן
     goal: null,
     focus: null,
     dailyGoal: 10,

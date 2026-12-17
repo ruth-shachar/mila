@@ -129,6 +129,24 @@ export default function ProfileScreen() {
           />
         </Card>
 
+        {/* החשבון */}
+        <Card>
+          <AppText variant="subtitle">👤 החשבון שלי</AppText>
+          {learner.account ? (
+            <>
+              <AppText>{learner.account.email}</AppText>
+              <Button title="התנתקות" variant="secondary" onPress={learner.signOut} />
+            </>
+          ) : (
+            <>
+              <AppText variant="caption">
+                את/ה בלי חשבון, אז ההתקדמות שמורה רק במכשיר הזה. ביצירת חשבון כל מה שלמדת נשאר.
+              </AppText>
+              <Button title="יצירת חשבון" variant="secondary" onPress={learner.signOut} />
+            </>
+          )}
+        </Card>
+
         {/* איפוס כל ההתקדמות (חוזרים למסך הפתיחה) */}
         <Button
           title={confirmReset ? 'בטוח/ה? לחצו שוב כדי למחוק הכול' : 'איפוס ההתקדמות'}

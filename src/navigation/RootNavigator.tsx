@@ -8,10 +8,13 @@ import GrammarScreen from '../screens/GrammarScreen';
 import PreferencesScreen from '../screens/PreferencesScreen';
 import ChallengeScreen from '../screens/ChallengeScreen';
 import MyWordsScreen from '../screens/MyWordsScreen';
+import TalkScreen from '../screens/TalkScreen';
+import ChatScreen from '../screens/ChatScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ReviewScreen from '../screens/ReviewScreen';
 import WelcomeScreen from '../screens/WelcomeScreen';
+import AuthScreen from '../screens/AuthScreen';
 import { useLearner } from '../state/LearnerContext';
 import { colors, fonts } from '../theme/theme';
 import type { RootStackParamList, TabParamList } from './types';
@@ -65,7 +68,16 @@ const fullScreen = { animation: 'slide_from_bottom', gestureEnabled: false } as 
 // בפעם הראשונה: מסך פתיחה (ומבחן מיון). אחרי זה: הלשוניות, והשיעור נפתח מעליהן במסך מלא.
 // כש-onboarded משתנה, React Navigation מחליף לבד בין שתי הקבוצות.
 export default function RootNavigator() {
-  const { onboarded } = useLearner();
+  const { onboarded, signedIn } = useLearner();
+
+  // לפני הכול: מסך ההתחברות
+  if (!signedIn) {
+    return (
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Auth" component={AuthScreen} />
+      </Stack.Navigator>
+    );
+  }
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -77,6 +89,8 @@ export default function RootNavigator() {
           <Stack.Screen name="Preferences" component={PreferencesScreen} options={fullScreen} />
           <Stack.Screen name="Challenge" component={ChallengeScreen} options={fullScreen} />
           <Stack.Screen name="MyWords" component={MyWordsScreen} options={fullScreen} />
+          <Stack.Screen name="Talk" component={TalkScreen} options={fullScreen} />
+          <Stack.Screen name="Chat" component={ChatScreen} options={fullScreen} />
         </>
       ) : (
         <>

@@ -3,6 +3,7 @@ import { grammarFor } from '../content/grammar';
 import { levelBelow, type Exercise, type LessonContent, type Level, type UnitContent } from '../content/types';
 import type { Focus, Goal } from '../content/preferences';
 import { lookup, type DictEntry } from './dictionary';
+import type { Account } from './auth';
 import { addDaysKey, todayKey, yesterdayKey } from './dates';
 
 // ---------- המידע שנשמר על הלומד/ת ----------
@@ -45,6 +46,8 @@ export type LearnerData = {
   soundOn: boolean; // צלילי משוב
   bestChallenge: number; // השיא באתגר 60 השניות
   myWords: Record<string, MyWord>; // "המילים שלי", לפי המילה באנגלית (באותיות קטנות)
+  signedIn: boolean; // עבר/ה את מסך ההתחברות (עם חשבון או בלי)
+  account: Account | null; // החשבון (null = בלי חשבון)
 };
 
 // לומד/ת חדש/ה, לפני מסך הפתיחה
@@ -68,6 +71,8 @@ export const newLearner: LearnerData = {
   soundOn: true,
   bestChallenge: 0,
   myWords: {},
+  signedIn: false,
+  account: null,
 };
 
 // ---------- חישובים (פונקציות "טהורות": מקבלות מצב ומחזירות מצב חדש) ----------

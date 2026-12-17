@@ -329,3 +329,20 @@ export function bankSize(level: Level) {
   const { words, sentences } = flatten(topicsUpTo(level));
   return { words: words.length, sentences: sentences.length };
 }
+
+// ---------- מילת היום ----------
+// מילה אחת ביום (קבועה לאורך היום), מהרמה של הלומד/ת, עדיף עם תמונה ועם משפט לדוגמה
+export function wordOfTheDay(level: Level, dateKey: string) {
+  const topics = topicsUpTo(level);
+  const { words, sentences } = flatten(topics.filter((t) => t.level === level).length ? topics.filter((t) => t.level === level) : topics);
+  const withPicture = words.filter((w) => w.emoji);
+  const pool = withPicture.length >= 10 ? withPicture : words;
+  const seed = dateKey.split('-').reduce((sum, part) => sum * 37 + Number(part), 11);
+  const word = pool[seed % pool.length];
+  // משפט לדוגמה: משפט מאותו נושא שהמילה מופיעה בו, ואם אין, משפט כלשהו מהנושא
+  const lower = word.en.toLowerCase();
+  const example =
+    sentences.find((s) => s.topic === word.topic && s.en.toLowerCase().includes(lower)) ??
+    sentences.find((s) => s.topic === word.topic);
+  return { en: word.en, he: word.he, emoji: word.emoji, example: example ? { en: example.en, he: example.he } : undefined };
+}
