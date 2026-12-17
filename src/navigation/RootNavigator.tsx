@@ -6,6 +6,8 @@ import LessonScreen from '../screens/LessonScreen';
 import MapScreen from '../screens/MapScreen';
 import GrammarScreen from '../screens/GrammarScreen';
 import PreferencesScreen from '../screens/PreferencesScreen';
+import ChallengeScreen from '../screens/ChallengeScreen';
+import MyWordsScreen from '../screens/MyWordsScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ReviewScreen from '../screens/ReviewScreen';
@@ -73,6 +75,8 @@ export default function RootNavigator() {
           <Stack.Screen name="Lesson" component={LessonScreen} options={fullScreen} />
           <Stack.Screen name="Placement" component={PlacementScreen} options={fullScreen} />
           <Stack.Screen name="Preferences" component={PreferencesScreen} options={fullScreen} />
+          <Stack.Screen name="Challenge" component={ChallengeScreen} options={fullScreen} />
+          <Stack.Screen name="MyWords" component={MyWordsScreen} options={fullScreen} />
         </>
       ) : (
         <>

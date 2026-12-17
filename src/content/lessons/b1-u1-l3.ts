@@ -23,6 +23,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'b1-u1-l3-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Grandma's advice",
+      place: "🛋️",
+      props: ["🫖","🕰️","📚"],
+      lines: [
+        { speaker: "Noa", text: "Today was hard. I made so many mistakes.", translation: "היום היה קשה. עשיתי כל כך הרבה טעויות.", show: "😓" },
+        { speaker: "Grandma Ruth", text: "Everyone makes mistakes on their first day.", translation: "כולם עושים טעויות ביום הראשון." },
+        { speaker: "Grandma Ruth", text: "On my first day, I dropped ten cups!", translation: "ביום הראשון שלי, הפלתי עשר כוסות!", show: "☕💥" },
+        { speaker: "Noa", text: "Really? What should I do?", translation: "באמת? מה כדאי לי לעשות?" },
+        { speaker: "Grandma Ruth", text: "If you practise, you will improve. Be patient.", translation: "אם תתרגלי, תשתפרי. תהיי סבלנית.", show: "🌱" },
+      ],
+      questions: [
+        { question: "מה סבתא רות הפילה ביום הראשון שלה?", options: ["עשר כוסות","עוגה","צלחת אחת"], correctIndex: 0 },
+        { question: "מה העצה של סבתא?", options: ["לעזוב את העבודה","לתרגל ולהיות סבלנית","לא לדבר עם לקוחות"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'fill',
       id: 'b1-u1-l3-e1',
       prompt: 'השלימו את המשפט',

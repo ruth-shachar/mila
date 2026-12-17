@@ -21,6 +21,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a2-u1-l1-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Noa's first morning",
+      place: "⏰",
+      props: ["🛏️","🪞","🎒"],
+      lines: [
+        { speaker: "Mum", text: "Noa! Wake up! It's seven o'clock.", translation: "נועה! תתעוררי! השעה שבע.", show: "⏰" },
+        { speaker: "Noa", text: "I always wake up at seven thirty...", translation: "אני תמיד מתעוררת בשבע וחצי..." },
+        { speaker: "Mum", text: "Not today. Today you start school!", translation: "לא היום. היום את מתחילה בית ספר!", show: "🏫" },
+        { speaker: "Noa", text: "OK, OK. I have breakfast and I go.", translation: "אוקיי, אוקיי. אני אוכלת ארוחת בוקר והולכת.", show: "🥣" },
+        { speaker: "Sam", text: "Noa! I'm outside! We go to school together.", translation: "נועה! אני בחוץ! אנחנו הולכים לבית הספר ביחד.", show: "🚶🚶‍♀️" },
+      ],
+      questions: [
+        { question: "באיזו שעה נועה בדרך כלל מתעוררת?", options: ["בשבע","בשבע וחצי","בשמונה"], correctIndex: 1 },
+        { question: "עם מי נועה הולכת לבית הספר?", options: ["עם אמא","עם סאם","לבד"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'match',
       id: 'a2-u1-l1-e1',
       prompt: 'התאימו כל פעולה לתרגום שלה',

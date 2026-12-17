@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
 import ChoiceOption, { ChoiceState } from '../ChoiceOption';
+import TapText from '../TapText';
 import { getCastMember } from '../../content/cast';
 import type { VideoExercise } from '../../content/types';
 import { speakLine, stopSpeaking } from '../../services/speech';
@@ -169,7 +170,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
           {current ? (
             <View style={styles.bubble}>
               <AppText variant="caption">{getCastMember(current.speaker).name}</AppText>
-              <AppText variant="subtitle" style={englishText}>{current.text}</AppText>
+              <TapText text={current.text} variant="subtitle" />
             </View>
           ) : (
             <Pressable

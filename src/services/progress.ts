@@ -2,6 +2,7 @@ import { getExercise, getLesson, getUnit, units } from '../content';
 import { grammarFor } from '../content/grammar';
 import { levelBelow, type Exercise, type LessonContent, type Level, type UnitContent } from '../content/types';
 import type { Focus, Goal } from '../content/preferences';
+import { lookup, type DictEntry } from './dictionary';
 import { addDaysKey, todayKey, yesterdayKey } from './dates';
 
 // ---------- המידע שנשמר על הלומד/ת ----------
@@ -15,6 +16,10 @@ export type DayActivity = {
   reviews?: number;
   practices?: number;
   xp?: number; // נקודות שנצברו באותו יום
+  correct?: number; // תשובות נכונות
+  speaks?: number; // תרגילי דיבור מוצלחים
+  challenges?: number; // אתגרי 60 שניות
+  claimed?: string[]; // משימות יומיות שכבר נאסף עליהן הפרס
 };
 
 // כרטיס חזרה של תרגיל אחד: באיזו "קופסה" הוא (1 = חדש/קשה, 5 = יודעים טוב) ומתי לחזור עליו
@@ -37,6 +42,9 @@ export type LearnerData = {
   xp: number; // סך כל הנקודות
   bestStreak: number; // הרצף הכי ארוך אי פעם (להישגים)
   perfectLessons: number; // כמה שיעורים הושלמו בלי אף טעות
+  soundOn: boolean; // צלילי משוב
+  bestChallenge: number; // השיא באתגר 60 השניות
+  myWords: Record<string, MyWord>; // "המילים שלי", לפי המילה באנגלית (באותיות קטנות)
 };
 
 // לומד/ת חדש/ה, לפני מסך הפתיחה
@@ -57,6 +65,9 @@ export const newLearner: LearnerData = {
   xp: 0,
   bestStreak: 0,
   perfectLessons: 0,
+  soundOn: true,
+  bestChallenge: 0,
+  myWords: {},
 };
 
 // ---------- חישובים (פונקציות "טהורות": מקבלות מצב ומחזירות מצב חדש) ----------
@@ -106,18 +117,46 @@ export function addXp(data: LearnerData, amount: number, perfectLesson = false):
 }
 
 // נקודות היום
+// אחרי אתגר 60 השניות: שיא, נקודות (3 לכל תשובה נכונה) וזמן למידה
+export const CHALLENGE_SECONDS = 60;
+export function recordChallenge(data: LearnerData, score: number): LearnerData {
+  const today = todayKey();
+  const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
+  return touchStreak({
+    ...addXp(data, score * 3),
+    bestChallenge: Math.max(data.bestChallenge, score),
+    activity: {
+      ...data.activity,
+      [today]: {
+        ...day,
+        seconds: day.seconds + CHALLENGE_SECONDS,
+        xp: (day.xp ?? 0) + score * 3,
+        challenges: (day.challenges ?? 0) + 1,
+      },
+    },
+  });
+}
+
 export function xpToday(data: LearnerData): number {
   return data.activity[todayKey()]?.xp ?? 0;
 }
 
 // אחרי כל תרגיל שנבדק
-export function recordExercise(data: LearnerData): LearnerData {
+export function recordExercise(data: LearnerData, correct = false, spoke = false): LearnerData {
   const today = todayKey();
   const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
   return touchStreak({
     ...data,
     totalExercises: data.totalExercises + 1,
-    activity: { ...data.activity, [today]: { ...day, exercises: day.exercises + 1 } },
+    activity: {
+      ...data.activity,
+      [today]: {
+        ...day,
+        exercises: day.exercises + 1,
+        correct: (day.correct ?? 0) + (correct ? 1 : 0),
+        speaks: (day.speaks ?? 0) + (correct && spoke ? 1 : 0),
+      },
+    },
   });
 }
 
@@ -141,7 +180,7 @@ export function recordLessonComplete(data: LearnerData, lessonId: string, second
   const level = newUnit && levelBelow(data.level, newUnit.level) ? newUnit.level : data.level;
 
   return touchStreak({
-    ...addLessonToReview(data, lessonId, addDaysKey(1)),
+    ...addLessonToReview(addMyWords(data, lessonWords(lessonId)), lessonId, addDaysKey(1)),
     completedLessonIds,
     currentUnitId,
     level,
@@ -166,7 +205,7 @@ const REVIEW_SIZE = 10;
 // רק תרגילים קצרים נכנסים לחזרה (דיאלוג וסיפור ארוכים מדי לסבב מהיר,
 // ודיבור צריך מיקרופון, שלא תמיד אפשר בחזרה מהירה)
 export function isReviewable(exercise: Exercise): boolean {
-  return !['dialogue', 'story', 'speak', 'video'].includes(exercise.type);
+  return !['dialogue', 'story', 'speak', 'video', 'learn', 'words', 'fact'].includes(exercise.type);
 }
 
 // מוסיף את תרגילי השיעור לחזרה (רק כאלה שעוד לא שם)
@@ -346,4 +385,112 @@ export function getUnitLessonStatuses(data: LearnerData, unit: UnitContent): Rec
     result[lesson.id] = done ? 'done' : status === 'locked' ? 'locked' : 'open';
   }
   return result;
+}
+
+// ---------- המילים שלי ----------
+// מחברת מילים שמתמלאת לבד: מילים משיעורים שהושלמו, ומילים שהוספו בלחיצה.
+// wrong = כמה פעמים טעו במילה. מילה עם טעויות נחשבת "קשה".
+export type MyWord = { en: string; he: string; emoji?: string; wrong: number; added: string };
+
+export function addMyWords(data: LearnerData, entries: DictEntry[]): LearnerData {
+  const myWords = { ...data.myWords };
+  for (const e of entries) {
+    const key = e.en.toLowerCase();
+    if (!myWords[key]) myWords[key] = { ...e, wrong: 0, added: todayKey() };
+  }
+  return { ...data, myWords };
+}
+
+export function removeMyWord(data: LearnerData, en: string): LearnerData {
+  const myWords = { ...data.myWords };
+  delete myWords[en.toLowerCase()];
+  return { ...data, myWords };
+}
+
+// טעות במילה: מוסיפים אותה (אם אין) ומסמנים אותה כקשה
+export function markDifficult(data: LearnerData, entry: DictEntry): LearnerData {
+  const key = entry.en.toLowerCase();
+  const word = data.myWords[key] ?? { ...entry, wrong: 0, added: todayKey() };
+  return { ...data, myWords: { ...data.myWords, [key]: { ...word, wrong: word.wrong + 1 } } };
+}
+
+// תשובה נכונה על מילה קשה מורידה ממנה טעות אחת
+export function markLearned(data: LearnerData, entry: DictEntry): LearnerData {
+  const key = entry.en.toLowerCase();
+  const word = data.myWords[key];
+  if (!word || word.wrong === 0) return data;
+  return { ...data, myWords: { ...data.myWords, [key]: { ...word, wrong: word.wrong - 1 } } };
+}
+
+// למי שסיים שיעורים לפני שהייתה "המילים שלי": מוסיפים את המילים שלהם
+export function seedMyWords(data: LearnerData): LearnerData {
+  return data.completedLessonIds.reduce((d, id) => addMyWords(d, lessonWords(id)), data);
+}
+
+// המילים של שיעור: מתרגילי ההתאמה ומכרטיסי המילים
+function lessonWords(lessonId: string): DictEntry[] {
+  const lesson = getLesson(lessonId);
+  if (!lesson) return [];
+  return lesson.exercises.flatMap((e) => {
+    if (e.type === 'match') return e.pairs.map((p) => lookup(p.en) ?? p);
+    if (e.type === 'words') return e.words;
+    return [];
+  });
+}
+
+// על איזו מילה היה התרגיל (בתרגילי מילים בודדות), כדי לסמן אותה כקשה אחרי טעות
+export function wordOfExercise(exercise: Exercise): DictEntry | undefined {
+  const single = (text: string) => (text.trim().includes(' ') ? undefined : lookup(text));
+  if (exercise.type === 'choice') {
+    return /[a-z]/i.test(exercise.word) ? single(exercise.word) : single(exercise.options[exercise.correctIndex]);
+  }
+  if (exercise.type === 'picture') return single(exercise.options[exercise.correctIndex]);
+  if (exercise.type === 'listen') return single(exercise.audio);
+  return undefined;
+}
+
+// ---------- משימות יומיות ----------
+// כל יום 3 משימות קטנות מתוך הרשימה (נבחרות לפי התאריך, כך שהן קבועות לאורך היום).
+type QuestDef = { id: string; emoji: string; text: string; goal: number; value: (day: DayActivity) => number };
+
+const QUESTS: QuestDef[] = [
+  { id: 'lesson', emoji: '📗', text: 'לסיים שיעור', goal: 1, value: (d) => d.lessons ?? 0 },
+  { id: 'lessons2', emoji: '📚', text: 'לסיים 2 שיעורים', goal: 2, value: (d) => d.lessons ?? 0 },
+  { id: 'correct10', emoji: '✅', text: '10 תשובות נכונות', goal: 10, value: (d) => d.correct ?? 0 },
+  { id: 'correct20', emoji: '🎯', text: '20 תשובות נכונות', goal: 20, value: (d) => d.correct ?? 0 },
+  { id: 'xp60', emoji: '⭐', text: 'לצבור 60 נקודות', goal: 60, value: (d) => d.xp ?? 0 },
+  { id: 'practice', emoji: '🏋️', text: 'סבב תרגול חופשי', goal: 1, value: (d) => d.practices ?? 0 },
+  { id: 'review', emoji: '🧠', text: 'סבב חזרה', goal: 1, value: (d) => d.reviews ?? 0 },
+  { id: 'speak', emoji: '🎤', text: '2 תרגילי דיבור מוצלחים', goal: 2, value: (d) => d.speaks ?? 0 },
+  { id: 'challenge', emoji: '⚡', text: 'לשחק אתגר 60 שניות', goal: 1, value: (d) => d.challenges ?? 0 },
+];
+export const QUEST_REWARD = 20;
+
+export type Quest = { id: string; emoji: string; text: string; goal: number; progress: number; done: boolean; claimed: boolean };
+
+export function todayQuests(data: LearnerData): Quest[] {
+  const today = todayKey();
+  const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
+  // "ערבוב" קבוע לפי התאריך: מספר מתוך התאריך קובע אילו משימות
+  const seed = today.split('-').reduce((sum, part) => sum * 31 + Number(part), 7);
+  const chosen: QuestDef[] = [];
+  for (let i = 0; chosen.length < 3 && i < QUESTS.length * 3; i++) {
+    const q = QUESTS[(seed + i * 5) % QUESTS.length];
+    // לא שתי משימות מאותו סוג (למשל 10 ו-20 תשובות)
+    if (!chosen.some((c) => c.id.replace(/\d+$/, '') === q.id.replace(/\d+$/, ''))) chosen.push(q);
+  }
+  return chosen.map((q) => {
+    const progress = Math.min(q.value(day), q.goal);
+    return { id: q.id, emoji: q.emoji, text: q.text, goal: q.goal, progress, done: progress >= q.goal, claimed: (day.claimed ?? []).includes(q.id) };
+  });
+}
+
+// איסוף הפרס על משימה שהושלמה
+export function claimQuest(data: LearnerData, questId: string): LearnerData {
+  const quest = todayQuests(data).find((q) => q.id === questId);
+  if (!quest || !quest.done || quest.claimed) return data;
+  const today = todayKey();
+  const withXp = addXp(data, QUEST_REWARD);
+  const day = withXp.activity[today] ?? { exercises: 0, seconds: 0 };
+  return { ...withXp, activity: { ...withXp.activity, [today]: { ...day, claimed: [...(day.claimed ?? []), questId] } } };
 }

@@ -7,6 +7,25 @@ export const lesson: LessonContent = {
   subtitle: 'חזרה על היחידה: סיפור ושיחה',
   exercises: [
     {
+      type: 'video',
+      id: 'a2-u1-l4-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "The first week",
+      place: "🏫",
+      props: ["📚","🖊️","🎒"],
+      lines: [
+        { speaker: "Grandma Ruth", text: "So, how was your first week, Noa?", translation: "נו, איך היה השבוע הראשון שלך, נועה?" },
+        { speaker: "Noa", text: "It was great! I made new friends.", translation: "היה מעולה! הכרתי חברים חדשים.", show: "😊" },
+        { speaker: "Grandma Ruth", text: "Did you understand the teachers?", translation: "הבנת את המורים?" },
+        { speaker: "Noa", text: "Not always. They speak very fast!", translation: "לא תמיד. הם מדברים מהר מאוד!", show: "💨" },
+        { speaker: "Sam", text: "Don't worry. Next week will be easier.", translation: "אל תדאגי. בשבוע הבא יהיה קל יותר." },
+      ],
+      questions: [
+        { question: "איך היה השבוע של נועה?", options: ["מעולה","משעמם","קשה מאוד"], correctIndex: 0 },
+        { question: "למה נועה לא תמיד מבינה את המורים?", options: ["הם מדברים מהר","הם מדברים בשקט","היא לא מקשיבה"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'story',
       id: 'a2-u1-l4-e1',
       prompt: 'קראו או הקשיבו, וענו על השאלות',

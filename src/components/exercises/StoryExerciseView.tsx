@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
 import ChoiceOption, { ChoiceState } from '../ChoiceOption';
 import SpeakButton from '../SpeakButton';
+import TapText from '../TapText';
 import type { StoryExercise } from '../../content/types';
 import { stopSpeaking } from '../../services/speech';
 import { colors, englishText, radius, spacing } from '../../theme/theme';
@@ -53,7 +54,9 @@ export default function StoryExerciseView({ exercise, checked, onAnswerChange }:
           <SpeakButton text={exercise.text} size={44} />
           <SpeakButton text={exercise.text} slow size={44} />
         </View>
-        <AppText style={[englishText, styles.text]}>{exercise.text}</AppText>
+        {/* לחיצה על מילה מציגה תרגום */}
+        <TapText text={exercise.text} style={styles.text} />
+        <AppText variant="caption">👆 לחצו על מילה כדי לראות תרגום</AppText>
         {exercise.translation && (
           <>
             <Pressable onPress={() => setShowTranslation(!showTranslation)} accessibilityRole="button">

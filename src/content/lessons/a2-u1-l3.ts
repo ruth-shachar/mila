@@ -23,6 +23,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a2-u1-l3-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Fish and chips?",
+      place: "🍽️",
+      props: ["🍟","🥤","🍎"],
+      lines: [
+        { speaker: "Sam", text: "Do you want fish and chips?", translation: "את רוצה פיש אנד צ'יפס?", show: "🐟🍟" },
+        { speaker: "Noa", text: "I don't know. I didn't try it before.", translation: "אני לא יודעת. לא טעמתי את זה קודם." },
+        { speaker: "Sam", text: "Try it! It's very British.", translation: "תטעמי! זה מאוד בריטי." },
+        { speaker: "Noa", text: "Hmm... It's good! But I don't like the peas.", translation: "הממ... זה טעים! אבל אני לא אוהבת את האפונה.", show: "🫛" },
+        { speaker: "Sam", text: "More peas for me!", translation: "יותר אפונה בשבילי!" },
+      ],
+      questions: [
+        { question: "מה נועה לא אוהבת?", options: ["את הדג","את האפונה","את הצ'יפס"], correctIndex: 1 },
+        { question: "האם נועה טעמה פיש אנד צ'יפס קודם?", options: ["כן","לא"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'fill',
       id: 'a2-u1-l3-e1',
       prompt: 'השלימו את המשפט',

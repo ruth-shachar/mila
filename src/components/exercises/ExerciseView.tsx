@@ -9,6 +9,7 @@ import OrderExerciseView from './OrderExerciseView';
 import PictureExerciseView from './PictureExerciseView';
 import SpeakExerciseView from './SpeakExerciseView';
 import VideoExerciseView from './VideoExerciseView';
+import { FactCardView, LearnCardView, WordsCardView } from './TeachingViews';
 
 type Props = {
   exercise: Exercise;
@@ -52,6 +53,13 @@ export default function ExerciseView({ exercise, checked, onAnswerChange }: Prop
       return (
         <PictureExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
       );
+    // שלבי לימוד: אין תשובה, רק כרטיס
+    case 'learn':
+      return <LearnCardView exercise={exercise} />;
+    case 'words':
+      return <WordsCardView exercise={exercise} />;
+    case 'fact':
+      return <FactCardView exercise={exercise} />;
     case 'video':
       return (
         <VideoExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />

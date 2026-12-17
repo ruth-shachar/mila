@@ -21,6 +21,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a2-u1-l2-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "A message to Mum",
+      place: "📱",
+      props: ["🏫","📚","⚽"],
+      lines: [
+        { speaker: "Noa", text: "Hi Mum! Today I went to my new school.", translation: "היי אמא! היום הלכתי לבית הספר החדש שלי.", show: "🏫" },
+        { speaker: "Noa", text: "I met a lot of students. They were very nice.", translation: "פגשתי הרבה תלמידים. הם היו מאוד נחמדים.", show: "👋" },
+        { speaker: "Mum", text: "Great! What did you eat?", translation: "מעולה! מה אכלת?" },
+        { speaker: "Noa", text: "I ate a sandwich. Sam ate two!", translation: "אכלתי כריך. סאם אכל שניים!", show: "🥪🥪" },
+        { speaker: "Sam", text: "And after school we played football!", translation: "ואחרי בית הספר שיחקנו כדורגל!", show: "⚽" },
+      ],
+      questions: [
+        { question: "מה נועה אכלה?", options: ["כריך","פיצה","דג"], correctIndex: 0 },
+        { question: "מה הם עשו אחרי בית הספר?", options: ["שיחקו כדורגל","הלכו לקולנוע","ישנו"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'match',
       id: 'a2-u1-l2-e1',
       prompt: 'התאימו כל פועל בעבר לתרגום שלו',

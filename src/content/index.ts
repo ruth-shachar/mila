@@ -1,5 +1,7 @@
 import { levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
 import { allGrammar } from './grammar';
+import { bankTopics } from './bank';
+import { lessonFacts } from './facts';
 import { unit as a1u1 } from './units/a1-u1';
 import { unit as a1u2 } from './units/a1-u2';
 import { unit as a1u3 } from './units/a1-u3';
@@ -9,7 +11,49 @@ import { unit as b1u1 } from './units/b1-u1';
 // "ספרייה" של כל התוכן: רמות ← יחידות ← שיעורים ← תרגילים.
 // יחידה חדשה = קובץ חדש בתיקייה units + שורה אחת כאן (לפי הסדר).
 // שיעור חדש = קובץ חדש בתיקייה lessons + להוסיף אותו לקובץ היחידה שלו.
-export const units: UnitContent[] = [a1u1, a1u2, a1u3, a2u1, b1u1];
+// מוסיף לכל שיעור בסיפור שלבי לימוד בין השאלות, כדי שהשיעור לא יהיה רק שאלות:
+// כרטיסי מילים חדשות (לפני התרגול), "הידעת?" באמצע, ותזכורת של הכלל לקראת הסוף.
+const emojiByWord = new Map(
+  bankTopics.flatMap((t) => t.words.filter((w) => w[2]).map(([en, , emoji]) => [en.toLowerCase(), emoji as string])),
+);
+
+function withTeaching(lesson: LessonContent): LessonContent {
+  const steps: Exercise[] = [...lesson.exercises];
+  // 1. כרטיסי מילים: מהמילים של תרגיל ההתאמה, אחרי הסרטון
+  const match = steps.find((e) => e.type === 'match');
+  if (match && match.type === 'match') {
+    const at = steps[0]?.type === 'video' ? 1 : 0;
+    steps.splice(at, 0, {
+      type: 'words',
+      id: `${lesson.id}-words`,
+      title: 'המילים של השיעור',
+      words: match.pairs.map((p) => ({ ...p, emoji: emojiByWord.get(p.en.toLowerCase()) })),
+    });
+  }
+  // 2. הידעת? באמצע השיעור
+  const fact = lessonFacts[lesson.id];
+  if (fact) steps.splice(Math.ceil(steps.length / 2), 0, { type: 'fact', id: `${lesson.id}-fact`, ...fact });
+  // 3. תזכורת של הכלל, בערך בשני שלישים של השיעור
+  const tip = lesson.tip;
+  const last = tip?.points[tip.points.length - 1];
+  if (tip && last && tip.points.length > 1) {
+    steps.splice(Math.ceil((steps.length * 2) / 3), 0, {
+      type: 'learn',
+      id: `${lesson.id}-recap`,
+      title: `תזכורת: ${tip.title}`,
+      emoji: '🔁',
+      text: last.text,
+      example: last.example,
+      examples: tip.examples?.slice(0, 2),
+    });
+  }
+  return { ...lesson, exercises: steps };
+}
+
+export const units: UnitContent[] = [a1u1, a1u2, a1u3, a2u1, b1u1].map((u) => ({
+  ...u,
+  lessons: u.lessons.map(withTeaching),
+}));
 
 // מחזיר יחידה לפי המזהה שלה
 export function getUnit(id: string): UnitContent | undefined {

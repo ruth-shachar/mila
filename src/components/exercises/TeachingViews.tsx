@@ -1,0 +1,145 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import AppText from '../AppText';
+import SpeakButton from '../SpeakButton';
+import type { FactExercise, LearnExercise, WordsExercise } from '../../content/types';
+import { speakEnglish } from '../../services/speech';
+import { colors, englishText, ltrRow, radius, spacing } from '../../theme/theme';
+
+// שלבי לימוד: כרטיסים שמלמדים בין השאלות. אין בהם תשובה ובדיקה, רק "המשך".
+
+// ---------- כרטיס הסבר ----------
+export function LearnCardView({ exercise }: { exercise: LearnExercise }) {
+  return (
+    <View style={[styles.card, styles.learnCard]}>
+      <View style={styles.badge}>
+        <AppText variant="caption" color={colors.onPrimary}>📖 לומדים</AppText>
+      </View>
+      {exercise.emoji && <AppText style={styles.bigEmoji}>{exercise.emoji}</AppText>}
+      <AppText variant="title" color={colors.primary}>{exercise.title}</AppText>
+      <AppText style={styles.body}>{exercise.text}</AppText>
+
+      {exercise.example && (
+        <View style={styles.exampleBox}>
+          <AppText variant="subtitle" style={[englishText, styles.flex]}>{exercise.example}</AppText>
+          <SpeakButton text={exercise.example} size={40} />
+        </View>
+      )}
+
+      {exercise.examples?.map((ex) => (
+        <View key={ex.en} style={styles.exampleRow}>
+          <SpeakButton text={ex.en} size={36} />
+          <View style={styles.flex}>
+            <AppText style={englishText}>{ex.en}</AppText>
+            <AppText variant="caption">{ex.he}</AppText>
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// ---------- כרטיסי מילים חדשות ----------
+// כל כרטיס: תמונה ומילה באנגלית. לחיצה משמיעה את המילה והופכת את הכרטיס לתרגום.
+export function WordsCardView({ exercise }: { exercise: WordsExercise }) {
+  const [flipped, setFlipped] = useState<string[]>([]);
+
+  function tap(en: string) {
+    speakEnglish(en);
+    setFlipped((f) => (f.includes(en) ? f.filter((w) => w !== en) : [...f, en]));
+  }
+
+  return (
+    <View style={styles.wordsWrap}>
+      <View style={styles.badgeRow}>
+        <View style={styles.badge}>
+          <AppText variant="caption" color={colors.onPrimary}>🃏 מילים חדשות</AppText>
+        </View>
+      </View>
+      <AppText variant="title" color={colors.primary}>{exercise.title}</AppText>
+      <AppText variant="caption">לחצו על כרטיס כדי לשמוע את המילה ולראות את התרגום</AppText>
+      <View style={styles.grid}>
+        {exercise.words.map((w) => {
+          const isFlipped = flipped.includes(w.en);
+          return (
+            <Pressable
+              key={w.en}
+              onPress={() => tap(w.en)}
+              accessibilityRole="button"
+              accessibilityLabel={`${w.en}, ${w.he}`}
+              style={({ pressed }) => [styles.wordCard, isFlipped && styles.wordCardFlipped, pressed && styles.pressed]}
+            >
+              {w.emoji && <AppText style={styles.wordEmoji}>{w.emoji}</AppText>}
+              <AppText variant="subtitle" style={styles.textCenter}>{isFlipped ? w.he : w.en}</AppText>
+              <AppText variant="caption" style={styles.textCenter}>{isFlipped ? w.en : '🔊 לחצו'}</AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+// ---------- הידעת? ----------
+export function FactCardView({ exercise }: { exercise: FactExercise }) {
+  return (
+    <View style={[styles.card, styles.factCard]}>
+      <View style={[styles.badge, styles.factBadge]}>
+        <AppText variant="caption" color={colors.onAccent}>💡 הידעת?</AppText>
+      </View>
+      <AppText style={styles.bigEmoji}>{exercise.emoji}</AppText>
+      <AppText variant="title">{exercise.title}</AppText>
+      <AppText style={styles.body}>{exercise.text}</AppText>
+      {exercise.en && (
+        <View style={styles.exampleBox}>
+          <AppText variant="subtitle" style={[englishText, styles.flex]}>{exercise.en}</AppText>
+          <SpeakButton text={exercise.en} size={40} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  textCenter: { textAlign: 'center' },
+  card: { gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg },
+  learnCard: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.primarySoft },
+  factCard: { backgroundColor: '#FFF4E8', borderWidth: 2, borderColor: colors.accentSoft },
+  badgeRow: { flexDirection: 'row' },
+  badge: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.primary,
+    borderRadius: radius.pill,
+    paddingVertical: 2,
+    paddingHorizontal: spacing.sm,
+  },
+  factBadge: { backgroundColor: colors.accent },
+  bigEmoji: { fontSize: 56, lineHeight: 70, textAlign: 'center' },
+  body: { fontSize: 17, lineHeight: 28 },
+  exampleBox: {
+    flexDirection: ltrRow,
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.primarySoft,
+  },
+  exampleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  wordsWrap: { gap: spacing.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  wordCard: {
+    width: '47%',
+    flexGrow: 1,
+    alignItems: 'center',
+    gap: 2,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderColor: colors.primarySoft,
+  },
+  wordCardFlipped: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
+  pressed: { opacity: 0.8 },
+  wordEmoji: { fontSize: 40, lineHeight: 52 },
+});

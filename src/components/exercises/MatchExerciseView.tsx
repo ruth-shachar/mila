@@ -32,7 +32,14 @@ export default function MatchExerciseView({ exercise, checked, onAnswerChange }:
   const total = exercise.pairs.length;
   // הסדר של כל עמודה, מעורבב פעם אחת כשהתרגיל עולה
   const [enOrder] = useState(() => shuffledIndexes(total));
-  const [heOrder] = useState(() => shuffledIndexes(total));
+  // העמודה העברית: מערבבים עד שאף תרגום לא עומד בדיוק מול המילה שלו (אחרת התשובה גלויה)
+  const [heOrder] = useState(() => {
+    let order = shuffledIndexes(total);
+    for (let tries = 0; tries < 50 && total > 1 && order.some((p, i) => p === enOrder[i]); tries++) {
+      order = shuffledIndexes(total);
+    }
+    return order;
+  });
 
   const [selectedEn, setSelectedEn] = useState<number | null>(null);
   const [selectedHe, setSelectedHe] = useState<number | null>(null);

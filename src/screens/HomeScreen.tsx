@@ -6,6 +6,7 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import LessonItem from '../components/LessonItem';
+import QuestsCard from '../components/QuestsCard';
 import { getUnit, units } from '../content';
 import { grammarFor } from '../content/grammar';
 import { currentStreak, doneToday, getLessonStatuses, todayPlan, xpToday } from '../services/progress';
@@ -164,6 +165,25 @@ export default function HomeScreen() {
         </View>
       </Card>
 
+      {/* משימות היום */}
+      <QuestsCard />
+
+      {/* אתגר 60 שניות */}
+      <Pressable
+        onPress={() => navigation.navigate('Challenge')}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.challenge, pressed && styles.pressed]}
+      >
+        <AppText style={styles.challengeEmoji}>⚡</AppText>
+        <View style={styles.stepText}>
+          <AppText variant="subtitle" color={colors.onPrimary}>אתגר 60 שניות</AppText>
+          <AppText variant="caption" color={colors.onPrimary}>
+            כמה מילים תספיק/י בדקה? השיא שלך: {learner.bestChallenge}
+          </AppText>
+        </View>
+        <AppText variant="subtitle" color={colors.onPrimary}>←</AppText>
+      </Pressable>
+
       {/* ברמה בלי יחידות סיפור: נושאי הדקדוק של הרמה */}
       {!storyFits && (
         <>
@@ -237,6 +257,15 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
   },
   stepActive: { backgroundColor: colors.primarySoft },
+  challenge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.primary,
+  },
+  challengeEmoji: { fontSize: 32, lineHeight: 42 },
   pressed: { opacity: 0.7 },
   circle: {
     width: 36,

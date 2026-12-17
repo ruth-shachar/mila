@@ -24,6 +24,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'b1-u1-l1-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "The job interview",
+      place: "☕",
+      props: ["☕","🧁","🪴"],
+      lines: [
+        { speaker: "Kate", text: "So, Noa, have you ever worked in a café?", translation: "אז, נועה, עבדת פעם בבית קפה?", show: "☕" },
+        { speaker: "Noa", text: "No, I haven't. But I've worked in a shop.", translation: "לא. אבל עבדתי בחנות.", show: "🏪" },
+        { speaker: "Kate", text: "How long did you work there?", translation: "כמה זמן עבדת שם?" },
+        { speaker: "Noa", text: "For one summer. I've always loved working with people.", translation: "קיץ אחד. תמיד אהבתי לעבוד עם אנשים.", show: "😊" },
+        { speaker: "Kate", text: "Great. You can start on Monday!", translation: "מצוין. את יכולה להתחיל ביום שני!", show: "🎉" },
+      ],
+      questions: [
+        { question: "איפה נועה עבדה קודם?", options: ["בבית קפה","בחנות","בבית ספר"], correctIndex: 1 },
+        { question: "מתי נועה מתחילה לעבוד?", options: ["ביום שני","מחר","בשבוע הבא"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'fill',
       id: 'b1-u1-l1-e1',
       prompt: 'השלימו את המשפט',

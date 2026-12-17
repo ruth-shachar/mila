@@ -68,11 +68,25 @@ export function topic(
   lessonTip: LessonTip,
   exercises: Draft[],
 ): LessonContent {
-  return {
-    id,
-    title,
-    subtitle,
-    tip: lessonTip,
-    exercises: exercises.map((e, i) => ({ ...e, id: `${id}-e${i + 1}` }) as Exercise),
-  };
+  const questions = exercises.map((e, i) => ({ ...e, id: `${id}-e${i + 1}` }) as Exercise);
+  // במקום הסבר ארוך אחד בהתחלה: לומדים נקודה, מתרגלים אותה, ואז הנקודה הבאה.
+  // כל נקודה בטיפ הופכת לכרטיס הסבר, והתרגילים מתחלקים ביניהם.
+  const points = lessonTip.points;
+  const perCard = Math.max(1, Math.ceil(questions.length / points.length));
+  const steps: Exercise[] = [];
+  points.forEach((point, i) => {
+    steps.push({
+      type: 'learn',
+      id: `${id}-l${i + 1}`,
+      title: i === 0 ? lessonTip.title : 'ועוד נקודה חשובה',
+      emoji: i === 0 ? '📘' : undefined,
+      text: point.text,
+      example: point.example,
+      // הדוגמאות המלאות מופיעות בכרטיס האחרון, כסיכום
+      examples: i === points.length - 1 ? lessonTip.examples : undefined,
+    });
+    steps.push(...questions.slice(i * perCard, (i + 1) * perCard));
+  });
+  steps.push(...questions.slice(points.length * perCard));
+  return { id, title, subtitle, exercises: steps };
 }

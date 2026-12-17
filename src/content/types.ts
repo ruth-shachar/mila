@@ -135,7 +135,46 @@ export type LessonTip = {
 
 // כל סוגי התרגילים שהמנוע מכיר.
 // סוג חדש = טיפוס חדש למעלה + להוסיף אותו כאן עם | ("או").
+// ---------- שלבי לימוד (לא שאלות) ----------
+// כרטיסים שמלמדים משהו בין השאלות. אין בהם בדיקה: קוראים, מקשיבים וממשיכים.
+
+// כרטיס הסבר: כלל אחד, עם דוגמה (ואפשר כמה דוגמאות עם תרגום)
+export type LearnExercise = {
+  type: 'learn';
+  id: string;
+  title: string;
+  emoji?: string;
+  text: string;
+  example?: string; // דוגמה באנגלית (עם השמעה)
+  examples?: { en: string; he: string }[];
+};
+
+// כרטיסי מילים חדשות: תמונה, מילה והשמעה. לחיצה הופכת את הכרטיס ומראה תרגום.
+export type WordsExercise = {
+  type: 'words';
+  id: string;
+  title: string;
+  words: { en: string; he: string; emoji?: string }[];
+};
+
+// "הידעת?": עובדה מעניינת על בריטניה או על השפה
+export type FactExercise = {
+  type: 'fact';
+  id: string;
+  emoji: string;
+  title: string;
+  text: string;
+  en?: string; // מילה או ביטוי באנגלית (עם השמעה)
+};
+
+// האם השלב הוא שלב לימוד (ולא שאלה)
+export const isTeaching = (e: Exercise): e is LearnExercise | WordsExercise | FactExercise =>
+  e.type === 'learn' || e.type === 'words' || e.type === 'fact';
+
 export type Exercise =
+  | LearnExercise
+  | WordsExercise
+  | FactExercise
   | ChoiceExercise
   | OrderExercise
   | ListenExercise
@@ -176,6 +215,10 @@ export function getQuestionText(exercise: Exercise): string {
       return exercise.audio;
     case 'picture':
       return exercise.emoji;
+    case 'learn':
+    case 'words':
+    case 'fact':
+      return '';
     case 'match':
       return pairsText(exercise);
     case 'fill':
@@ -227,6 +270,10 @@ export function getAnswerText(exercise: Exercise): string {
     case 'listen':
     case 'picture':
       return exercise.options[exercise.correctIndex];
+    case 'learn':
+    case 'words':
+    case 'fact':
+      return '';
     case 'match':
       return pairsText(exercise);
     case 'fill':

@@ -7,6 +7,26 @@ export const lesson: LessonContent = {
   subtitle: 'חזרה על היחידה: סיפור ושיחה',
   exercises: [
     {
+      type: 'video',
+      id: 'b1-u1-l4-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Sam visits the café",
+      place: "☕",
+      props: ["☕","🥐","🪴"],
+      lines: [
+        { speaker: "Sam", text: "Good afternoon! I'd like a large hot chocolate, please.", translation: "צהריים טובים! אשמח לשוקו חם גדול, בבקשה.", show: "🍫☕" },
+        { speaker: "Noa", text: "Sam! What are you doing here?", translation: "סאם! מה אתה עושה פה?" },
+        { speaker: "Sam", text: "I'm helping you practise. I'm a very difficult customer!", translation: "אני עוזר לך לתרגל. אני לקוח מאוד קשה!", show: "😈" },
+        { speaker: "Noa", text: "Here's your hot chocolate, sir. Anything else?", translation: "הנה השוקו שלך, אדוני. עוד משהו?" },
+        { speaker: "Sam", text: "Yes. Is the cake on you today?", translation: "כן. העוגה על חשבונך היום?", show: "🍰" },
+        { speaker: "Kate", text: "Nice try, Sam!", translation: "ניסיון יפה, סאם!", show: "😄" },
+      ],
+      questions: [
+        { question: "מה סאם מזמין?", options: ["קפה","שוקו חם","תה"], correctIndex: 1 },
+        { question: "למה סאם בא לבית הקפה?", options: ["כדי לעזור לנועה לתרגל","כי הוא רעב","כדי לעבוד שם"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'story',
       id: 'b1-u1-l4-e1',
       prompt: 'קראו או הקשיבו, וענו על השאלות',

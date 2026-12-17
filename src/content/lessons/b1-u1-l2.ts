@@ -21,6 +21,25 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'b1-u1-l2-v1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "An unhappy customer",
+      place: "☕",
+      props: ["☕","🍰","🧾"],
+      lines: [
+        { speaker: "Customer", text: "Excuse me, my coffee is cold.", translation: "סליחה, הקפה שלי קר.", show: "🥶☕" },
+        { speaker: "Noa", text: "I'm so sorry. I'll make you a new one right away.", translation: "אני מאוד מצטערת. אכין לך חדש מיד." },
+        { speaker: "Customer", text: "Could I also have a piece of cake?", translation: "אפשר גם פרוסת עוגה?", show: "🍰" },
+        { speaker: "Noa", text: "Of course. The cake is on us.", translation: "בטח. העוגה על חשבוננו." },
+        { speaker: "Kate", text: "Well done, Noa. That's how we do it here.", translation: "כל הכבוד, נועה. ככה עושים את זה אצלנו.", show: "👏" },
+      ],
+      questions: [
+        { question: "מה הבעיה של הלקוח?", options: ["הקפה קר","אין עוגה","החשבון יקר"], correctIndex: 0 },
+        { question: "מה נועה נותנת ללקוח בחינם?", options: ["קפה","עוגה","מים"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'choice',
       id: 'b1-u1-l2-e1',
       prompt: 'איזו בקשה הכי מנומסת?',

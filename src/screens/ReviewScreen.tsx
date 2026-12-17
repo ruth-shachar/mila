@@ -31,6 +31,16 @@ export default function ReviewScreen() {
     <Screen>
       <AppText variant="title" color={colors.primary}>חזרה</AppText>
 
+      {/* המילים שלי */}
+      <Card>
+        <AppText variant="subtitle">📒 המילים שלי</AppText>
+        <AppText variant="caption">
+          {Object.keys(learner.myWords).length} מילים ·{' '}
+          {Object.values(learner.myWords).filter((w) => w.wrong > 0).length} קשות. כל המילים שלמדת במקום אחד.
+        </AppText>
+        <Button title="למילים שלי" variant="secondary" onPress={() => navigation.navigate('MyWords')} />
+      </Card>
+
       {total === 0 ? (
         // עוד לא סיימו אף שיעור
         <Card>

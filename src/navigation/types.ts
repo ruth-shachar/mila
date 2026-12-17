@@ -16,11 +16,13 @@ export type RootStackParamList = {
   Welcome: undefined; // מסך הפתיחה (רק בפעם הראשונה)
   Tabs: NavigatorScreenParams<TabParamList>;
   // איזה שיעור לפתוח, או review = סבב חזרה, או practice = תרגול חופשי מבנק המילים
-  Lesson: { lessonId: string } | { review: true } | { practice: true };
+  Lesson: { lessonId: string } | { review: true } | { practice: true } | { myWords: true };
+  MyWords: undefined; // המילים שלי
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק
   Placement: { onboarding?: OnboardingProfile; startLevel?: Level } | undefined;
   Preferences: undefined; // עריכת ההעדפות (מטרה, מה לשפר, זמן ביום)
+  Challenge: undefined; // אתגר 60 שניות
 };
 
 // כך TypeScript יודע אילו מסכים קיימים, ויתריע אם ננווט למסך שלא קיים.

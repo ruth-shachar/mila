@@ -5,6 +5,7 @@ import ChoiceOption from '../ChoiceOption';
 import type { DialogueExercise, DialogueLine } from '../../content/types';
 import { speakEnglish, stopSpeaking } from '../../services/speech';
 import { colors, englishText, radius, spacing } from '../../theme/theme';
+import TapText from '../TapText';
 
 type Props = {
   exercise: DialogueExercise;
@@ -87,7 +88,7 @@ export default function DialogueExerciseView({ exercise, checked, onAnswerChange
               style={[styles.bubble, styles.them]}
             >
               <AppText variant="caption" color={colors.primary}>{line.speaker} 🔊</AppText>
-              <AppText style={englishText}>{line.text}</AppText>
+              <TapText text={line.text} />
               {line.translation && <AppText variant="caption">{line.translation}</AppText>}
             </Pressable>
           ) : (

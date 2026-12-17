@@ -1,6 +1,14 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import {
   addXp,
+  addMyWords,
+  seedMyWords,
+  claimQuest,
+  markDifficult,
+  markLearned,
+  removeMyWord,
+  wordOfExercise,
+  recordChallenge,
   fixCurrentUnit,
   LearnerData,
   newLearner,
@@ -12,8 +20,10 @@ import {
   seedReview,
 } from '../services/progress';
 import { clearSaved, loadSaved, save } from '../services/storage';
+import { setSoundsEnabled } from '../services/sounds';
 import { getUnit, storyUnitFor } from '../content';
-import type { Level } from '../content/types';
+import type { Exercise, Level } from '../content/types';
+import type { DictEntry } from '../services/dictionary';
 import type { Focus, Goal, OnboardingProfile } from '../content/preferences';
 
 // "זיכרון" משותף לכל המסכים: מי הלומד/ת ואיפה הוא/היא בתוכנית.
@@ -23,13 +33,19 @@ type Learner = LearnerData & {
   finishOnboarding: (profile: OnboardingProfile, level: Level) => void;
   // שינוי רמה (למשל אחרי מבחן מיון חוזר): גם יחידת הסיפור מתעדכנת
   setLevel: (level: Level) => void;
-  setPreferences: (prefs: { goal?: Goal | null; focus?: Focus | null; dailyGoal?: number }) => void;
+  setPreferences: (prefs: { goal?: Goal | null; focus?: Focus | null; dailyGoal?: number; soundOn?: boolean }) => void;
   // fromReview = התרגיל נבדק בסבב חזרה (ולא בשיעור)
-  exerciseChecked: (exerciseId: string, correct: boolean, fromReview: boolean) => void;
+  exerciseChecked: (exercise: Exercise, correct: boolean, fromReview: boolean) => void;
+  // המילים שלי: הוספה, מחיקה, ותוצאה על מילה (טעות = מילה קשה)
+  addWord: (entry: DictEntry) => void;
+  removeWord: (en: string) => void;
+  wordResult: (entry: DictEntry, correct: boolean) => void;
+  claimQuest: (questId: string) => void;
   lessonCompleted: (lessonId: string, seconds: number) => void;
   sessionCompleted: (kind: SessionKind, seconds: number) => void;
   // נקודות. perfectLesson = השיעור הושלם בלי טעויות (נספר להישגים)
   earnXp: (amount: number, perfectLesson?: boolean) => void;
+  challengeFinished: (score: number) => void;
   resetProgress: () => void;
 };
 
@@ -50,7 +66,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
         const merged = { ...newLearner, ...saved };
         // נתונים מלפני שהייתה "רמה": לוקחים אותה מהיחידה הנוכחית
         if (!saved.level) merged.level = getUnit(merged.currentUnitId)?.level ?? 'A1';
-        setData(fixCurrentUnit(seedReview(merged)));
+        setData(seedMyWords(fixCurrentUnit(seedReview(merged))));
       }
       setLoaded(true);
     });
@@ -60,6 +76,11 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (loaded) save(data);
   }, [data, loaded]);
+
+  // הגדרת הצלילים (אפשר לכבות בהעדפות)
+  useEffect(() => {
+    setSoundsEnabled(data.soundOn);
+  }, [data.soundOn]);
 
   // עד שהנתונים נטענים לא מציגים כלום (זה לוקח רגע קצר)
   if (!loaded) return null;
@@ -79,11 +100,22 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
       })),
     setLevel: (level) => setData((d) => ({ ...d, level, currentUnitId: storyUnitFor(level).id })),
     setPreferences: (prefs) => setData((d) => ({ ...d, ...prefs })),
-    exerciseChecked: (exerciseId, correct, fromReview) =>
-      setData((d) => recordReviewAnswer(recordExercise(d), exerciseId, correct, fromReview)),
+    exerciseChecked: (exercise, correct, fromReview) =>
+      setData((d) => {
+        let next = recordExercise(d, correct, exercise.type === 'speak');
+        next = recordReviewAnswer(next, exercise.id, correct, fromReview);
+        const word = wordOfExercise(exercise);
+        if (word) next = correct ? markLearned(next, word) : markDifficult(next, word);
+        return next;
+      }),
+    addWord: (entry) => setData((d) => addMyWords(d, [entry])),
+    removeWord: (en) => setData((d) => removeMyWord(d, en)),
+    wordResult: (entry, correct) => setData((d) => (correct ? markLearned(d, entry) : markDifficult(d, entry))),
+    claimQuest: (questId) => setData((d) => claimQuest(d, questId)),
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
     sessionCompleted: (kind, seconds) => setData((d) => recordSessionComplete(d, kind, seconds)),
     earnXp: (amount, perfectLesson) => setData((d) => addXp(d, amount, perfectLesson)),
+    challengeFinished: (score) => setData((d) => recordChallenge(d, score)),
     resetProgress: () => {
       clearSaved();
       setData(newLearner);

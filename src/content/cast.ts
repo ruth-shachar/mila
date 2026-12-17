@@ -11,6 +11,8 @@ export const cast: Record<string, CastMember> = {
   Dad: { emoji: '👨', pitch: 0.7, name: 'אבא' },
   Itai: { emoji: '🧒', pitch: 1.45, name: 'איתי' },
   Kate: { emoji: '👩‍💼', pitch: 1.0, name: 'קייט' },
+  Customer: { emoji: '🧔', pitch: 0.85, name: 'לקוח' },
+  Teacher: { emoji: '🧑‍🏫', pitch: 0.95, name: 'המורה' },
 };
 
 // דמות שלא ברשימה (למשל "Teacher") מקבלת מראה וקול רגילים

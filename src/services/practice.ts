@@ -1,6 +1,7 @@
 import { BankTopic, topicsUpTo } from '../content/bank';
 import { BLANK, Exercise, LessonContent, LEVELS, Level } from '../content/types';
 import { grammarByLevel } from '../content/grammar';
+import { allFacts } from '../content/facts';
 import type { Focus, Goal } from '../content/preferences';
 
 // מחולל תרגילים: בונה סבב תרגול חדש מבנק המילים והמשפטים, בכל פעם אחר.
@@ -279,7 +280,48 @@ export function buildPracticeLesson(level: Level, prefs: PracticePrefs = {}): Le
   const focused = focus.filter((e): e is Exercise => !!e);
 
   const rest = shuffle(exercises).slice(0, 10 - focused.length);
-  return { id: 'practice', title: 'תרגול חופשי', subtitle: '', exercises: shuffle([...focused, ...rest]) };
+  const session = shuffle([...focused, ...rest]);
+  // כרטיס "הידעת?" באמצע הסבב, כדי שזה לא יהיה רק שאלות
+  const [fact] = pick(allFacts, 1);
+  if (fact) session.splice(5, 0, { type: 'fact', id: newId(), ...fact });
+  return { id: 'practice', title: 'תרגול חופשי', subtitle: '', exercises: session };
+}
+
+// ---------- תרגול של "המילים שלי" ----------
+// עד 8 מילים, קודם הקשות (עם הכי הרבה טעויות), בכל מיני סוגי תרגילים
+export function buildWordsPractice(
+  myWords: { en: string; he: string; emoji?: string; wrong: number }[],
+  level: Level,
+): LessonContent | undefined {
+  if (myWords.length < 4) return undefined;
+  const { words: bank } = flatten(topicsUpTo(level));
+  const mine: Word[] = myWords.map((w) => ({ en: w.en, he: w.he, emoji: w.emoji, topic: 'mine' }));
+  // מאגר המסיחים: המילים שלי ועוד מילים מהבנק
+  const pool = [...mine, ...bank];
+  const chosen = [...myWords]
+    .sort((a, b) => b.wrong - a.wrong || Math.random() - 0.5)
+    .slice(0, 8)
+    .map((w) => mine.find((m) => m.en === w.en) as Word);
+  const kinds = [choiceToEnglish, choiceToHebrew, listenWord];
+  const exercises = chosen
+    .map((w, i) => (w.emoji && i % 2 === 0 ? pictureWord(w, pool) : kinds[i % kinds.length](w, pool)))
+    .filter((e): e is Exercise => e !== null);
+  const match = matchWords(chosen.length >= 4 ? chosen : pool);
+  if (match) exercises.push(match);
+  return { id: 'practice', title: 'המילים שלי', subtitle: '', exercises: shuffle(exercises) };
+}
+
+// ---------- אתגר 60 שניות ----------
+// שאלה מהירה: מילה באנגלית ו-4 תרגומים. recent = מילים שהופיעו לאחרונה (כדי לא לחזור עליהן)
+export type ChallengeQuestion = { word: string; emoji?: string; options: string[]; correctIndex: number };
+export function challengeQuestion(level: Level, recent: string[] = []): ChallengeQuestion {
+  const topics = topicsUpTo(level);
+  const { words } = flatten(topics);
+  const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
+  const pool = words.filter((w) => !recent.includes(w.en));
+  const [word] = pickMixed(pool.length ? pool : words, currentTopics, 1);
+  const distractors = wordDistractors(word, words, 3).map((w) => w.he);
+  return { word: word.en, emoji: word.emoji, ...withAnswer(word.he, distractors) };
 }
 
 // כמה יש בבנק לרמה הזו (להצגה במסך הבית)

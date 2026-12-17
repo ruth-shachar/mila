@@ -12,8 +12,10 @@ import { useLearner } from '../state/LearnerContext';
 import { buildReviewLesson, XP } from '../services/progress';
 import { achievements, isUnlocked, unlockedIds } from '../services/achievements';
 import { pickReaction } from '../content/reactions';
-import { buildPracticeLesson } from '../services/practice';
-import { getAnswerText, getExplanation, getQuestionText } from '../content/types';
+import { playSound } from '../services/sounds';
+import { buildPracticeLesson, buildWordsPractice } from '../services/practice';
+import Confetti from '../components/Confetti';
+import { getAnswerText, getExplanation, getQuestionText, isTeaching } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -27,12 +29,14 @@ export default function LessonScreen() {
   // כדי שהרשימה לא תשתנה תוך כדי תשובות.
   const isReview = 'review' in route.params;
   // תרגול חופשי: סבב חדש מבנק המילים, לפי הרמה של היחידה הנוכחית
-  const isPractice = 'practice' in route.params;
+  const isPractice = 'practice' in route.params || 'myWords' in route.params;
+  // תרגול של "המילים שלי" (קודם המילים הקשות)
+  const isMyWords = 'myWords' in route.params;
   const level = learner.level;
   // העדפות מהשאלון: התרגול החופשי מותאם להן
   const prefs = { goal: learner.goal, focus: learner.focus };
   const [sessionLesson, setSessionLesson] = useState(() =>
-    isReview ? buildReviewLesson(learner) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
+    isReview ? buildReviewLesson(learner) : isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
   );
   const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : sessionLesson;
   // סבב (חזרה או תרגול) ולא שיעור מהמסלול
@@ -95,7 +99,9 @@ export default function LessonScreen() {
     );
   }
 
-  const total = lesson.exercises.length;
+  const total = lesson.exercises.length; // כל השלבים (שאלות וכרטיסי לימוד)
+  // רק השאלות נספרות בציון (כרטיסי לימוד הם בלי תשובה)
+  const questionCount = lesson.exercises.filter((e) => !isTeaching(e)).length;
   const finished = index >= total;
 
   // מתחילים את השיעור מההתחלה
@@ -124,10 +130,10 @@ export default function LessonScreen() {
           {isReview ? 'סיימת את החזרה!' : isPractice ? 'סיימת סבב תרגול!' : 'סיימת את השיעור!'}
         </AppText>
         <AppText variant="subtitle" style={styles.center}>
-          {correctCount} מתוך {total} תשובות נכונות
+          {correctCount} מתוך {questionCount} תשובות נכונות
         </AppText>
         <AppText variant="caption" style={styles.center}>
-          {correctCount === total ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
+          {correctCount === questionCount ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
         </AppText>
         <View style={styles.xpBadge}>
           <AppText variant="subtitle" color={colors.onAccent}>⭐ {earned} נקודות</AppText>
@@ -154,7 +160,9 @@ export default function LessonScreen() {
             <Button
               title="עוד סבב 💪"
               onPress={() => {
-                setSessionLesson(buildPracticeLesson(level, prefs));
+                setSessionLesson(
+                  isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : buildPracticeLesson(level, prefs),
+                );
                 restart();
               }}
             />
@@ -166,6 +174,8 @@ export default function LessonScreen() {
           />
           {!isSession && <Button title="לתרגל שוב" variant="secondary" onPress={restart} />}
         </View>
+        {/* חגיגה! */}
+        <Confetti />
       </Screen>
     );
   }
@@ -181,6 +191,8 @@ export default function LessonScreen() {
 
   // ---------- תרגיל ----------
   const exercise = lesson.exercises[index];
+  // כרטיס לימוד: אין בדיקה, רק "המשך"
+  const teaching = isTeaching(exercise);
   const isCorrect = answer === true;
   const answerText = getAnswerText(exercise);
   const questionText = getQuestionText(exercise);
@@ -197,18 +209,20 @@ export default function LessonScreen() {
     setEarned(earned + gain);
     setReaction(pickReaction(isCorrect, streak));
     learner.earnXp(gain);
+    playSound(isCorrect ? 'correct' : 'wrong');
     // נספר ליעד היומי ולרצף, ומעדכן את כרטיס החזרה של התרגיל
-    learner.exerciseChecked(exercise.id, isCorrect, isReview);
+    learner.exerciseChecked(exercise, isCorrect, isReview);
   }
 
   // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
   function next() {
     // בונוס סיום: סבב, או שיעור (ועוד בונוס אם לא היו טעויות)
     if (index + 1 === total) {
-      const perfect = !isSession && correctCount === total;
+      const perfect = !isSession && correctCount === questionCount;
       const bonus = isSession ? XP.session : XP.lesson + (perfect ? XP.perfect : 0);
       setEarned(earned + bonus);
       learner.earnXp(bonus, perfect);
+      playSound('finish');
     }
     if (isSession && index + 1 === total) {
       // סבב: רק מוסיפים את הזמן (אין שיעור לסמן כהושלם)
@@ -252,7 +266,7 @@ export default function LessonScreen() {
             </View>
           </View>
           <AppText variant="caption">
-            {lesson.title} · תרגיל {index + 1} מתוך {total}
+            {lesson.title} · שלב {index + 1} מתוך {total}
             {combo >= 3 ? ` · 🔥 ${combo} ברצף` : ''}
           </AppText>
         </View>
@@ -286,9 +300,9 @@ export default function LessonScreen() {
         )}
 
         {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
-        {checked ? (
+        {checked || teaching ? (
           <Button
-            title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : 'המשך'}
+            title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : teaching ? 'הבנתי, ממשיכים' : 'המשך'}
             onPress={next}
           />
         ) : (

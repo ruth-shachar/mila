@@ -49,6 +49,17 @@ export default function PreferencesScreen() {
         ))}
       </View>
 
+      <AppText variant="subtitle">צלילים</AppText>
+      <View style={styles.group}>
+        <OptionCard
+          emoji={learner.soundOn ? '🔊' : '🔇'}
+          label={learner.soundOn ? 'צלילי משוב פועלים' : 'צלילי משוב כבויים'}
+          hint="לחיצה מחליפה"
+          selected={learner.soundOn}
+          onPress={() => learner.setPreferences({ soundOn: !learner.soundOn })}
+        />
+      </View>
+
       <Button title="סיום" onPress={() => navigation.goBack()} />
     </Screen>
   );
