@@ -60,6 +60,20 @@ export type SpeakExercise = {
   translation?: string; // תרגום לעברית
 };
 
+// תרגיל סרטון: סצנה מונפשת שבה הדמויות מדברות (עם קול וכתוביות), ואחריה שאלות.
+// show = תמונה שקופצת במרכז המסך בזמן השורה (למשל 🍰 כשמדברים על עוגה)
+export type VideoLine = { speaker: string; text: string; translation: string; show?: string };
+export type VideoExercise = {
+  type: 'video';
+  id: string;
+  prompt: string; // ההוראה, למשל "צפו בסרטון וענו על השאלות"
+  title: string; // שם הסרטון
+  place: string; // אימוג'י של המקום, מופיע ליד השם. למשל "🏠"
+  props?: string[]; // חפצים בחדר (רקע), למשל ["🛋️", "🪴"]
+  lines: VideoLine[];
+  questions: StoryQuestion[];
+};
+
 // תרגיל תמונה: רואים תמונה (אימוג'י) ובוחרים את המילה באנגלית.
 export type PictureExercise = {
   type: 'picture';
@@ -130,7 +144,8 @@ export type Exercise =
   | DialogueExercise
   | StoryExercise
   | SpeakExercise
-  | PictureExercise;
+  | PictureExercise
+  | VideoExercise;
 
 // התשובות הנכונות של הדיאלוג או של שאלות הסיפור, מחוברות בנקודה
 const dialogueAnswers = (exercise: DialogueExercise) =>
@@ -138,7 +153,7 @@ const dialogueAnswers = (exercise: DialogueExercise) =>
     .map((line) => (line.kind === 'choose' ? line.options[line.correctIndex] : null))
     .filter((text) => text !== null)
     .join(' · ');
-const storyAnswers = (exercise: StoryExercise) =>
+const storyAnswers = (exercise: StoryExercise | VideoExercise) =>
   exercise.questions.map((q) => q.options[q.correctIndex]).join(' · ');
 
 // הסבר שמופיע אחרי הבדיקה, אם יש לתרגיל כזה
@@ -168,6 +183,7 @@ export function getQuestionText(exercise: Exercise): string {
       return getAnswerText(exercise);
     case 'dialogue':
     case 'story':
+    case 'video':
     case 'speak':
       return getAnswerText(exercise);
   }
@@ -213,6 +229,7 @@ export function getAnswerText(exercise: Exercise): string {
     case 'dialogue':
       return dialogueAnswers(exercise);
     case 'story':
+    case 'video':
       return storyAnswers(exercise);
     case 'speak':
       return exercise.sentence;

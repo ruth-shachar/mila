@@ -21,6 +21,26 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a1-u2-l3-e9',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Brothers and sisters",
+      place: '🌳',
+      props: ["🌳","🌷","🪑"],
+      lines: [
+        { speaker: "Sam", text: "Do you have a brother, Noa?", translation: "יש לך אח, נועה?" },
+        { speaker: "Noa", text: "Yes, I have one brother. He is eight.", translation: "כן, יש לי אח אחד. הוא בן שמונה.", show: "🧒 8" },
+        { speaker: "Noa", text: "Do you have a sister?", translation: "יש לך אחות?" },
+        { speaker: "Sam", text: "No. But I have Grandma Ruth and Leo!", translation: "לא. אבל יש לי את סבתא רות ואת ליאו!", show: "👵🐱" },
+        { speaker: "Grandma Ruth", text: "And Leo has a very big bowl of food!", translation: "ולליאו יש קערת אוכל גדולה מאוד!", show: "🥣" },
+        { speaker: "Leo", text: "Meow!", translation: "מיאו!" },
+      ],
+      questions: [
+        { question: "כמה אחים יש לנועה?", options: ["אחד","שניים","אין לה"], correctIndex: 0 },
+        { question: "מה יש לליאו?", options: ["כדור","קערת אוכל גדולה","כובע"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'fill',
       id: 'a1-u2-l3-e1',
       prompt: 'השלימו את המשפט',

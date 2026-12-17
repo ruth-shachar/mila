@@ -21,6 +21,27 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a1-u2-l5-e9',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Friday dinner",
+      place: '🍽️',
+      props: ["🕯️","🍗","🍚"],
+      lines: [
+        { speaker: "Noa", text: "Come in, please!", translation: "בבקשה, היכנסו!" },
+        { speaker: "Sam", text: "Hi! We have a chocolate cake!", translation: "היי! יש לנו עוגת שוקולד!", show: "🍰" },
+        { speaker: "Noa", text: "Mum, this is Grandma Ruth.", translation: "אמא, זאת סבתא רות." },
+        { speaker: "Mum", text: "Nice to meet you, Ruth!", translation: "נעים להכיר, רות!" },
+        { speaker: "Grandma Ruth", text: "Nice to meet you too.", translation: "גם לי נעים להכיר." },
+        { speaker: "Itai", text: "Sam, do you like football?", translation: "סאם, אתה אוהב כדורגל?", show: "⚽" },
+        { speaker: "Sam", text: "I love football!", translation: "אני מת על כדורגל!", show: "⚽❤️" },
+      ],
+      questions: [
+        { question: "מה סאם וסבתא רות מביאים?", options: ["עוגת שוקולד","עוף ואורז","פרחים"], correctIndex: 0 },
+        { question: "מה סאם אוהב?", options: ["כדורגל","חתולים","תה"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'story',
       id: 'a1-u2-l5-e1',
       prompt: 'קראו או הקשיבו, וענו על השאלות',

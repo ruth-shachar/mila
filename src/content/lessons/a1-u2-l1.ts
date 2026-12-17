@@ -21,6 +21,27 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a1-u2-l1-e9',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Noa's photo",
+      place: '📱',
+      props: ["🖼️","🛋️","🪴"],
+      lines: [
+        { speaker: "Sam", text: "Noa, what is that photo?", translation: "נועה, מה התמונה הזאת?" },
+        { speaker: "Noa", text: "This is my family in Israel.", translation: "זאת המשפחה שלי בישראל.", show: "👨‍👩‍👧‍👦" },
+        { speaker: "Noa", text: "This is my mum, and this is my dad.", translation: "זאת אמא שלי, וזה אבא שלי.", show: "👩 👨" },
+        { speaker: "Sam", text: "And who is the boy?", translation: "ומי הילד?" },
+        { speaker: "Noa", text: "That is my little brother, Itai.", translation: "זה אחי הקטן, איתי.", show: "🧒⚽" },
+        { speaker: "Leo", text: "Meow!", translation: "מיאו!" },
+        { speaker: "Sam", text: "Leo wants to be in the photo too!", translation: "ליאו רוצה להיות בתמונה גם!", show: "🐱📸" },
+      ],
+      questions: [
+        { question: "מה נועה מראה לסאם?", options: ["תמונה של המשפחה","תמונה של ליאו","תמונה של לונדון"], correctIndex: 0 },
+        { question: "מי הילד בתמונה?", options: ["סאם","איתי","אבא"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'match',
       id: 'a1-u2-l1-e1',
       prompt: 'התאימו כל מילה לתרגום שלה',

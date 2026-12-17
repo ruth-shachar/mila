@@ -21,6 +21,26 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a1-u2-l2-e9',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Whose bag is it?",
+      place: '📦',
+      props: ["📦","🧳","📦"],
+      lines: [
+        { speaker: "Mum", text: "Noa, is this your bag?", translation: "נועה, זה התיק שלך?", show: "🎒" },
+        { speaker: "Noa", text: "No, it's Itai's bag.", translation: "לא, זה התיק של איתי.", show: "🎒🧒" },
+        { speaker: "Itai", text: "Yes! It's my bag!", translation: "כן! זה התיק שלי!" },
+        { speaker: "Mum", text: "And this hat? Is it his hat?", translation: "והכובע הזה? זה הכובע שלו?", show: "👒" },
+        { speaker: "Noa", text: "No, Mum. It's your hat!", translation: "לא, אמא. זה הכובע שלך!", show: "👒👩" },
+        { speaker: "Mum", text: "Oh! Yes, it is.", translation: "אה! כן, נכון." },
+      ],
+      questions: [
+        { question: "של מי התיק?", options: ["של נועה","של איתי","של אמא"], correctIndex: 1 },
+        { question: "של מי הכובע?", options: ["של אמא","של איתי","של נועה"], correctIndex: 0 },
+      ],
+    },
+    {
       type: 'match',
       id: 'a1-u2-l2-e1',
       prompt: 'התאימו כל מילה לתרגום שלה',

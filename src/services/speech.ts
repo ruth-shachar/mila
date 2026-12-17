@@ -17,6 +17,17 @@ export function speakEnglish(text: string, slow = false) {
   });
 }
 
+// משמיע שורה של דמות בסרטון: עם גובה קול משלה, ו-onDone נקרא כשההקראה נגמרת
+export function speakLine(text: string, options: { pitch: number; slow: boolean; onDone: () => void }) {
+  Speech.stop();
+  Speech.speak(text, {
+    language: 'en-US',
+    rate: options.slow ? SLOW_RATE : NORMAL_RATE,
+    pitch: options.pitch,
+    onDone: options.onDone,
+  });
+}
+
 // עוצר הקראה, למשל כשיוצאים מתרגיל באמצע
 export function stopSpeaking() {
   Speech.stop();

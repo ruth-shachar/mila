@@ -154,7 +154,7 @@ const REVIEW_SIZE = 10;
 // רק תרגילים קצרים נכנסים לחזרה (דיאלוג וסיפור ארוכים מדי לסבב מהיר,
 // ודיבור צריך מיקרופון, שלא תמיד אפשר בחזרה מהירה)
 export function isReviewable(exercise: Exercise): boolean {
-  return exercise.type !== 'dialogue' && exercise.type !== 'story' && exercise.type !== 'speak';
+  return !['dialogue', 'story', 'speak', 'video'].includes(exercise.type);
 }
 
 // מוסיף את תרגילי השיעור לחזרה (רק כאלה שעוד לא שם)

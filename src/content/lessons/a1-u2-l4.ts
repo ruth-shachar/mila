@@ -21,6 +21,26 @@ export const lesson: LessonContent = {
   },
   exercises: [
     {
+      type: 'video',
+      id: 'a1-u2-l4-e9',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "What do they look like?",
+      place: '☕',
+      props: ["🫖","🍪","🪴"],
+      lines: [
+        { speaker: "Grandma Ruth", text: "Tell me about your family, Noa.", translation: "ספרי לי על המשפחה שלך, נועה." },
+        { speaker: "Noa", text: "My dad is very tall. He has short hair.", translation: "אבא שלי גבוה מאוד. יש לו שיער קצר.", show: "👨📏" },
+        { speaker: "Noa", text: "My mum has long black hair and green eyes.", translation: "לאמא שלי יש שיער שחור ארוך ועיניים ירוקות.", show: "👩🟢" },
+        { speaker: "Grandma Ruth", text: "And your brother?", translation: "ואחיך?" },
+        { speaker: "Noa", text: "Itai is short and very funny.", translation: "איתי נמוך ומאוד מצחיק.", show: "🧒😂" },
+        { speaker: "Grandma Ruth", text: "Funny? Like Sam!", translation: "מצחיק? כמו סאם!" },
+      ],
+      questions: [
+        { question: "מי גבוה מאוד?", options: ["אמא","אבא","איתי"], correctIndex: 1 },
+        { question: "איזה שיער יש לאמא?", options: ["קצר וחום","ארוך ושחור","ארוך וצהוב"], correctIndex: 1 },
+      ],
+    },
+    {
       type: 'match',
       id: 'a1-u2-l4-e1',
       prompt: 'התאימו כל מילה לתרגום שלה',
