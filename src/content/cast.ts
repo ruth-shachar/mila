@@ -12,6 +12,7 @@ export const cast: Record<string, CastMember> = {
   Itai: { emoji: '🧒', pitch: 1.45, name: 'איתי' },
   Kate: { emoji: '👩‍💼', pitch: 1.0, name: 'קייט' },
   Customer: { emoji: '🧔', pitch: 0.85, name: 'לקוח' },
+  Seller: { emoji: '🧑‍🍳', pitch: 0.95, name: 'מוכר/ת' },
   Teacher: { emoji: '🧑‍🏫', pitch: 0.95, name: 'המורה' },
 };
 

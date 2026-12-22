@@ -27,6 +27,15 @@ export const lessonFacts: Record<string, Fact> = {
   'b1-u1-l1': { emoji: '💼', title: 'CV', text: 'בבריטניה קוראים לקורות חיים CV, ובאמריקה résumé. ובראיון עבודה בריטי, לחיצת יד וחיוך הם חובה!', en: 'Here is my CV.' },
   'b1-u1-l2': { emoji: '🙏', title: 'Sorry בכל משפט', text: 'הבריטים אומרים sorry המון, גם כשמישהו אחר נתקל בהם! לפעמים sorry פשוט אומר "סליחה, לא שמעתי".', en: 'Sorry?' },
   'b1-u1-l3': { emoji: '👵', title: '"Practice makes perfect"', text: 'הפתגם הזה אומר "התרגול מביא לשלמות". ושימו לב: בבריטניה practice הוא שם עצם ו-practise הוא הפועל.', en: 'Practice makes perfect.' },
+  'a2-u2-l1': { emoji: '🧺', title: 'Borough Market', text: 'השוק הכי מפורסם בלונדון פועל כבר יותר מ-1,000 שנה! יש בו דוכנים של אוכל מכל העולם, וגם פלאפל.', en: "Let's go to the market!" },
+  'a2-u2-l2': { emoji: '💷', title: 'Quid', text: 'בדיבור, הבריטים קוראים לפאונד quid. "Ten quid" זה עשרה פאונד. ולעולם לא אומרים "quids"!', en: "It's five quid." },
+  'a2-u2-l3': { emoji: '🏷️', title: 'Bargain!', text: 'bargain זו מציאה, משהו שקנית בזול. בשווקים בבריטניה לא ממש מתמקחים כמו בשוק הכרמל, אבל בסוף היום הכול זול יותר.', en: 'What a bargain!' },
+  'a2-u2-l4': { emoji: '🙏', title: 'Please ו-thank you', text: 'בבריטניה, בקשה בלי please נשמעת גסה. גם אצל מוכר בשוק אומרים please, ותמיד thank you או cheers בסוף.', en: 'Cheers!' },
+  'a2-u2-l5': { emoji: '🍲', title: 'Sunday roast', text: 'ארוחת יום ראשון המסורתית בבריטניה היא Sunday roast: בשר צלוי, תפוחי אדמה, ירקות ו-Yorkshire pudding (שהוא בכלל לא פודינג!).', en: 'Sunday roast' },
+  'b1-u2-l1': { emoji: '🐕', title: 'כלבים בבתי קפה', text: 'בהרבה בתי קפה ופאבים בבריטניה מותר להיכנס עם כלבים, ולפעמים יש אפילו קערת מים ועוגיות לכלבים.', en: 'a dog-friendly café' },
+  'b1-u2-l2': { emoji: '😅', title: 'My bad', text: 'דרך קלילה להגיד "הטעות שלי" היא My bad. בעבודה עדיף משהו רשמי יותר, כמו I apologise.', en: 'My bad!' },
+  'b1-u2-l3': { emoji: '🤔', title: 'With respect…', text: 'בבריטניה מתווכחים בעדינות. משפט כמו "With the greatest respect…" בדרך כלל אומר שהדובר מאוד לא מסכים 😄', en: 'With the greatest respect…' },
+  'b1-u2-l4': { emoji: '🍀', title: 'Break a leg', text: 'כשמאחלים הצלחה לפני משהו גדול, אומרים לפעמים Break a leg ("תשבור רגל"). זו דווקא ברכה!', en: 'Break a leg!' },
   'b1-u1-l4': { emoji: '☕', title: 'הזמנה בבית קפה', text: 'בבית קפה בריטי לא אומרים "תן לי קפה". אומרים Could I have…? או I\'d like…, ותמיד מוסיפים please.', en: "Could I have a flat white, please?" },
 };
 
