@@ -128,7 +128,7 @@ export default function RootNavigator() {
         <>
           <Stack.Screen name="Tabs" component={Tabs} />
           <Stack.Screen name="Lesson" component={LessonScreen} options={fullScreen} />
-          <Stack.Screen name="Placement" component={PlacementScreen} options={fullScreen} />
+          <Stack.Screen navigationKey="app" name="Placement" component={PlacementScreen} options={fullScreen} />
           <Stack.Screen name="Preferences" component={PreferencesScreen} options={fullScreen} />
           <Stack.Screen name="Challenge" component={ChallengeScreen} options={fullScreen} />
           <Stack.Screen name="MyWords" component={MyWordsScreen} options={fullScreen} />
@@ -158,7 +158,9 @@ export default function RootNavigator() {
       ) : (
         <>
           <Stack.Screen name="Welcome" component={WelcomeScreen} />
-          <Stack.Screen name="Placement" component={PlacementScreen} options={fullScreen} />
+          {/* navigationKey שונה: כשמסיימים את הפתיחה, מסך המבחן של הפתיחה נסגר ועוברים למסך הבית
+              (בלי זה React Navigation משאיר אותנו על "Placement", כי יש מסך בשם הזה גם באפליקציה) */}
+          <Stack.Screen navigationKey="onboarding" name="Placement" component={PlacementScreen} options={fullScreen} />
         </>
       )}
     </Stack.Navigator>
