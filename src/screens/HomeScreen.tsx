@@ -6,6 +6,7 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import QuestsCard from '../components/QuestsCard';
 import HomeTour from '../components/HomeTour';
+import LevelSuggestionCard from '../components/LevelSuggestionCard';
 import ActivityCalendar from '../components/ActivityCalendar';
 import Card from '../components/Card';
 import SpeakButton from '../components/SpeakButton';
@@ -280,6 +281,7 @@ export default function HomeScreen() {
           {/* העמודה הראשית */}
           <View style={styles.wideMain}>
             <View style={styles.heroBanner}>{heroContent}</View>
+            <LevelSuggestionCard />
             {continueCard}
             {planSection}
             <AppText variant="subtitle">עוד דרכים ללמוד</AppText>
@@ -307,6 +309,7 @@ export default function HomeScreen() {
         <View style={styles.inner}>{heroContent}</View>
       </View>
       <View style={[styles.inner, styles.body]}>
+        <LevelSuggestionCard />
         {continueCard}
         {planSection}
         {tilesGrid}

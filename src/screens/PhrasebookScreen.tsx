@@ -6,11 +6,14 @@ import Button from '../components/Button';
 import Screen from '../components/Screen';
 import SpeakButton from '../components/SpeakButton';
 import { situations } from '../content/phrasebook';
+import { levelBelow } from '../content/types';
+import { useLearner } from '../state/LearnerContext';
 import { colors, englishText, radius, spacing } from '../theme/theme';
 
 // השיחון: בוחרים מצב (שדה תעופה, מסעדה...) ורואים את המשפטים הכי שימושיים, עם השמעה.
 export default function PhrasebookScreen() {
   const navigation = useNavigation();
+  const learner = useLearner();
   const [openId, setOpenId] = useState<string | null>(null);
   const open = situations.find((s) => s.id === openId);
 
@@ -69,7 +72,11 @@ export default function PhrasebookScreen() {
           >
             <AppText style={styles.tileEmoji}>{s.emoji}</AppText>
             <AppText variant="subtitle" style={styles.center}>{s.title}</AppText>
-            <AppText variant="caption">{s.phrases.length} משפטים</AppText>
+            <View style={[styles.levelBadge, levelBelow(learner.level, s.level) && styles.levelHigh]}>
+              <AppText variant="caption" color={colors.text}>
+                {s.level} · {s.phrases.length} משפטים
+              </AppText>
+            </View>
           </Pressable>
         ))}
       </View>
@@ -101,4 +108,7 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.85 },
   tileEmoji: { fontSize: 36, lineHeight: 46 },
+  // הרמה של המצב. מעל הרמה שלך: מסגרת כתומה עדינה
+  levelBadge: { paddingHorizontal: spacing.sm, borderRadius: radius.pill, backgroundColor: colors.background },
+  levelHigh: { backgroundColor: '#FEF3C7' },
 });

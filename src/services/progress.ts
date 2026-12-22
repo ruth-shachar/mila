@@ -1,6 +1,6 @@
 import { getExercise, getLesson, getUnit, units } from '../content';
 import { grammarFor } from '../content/grammar';
-import { levelBelow, type Exercise, type LessonContent, type Level, type UnitContent } from '../content/types';
+import { LEVELS, levelBelow, type Exercise, type LessonContent, type Level, type UnitContent } from '../content/types';
 import type { Focus, Goal } from '../content/preferences';
 import { lookup, type DictEntry } from './dictionary';
 import type { Account } from './auth';
@@ -47,6 +47,10 @@ export type LearnerData = {
   frozenDates: string[]; // ימים שהרצף ניצל בהם בזכות קרח (ללוח השנה)
   gameBests: Record<string, number>; // שיאים במשחקים
   tourDone: boolean; // ראו את סיור ההיכרות במסך הבית
+  // התאמה חכמה של הרמה: התשובות האחרונות (נכון/לא נכון), כמה תשובות מאז שהרמה נקבעה, ועד מתי לא להציע שוב
+  recentResults: boolean[];
+  levelAnswerCount: number;
+  levelSnoozeUntil: number;
   soundOn: boolean; // צלילי משוב
   bestChallenge: number; // השיא באתגר 60 השניות
   myWords: Record<string, MyWord>; // "המילים שלי", לפי המילה באנגלית (באותיות קטנות)
@@ -76,6 +80,9 @@ export const newLearner: LearnerData = {
   frozenDates: [],
   gameBests: {},
   tourDone: false,
+  recentResults: [],
+  levelAnswerCount: 0,
+  levelSnoozeUntil: 0,
   soundOn: true,
   bestChallenge: 0,
   myWords: {},
@@ -193,12 +200,38 @@ export function xpToday(data: LearnerData): number {
 }
 
 // אחרי כל תרגיל שנבדק
+// ---------- התאמה חכמה של הרמה ----------
+// אחרי 30 תשובות ברמה: מעל 90% הצלחה מציעים לעלות, מתחת ל-50% מציעים לרדת.
+const RECENT_WINDOW = 30;
+const LEVEL_UP_RATE = 0.9;
+const LEVEL_DOWN_RATE = 0.5;
+
+export type LevelSuggestion = { direction: 'up' | 'down'; level: Level; rate: number };
+
+export function levelSuggestion(data: LearnerData): LevelSuggestion | null {
+  if (data.levelAnswerCount < RECENT_WINDOW || data.levelAnswerCount < data.levelSnoozeUntil) return null;
+  const recent = data.recentResults.slice(-RECENT_WINDOW);
+  if (recent.length < RECENT_WINDOW) return null;
+  const rate = recent.filter(Boolean).length / recent.length;
+  const i = LEVELS.indexOf(data.level);
+  if (rate >= LEVEL_UP_RATE && LEVELS[i + 1]) return { direction: 'up', level: LEVELS[i + 1], rate };
+  if (rate < LEVEL_DOWN_RATE && LEVELS[i - 1]) return { direction: 'down', level: LEVELS[i - 1], rate };
+  return null;
+}
+
+// "לא עכשיו": לא מציעים שוב לפני עוד 30 תשובות
+export function snoozeLevelSuggestion(data: LearnerData): LearnerData {
+  return { ...data, levelSnoozeUntil: data.levelAnswerCount + RECENT_WINDOW };
+}
+
 export function recordExercise(data: LearnerData, correct = false, spoke = false): LearnerData {
   const today = todayKey();
   const day = data.activity[today] ?? { exercises: 0, seconds: 0 };
   return touchStreak({
     ...data,
     totalExercises: data.totalExercises + 1,
+    recentResults: [...data.recentResults, correct].slice(-RECENT_WINDOW),
+    levelAnswerCount: data.levelAnswerCount + 1,
     activity: {
       ...data.activity,
       [today]: {

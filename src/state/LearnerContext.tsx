@@ -3,6 +3,7 @@ import {
   addXp,
   addMyWords,
   seedMyWords,
+  snoozeLevelSuggestion,
   claimQuest,
   markDifficult,
   markLearned,
@@ -35,6 +36,7 @@ type Learner = LearnerData & {
   finishOnboarding: (profile: OnboardingProfile, level: Level) => void;
   // שינוי רמה (למשל אחרי מבחן מיון חוזר): גם יחידת הסיפור מתעדכנת
   setLevel: (level: Level) => void;
+  snoozeLevelSuggestion: () => void;
   setPreferences: (prefs: {
     goal?: Goal | null;
     focus?: Focus | null;
@@ -119,7 +121,17 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
         currentUnitId: storyUnitFor(level).id,
         onboarded: true,
       })),
-    setLevel: (level) => setData((d) => ({ ...d, level, currentUnitId: storyUnitFor(level).id })),
+    // רמה חדשה: מתחילים לספור תשובות מחדש (בשביל ההתאמה החכמה)
+    setLevel: (level) =>
+      setData((d) => ({
+        ...d,
+        level,
+        currentUnitId: storyUnitFor(level).id,
+        recentResults: [],
+        levelAnswerCount: 0,
+        levelSnoozeUntil: 0,
+      })),
+    snoozeLevelSuggestion: () => setData((d) => snoozeLevelSuggestion(d)),
     setPreferences: (prefs) => setData((d) => ({ ...d, ...prefs })),
     exerciseChecked: (exercise, correct, fromReview) =>
       setData((d) => {

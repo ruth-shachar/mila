@@ -1,12 +1,13 @@
-import type { Exercise, LessonContent } from './types';
+import type { Exercise, LessonContent, Level } from './types';
 
 // שיחון: משפטים מוכנים לפי מצבים מהחיים. כל מצב אפשר גם לתרגל (נבנה ממנו שיעור קצר).
 export type Phrase = { en: string; he: string };
-export type Situation = { id: string; emoji: string; title: string; phrases: Phrase[] };
+// level = מאיזו רמה המצב מתאים
+export type Situation = { id: string; emoji: string; title: string; level: Level; phrases: Phrase[] };
 
 export const situations: Situation[] = [
   {
-    id: 'airport', emoji: '✈️', title: 'בשדה התעופה',
+    id: 'airport', emoji: '✈️', title: 'בשדה התעופה', level: 'A2',
     phrases: [
       { en: 'Where is the check-in desk?', he: 'איפה דלפק הצ׳ק-אין?' },
       { en: 'Here is my passport.', he: 'הנה הדרכון שלי.' },
@@ -19,7 +20,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'hotel', emoji: '🏨', title: 'במלון',
+    id: 'hotel', emoji: '🏨', title: 'במלון', level: 'A2',
     phrases: [
       { en: 'I have a reservation.', he: 'יש לי הזמנה.' },
       { en: 'What time is check-out?', he: 'באיזו שעה צריך לפנות את החדר?' },
@@ -32,7 +33,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'restaurant', emoji: '🍽️', title: 'במסעדה',
+    id: 'restaurant', emoji: '🍽️', title: 'במסעדה', level: 'A2',
     phrases: [
       { en: 'A table for two, please.', he: 'שולחן לשניים, בבקשה.' },
       { en: 'Can I see the menu, please?', he: 'אפשר לראות את התפריט, בבקשה?' },
@@ -45,7 +46,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'doctor', emoji: '🩺', title: 'אצל הרופא',
+    id: 'doctor', emoji: '🩺', title: 'אצל הרופא', level: 'A2',
     phrases: [
       { en: "I don't feel well.", he: 'אני לא מרגיש/ה טוב.' },
       { en: 'I have a headache.', he: 'יש לי כאב ראש.' },
@@ -58,7 +59,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'shopping', emoji: '🛍️', title: 'בקניות',
+    id: 'shopping', emoji: '🛍️', title: 'בקניות', level: 'A2',
     phrases: [
       { en: "I'm just looking, thanks.", he: 'אני רק מסתכל/ת, תודה.' },
       { en: 'How much is this?', he: 'כמה זה עולה?' },
@@ -71,7 +72,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'directions', emoji: '🗺️', title: 'ברחוב',
+    id: 'directions', emoji: '🗺️', title: 'ברחוב', level: 'A2',
     phrases: [
       { en: 'Excuse me, can you help me?', he: 'סליחה, תוכל/י לעזור לי?' },
       { en: 'How do I get to the station?', he: 'איך מגיעים לתחנה?' },
@@ -84,7 +85,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'emergency', emoji: '🆘', title: 'במצב חירום',
+    id: 'emergency', emoji: '🆘', title: 'במצב חירום', level: 'A2',
     phrases: [
       { en: 'Help!', he: 'הצילו!' },
       { en: 'Please call an ambulance.', he: 'בבקשה תזמינו אמבולנס.' },
@@ -97,7 +98,7 @@ export const situations: Situation[] = [
     ],
   },
   {
-    id: 'smalltalk', emoji: '💬', title: 'שיחת חולין',
+    id: 'smalltalk', emoji: '💬', title: 'שיחת חולין', level: 'A1',
     phrases: [
       { en: 'How are you doing?', he: 'מה שלומך?' },
       { en: 'Lovely weather today, isn’t it?', he: 'מזג אוויר נהדר היום, נכון?' },
@@ -107,6 +108,58 @@ export const situations: Situation[] = [
       { en: 'It was nice talking to you.', he: 'היה נחמד לדבר איתך.' },
       { en: 'See you later!', he: 'נתראה אחר כך!' },
       { en: 'Have a nice day!', he: 'יום נעים!' },
+    ],
+  },
+  {
+    id: 'meeting', emoji: '👔', title: 'בישיבה בעבודה', level: 'B1',
+    phrases: [
+      { en: "Let's get started.", he: 'בואו נתחיל.' },
+      { en: 'Could you share your screen?', he: 'אפשר לשתף את המסך?' },
+      { en: "Sorry, you're on mute.", he: 'סליחה, את/ה על השתקה.' },
+      { en: 'Can I add something?', he: 'אפשר להוסיף משהו?' },
+      { en: "I'm not sure I agree with that.", he: 'אני לא בטוח/ה שאני מסכים/ה עם זה.' },
+      { en: "Let's move on to the next point.", he: 'בואו נעבור לנקודה הבאה.' },
+      { en: "I'll send you an email about it.", he: 'אשלח לך מייל על זה.' },
+      { en: 'Thanks, everyone. Have a good day.', he: 'תודה לכולם. יום טוב.' },
+    ],
+  },
+  {
+    id: 'complaint', emoji: '😤', title: 'להתלונן בנימוס', level: 'B1',
+    phrases: [
+      { en: "I'm afraid there's a problem with my order.", he: 'אני חושש/ת שיש בעיה עם ההזמנה שלי.' },
+      { en: "This isn't what I ordered.", he: 'זה לא מה שהזמנתי.' },
+      { en: "It doesn't work properly.", he: 'זה לא עובד כמו שצריך.' },
+      { en: "I'd like a refund, please.", he: 'אשמח להחזר כספי, בבקשה.' },
+      { en: 'Could I speak to the manager?', he: 'אפשר לדבר עם המנהל/ת?' },
+      { en: "I've been waiting for over an hour.", he: 'אני מחכה כבר יותר משעה.' },
+      { en: 'What can you do about it?', he: 'מה אפשר לעשות בנידון?' },
+      { en: 'Thank you for sorting it out.', he: 'תודה שסידרת את זה.' },
+    ],
+  },
+  {
+    id: 'interview', emoji: '💼', title: 'בראיון עבודה', level: 'B2',
+    phrases: [
+      { en: 'Thank you for having me.', he: 'תודה שהזמנתם אותי.' },
+      { en: "I've got three years of experience in customer service.", he: 'יש לי שלוש שנות ניסיון בשירות לקוחות.' },
+      { en: 'My greatest strength is that I learn quickly.', he: 'החוזקה הגדולה שלי היא שאני לומד/ת מהר.' },
+      { en: 'I work well under pressure.', he: 'אני עובד/ת טוב תחת לחץ.' },
+      { en: "I'm looking for a new challenge.", he: 'אני מחפש/ת אתגר חדש.' },
+      { en: 'Could you tell me more about the team?', he: 'תוכלו לספר לי עוד על הצוות?' },
+      { en: 'What would a typical day look like?', he: 'איך נראה יום רגיל בעבודה?' },
+      { en: 'When can I expect to hear from you?', he: 'מתי אפשר לצפות לתשובה מכם?' },
+    ],
+  },
+  {
+    id: 'presentation', emoji: '🎤', title: 'להציג מול קהל', level: 'B2',
+    phrases: [
+      { en: "Today I'd like to talk about…", he: 'היום אני רוצה לדבר על…' },
+      { en: "Let's start with a quick question.", he: 'בואו נתחיל בשאלה קצרה.' },
+      { en: 'As you can see on this slide…', he: 'כמו שאפשר לראות בשקופית הזאת…' },
+      { en: 'This brings me to my next point.', he: 'וזה מביא אותי לנקודה הבאה.' },
+      { en: 'To sum up,…', he: 'לסיכום,…' },
+      { en: 'Thank you for listening.', he: 'תודה שהקשבתם.' },
+      { en: 'Are there any questions?', he: 'יש שאלות?' },
+      { en: "That's a great question.", he: 'זו שאלה מצוינת.' },
     ],
   },
 ];
