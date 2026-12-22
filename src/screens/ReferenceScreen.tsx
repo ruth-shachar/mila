@@ -7,16 +7,18 @@ import ResponsiveGrid from '../components/ResponsiveGrid';
 import Screen from '../components/Screen';
 import SpeakButton from '../components/SpeakButton';
 import { irregularVerbs, linkingWords, prepositions, tenses, writingRules } from '../content/reference';
+import { affixRules, wordFamilies } from '../content/wordFamilies';
 import { speakEnglish } from '../services/speech';
 import { colors, englishText, fonts, ltrRow, radius, spacing } from '../theme/theme';
 
-type Section = 'verbs' | 'tenses' | 'linking' | 'prepositions' | 'writing';
+type Section = 'verbs' | 'tenses' | 'linking' | 'prepositions' | 'writing' | 'families';
 const SECTIONS: { id: Section; label: string }[] = [
   { id: 'verbs', label: '🔁 פעלים חריגים' },
   { id: 'tenses', label: '⏳ הזמנים' },
   { id: 'linking', label: '🔗 מילות קישור' },
   { id: 'prepositions', label: '📍 מילות יחס' },
   { id: 'writing', label: '✍️ כתיבה נכונה' },
+  { id: 'families', label: '👪 משפחות מילים' },
 ];
 
 // דפי עזר: טבלאות קצרות לפתוח בכל רגע (פעלים חריגים, זמנים, מילות קישור ועוד).
@@ -148,6 +150,40 @@ export default function ReferenceScreen() {
             ))}
           </Card>
         ))}
+
+      {section === 'families' && (
+        <>
+          <AppText variant="caption">סיומות ותחיליות משנות את סוג המילה. ככה ממילה אחת מקבלים משפחה שלמה.</AppText>
+          {affixRules.map((g) => (
+            <Card key={g.title}>
+              <AppText variant="subtitle">{g.title}</AppText>
+              {g.rules.map(([affix, meaning, example]) => (
+                <View key={affix} style={styles.wordRow}>
+                  <View style={styles.familyHead}>
+                    <AppText variant="subtitle" color={colors.primary} style={englishText}>{affix}</AppText>
+                    <AppText variant="caption" style={styles.flex}>= {meaning}</AppText>
+                  </View>
+                  <AppText style={englishText}>{example}</AppText>
+                </View>
+              ))}
+            </Card>
+          ))}
+          <AppText variant="subtitle">👪 משפחות לדוגמה</AppText>
+          <ResponsiveGrid>
+            {wordFamilies.map((f) => (
+              <Card key={f.words[0].en}>
+                <AppText variant="caption" color={colors.textMuted}>רמה {f.level}</AppText>
+                {f.words.map((w) => (
+                  <Pressable key={w.en} onPress={() => speakEnglish(w.en)} accessibilityRole="button" style={styles.familyHead}>
+                    <AppText variant="subtitle" style={englishText}>🔊 {w.en}</AppText>
+                    <AppText variant="caption" style={styles.flex}>= {w.he} · {w.pos}</AppText>
+                  </Pressable>
+                ))}
+              </Card>
+            ))}
+          </ResponsiveGrid>
+        </>
+      )}
     </Screen>
   );
 }
@@ -183,5 +219,6 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   exampleRow: { alignItems: 'center', gap: spacing.sm },
   wordRow: { gap: 2, paddingVertical: spacing.xs },
+  familyHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: 2 },
   flex: { flex: 1 },
 });

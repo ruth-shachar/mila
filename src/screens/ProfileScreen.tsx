@@ -17,6 +17,7 @@ import { certificateStatus } from '../services/certificates';
 import ActivityCalendar from '../components/ActivityCalendar';
 import WeekSummary from '../components/WeekSummary';
 import WeakPointsCard from '../components/WeakPointsCard';
+import PlacementHistoryCard from '../components/PlacementHistoryCard';
 import { LEVELS } from '../content/types';
 import { colors, radius, spacing, WIDE_BREAKPOINT } from '../theme/theme';
 
@@ -173,17 +174,7 @@ export default function ProfileScreen() {
         </Card>
 
         {/* מבחן מיון: למי שמרגיש/ה שהרמה לא מתאימה */}
-        <Card>
-          <AppText variant="subtitle">🧭 הרמה לא מתאימה?</AppText>
-          <AppText variant="caption">
-            מבחן קצר של 12 שאלות יתאים לך את הרמה: A1, A2 או B1.
-          </AppText>
-          <Button
-            title="למבחן המיון"
-            variant="secondary"
-            onPress={() => navigation.navigate('Placement')}
-          />
-        </Card>
+        <PlacementHistoryCard />
 
         {/* החשבון */}
         <Card>

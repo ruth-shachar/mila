@@ -24,6 +24,7 @@ export default function GamesScreen() {
         { emoji: '🃏', title: 'משחק זיכרון', description: 'הופכים קלפים ומוצאים מילה ותרגום', best: bestText('memory', ' מהלכים'), color: colors.purpleSoft, onPress: () => navigation.navigate('MemoryGame') },
         { emoji: '✅', title: 'נכון או לא?', description: 'מחליטים מהר אם התרגום נכון', best: bestText('truefalse'), color: colors.greenSoft, onPress: () => navigation.navigate('TrueFalseGame') },
         { emoji: '🗂️', title: 'מיון מהיר', description: 'לאיזו קבוצה המילה שייכת?', best: bestText('sort'), color: colors.pinkSoft, onPress: () => navigation.navigate('SortGame') },
+        { emoji: '👪', title: 'משפחות מילים', description: 'happy, happiness או happily?', best: bestText('families', '/8'), color: colors.warmSoft, onPress: () => navigation.navigate('FamiliesGame') },
       ],
     },
     {

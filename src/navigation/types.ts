@@ -22,6 +22,7 @@ export type RootStackParamList = {
   Talk: undefined; // בחירת שיחה עם AI
   Pronunciation: undefined; // מעבדת הגייה
   Stories: undefined; // ספריית סיפורים
+  Podcasts: undefined; // רדיו מילה
   Certificate: { level: Level }; // תעודת סיום רמה
   Phrasebook: undefined; // שיחון
   Games: undefined; // מרכז המשחקים
@@ -37,6 +38,8 @@ export type RootStackParamList = {
   SortGame: undefined;
   Reference: undefined;
   WriteRaceGame: undefined;
+  FamiliesGame: undefined;
+  Leo: undefined; // הארון של ליאו
   Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק

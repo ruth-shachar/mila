@@ -12,6 +12,9 @@ import MyWordsScreen from '../screens/MyWordsScreen';
 import TalkScreen from '../screens/TalkScreen';
 import PronunciationScreen from '../screens/PronunciationScreen';
 import StoriesScreen from '../screens/StoriesScreen';
+import PodcastsScreen from '../screens/PodcastsScreen';
+import FamiliesGameScreen from '../screens/FamiliesGameScreen';
+import LeoScreen from '../screens/LeoScreen';
 import CertificateScreen from '../screens/CertificateScreen';
 import PhrasebookScreen from '../screens/PhrasebookScreen';
 import GamesScreen from '../screens/GamesScreen';
@@ -132,6 +135,9 @@ export default function RootNavigator() {
           <Stack.Screen name="Talk" component={TalkScreen} options={fullScreen} />
           <Stack.Screen name="Pronunciation" component={PronunciationScreen} options={fullScreen} />
           <Stack.Screen name="Stories" component={StoriesScreen} options={fullScreen} />
+          <Stack.Screen name="Podcasts" component={PodcastsScreen} options={fullScreen} />
+          <Stack.Screen name="FamiliesGame" component={FamiliesGameScreen} options={fullScreen} />
+          <Stack.Screen name="Leo" component={LeoScreen} options={fullScreen} />
           <Stack.Screen name="Certificate" component={CertificateScreen} options={fullScreen} />
           <Stack.Screen name="Phrasebook" component={PhrasebookScreen} options={fullScreen} />
           <Stack.Screen name="Games" component={GamesScreen} options={fullScreen} />

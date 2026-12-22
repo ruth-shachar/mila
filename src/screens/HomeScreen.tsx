@@ -10,6 +10,8 @@ import LevelSuggestionCard from '../components/LevelSuggestionCard';
 import ActivityCalendar from '../components/ActivityCalendar';
 import Card from '../components/Card';
 import SpeakButton from '../components/SpeakButton';
+import LeoAvatar from '../components/LeoAvatar';
+import { newLeoItems, wornItems } from '../services/leo';
 import { getUnit, units } from '../content';
 import { grammarFor } from '../content/grammar';
 import { todayKey } from '../services/dates';
@@ -84,13 +86,17 @@ export default function HomeScreen() {
   const activeIndex = steps.findIndex((s) => !s.done);
   const allDone = activeIndex === -1;
 
+  // פריטים חדשים של ליאו שעוד לא ראו
+  const newItems = newLeoItems(learner).length;
+
   // אריחי גישה מהירה
   const tiles = [
     { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: colors.blueSoft, onPress: () => navigation.navigate('Talk') },
-    { emoji: '🎮', title: 'משחקים', detail: '12 משחקים: מילים, כתיבה והקשבה', color: colors.yellowSoft, onPress: () => navigation.navigate('Games') },
+    { emoji: '🎮', title: 'משחקים', detail: '13 משחקים: מילים, כתיבה והקשבה', color: colors.yellowSoft, onPress: () => navigation.navigate('Games') },
     { emoji: '📇', title: 'שיחון', detail: 'משפטים לכל מצב בחיים', color: colors.pinkSoft, onPress: () => navigation.navigate('Phrasebook') },
     { emoji: '🗣️', title: 'מעבדת הגייה', detail: 'th, v/w, ship/sheep', color: colors.primarySoft, onPress: () => navigation.navigate('Pronunciation') },
     { emoji: '📖', title: 'סיפורים', detail: '12 סיפורים לפי רמה', color: colors.greenSoft, onPress: () => navigation.navigate('Stories') },
+    { emoji: '🎧', title: 'פודקאסטים', detail: 'רדיו מילה: 10 פרקים', color: colors.blueSoft, onPress: () => navigation.navigate('Podcasts') },
     { emoji: '📒', title: 'המילים שלי', detail: `${Object.keys(learner.myWords).length} מילים`, color: colors.purpleSoft, onPress: () => navigation.navigate('MyWords') },
     { emoji: '📘', title: 'דקדוק', detail: `רמה ${learner.level}`, color: colors.accentSoft, onPress: () => navigation.navigate('Tabs', { screen: 'Grammar' }) },
   ];
@@ -118,9 +124,19 @@ export default function HomeScreen() {
 
       {/* ליאו מדבר */}
       <View style={styles.leoRow}>
-        <View style={styles.leoAvatar}>
-          <AppText style={styles.leoEmoji}>🐱</AppText>
-        </View>
+        <Pressable
+          onPress={() => navigation.navigate('Leo')}
+          accessibilityRole="button"
+          accessibilityLabel={newItems > 0 ? 'הארון של ליאו, יש פריט חדש' : 'הארון של ליאו'}
+          style={({ pressed }) => [styles.leoAvatar, pressed && { opacity: 0.8 }]}
+        >
+          <LeoAvatar size={30} worn={wornItems(learner)} />
+          {newItems > 0 && (
+            <View style={styles.leoBadge}>
+              <AppText variant="caption" color={colors.onPrimary}>✨{newItems}</AppText>
+            </View>
+          )}
+        </Pressable>
         <View style={styles.leoBubble}>
           <AppText variant="caption" color={colors.primary}>ליאו</AppText>
           <AppText color={colors.text}>{leoLine(streakDays, allDone, today)}</AppText>
@@ -361,7 +377,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  leoEmoji: { fontSize: 30, lineHeight: 40 },
+  leoBadge: {
+    position: 'absolute',
+    top: -6,
+    right: -10,
+    paddingHorizontal: 5,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
+  },
   leoBubble: {
     flex: 1,
     backgroundColor: colors.surface,

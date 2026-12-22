@@ -47,6 +47,9 @@ export type LearnerData = {
   frozenDates: string[]; // ימים שהרצף ניצל בהם בזכות קרח (ללוח השנה)
   gameBests: Record<string, number>; // שיאים במשחקים
   topicStats: Record<string, { right: number; wrong: number }>; // תשובות לכל נושא דקדוק (בשביל "הנקודות החלשות")
+  placementHistory: PlacementRecord[]; // כל מבחני המיון שנעשו (בשביל הגרף והמבחן החודשי)
+  leoItems: Partial<Record<'head' | 'face' | 'neck' | 'hand', string>>; // מה ליאו לובש בכל מקום
+  leoSeen: string[]; // פריטים של ליאו שכבר ראו (כדי לסמן "חדש")
   tourDone: boolean; // ראו את סיור ההיכרות במסך הבית
   // התאמה חכמה של הרמה: התשובות האחרונות (נכון/לא נכון), כמה תשובות מאז שהרמה נקבעה, ועד מתי לא להציע שוב
   recentResults: boolean[];
@@ -58,6 +61,9 @@ export type LearnerData = {
   signedIn: boolean; // עבר/ה את מסך ההתחברות (עם חשבון או בלי)
   account: Account | null; // החשבון (null = בלי חשבון)
 };
+
+// תוצאה של מבחן מיון: מתי, איזו רמה יצאה, וכמה תשובות נכונות
+export type PlacementRecord = { date: string; level: Level; correct: number; total: number };
 
 // לומד/ת חדש/ה, לפני מסך הפתיחה
 export const newLearner: LearnerData = {
@@ -81,6 +87,9 @@ export const newLearner: LearnerData = {
   frozenDates: [],
   gameBests: {},
   topicStats: {},
+  placementHistory: [],
+  leoItems: {},
+  leoSeen: [],
   tourDone: false,
   recentResults: [],
   levelAnswerCount: 0,
@@ -291,7 +300,7 @@ const REVIEW_SIZE = 10;
 // רק תרגילים קצרים נכנסים לחזרה (דיאלוג וסיפור ארוכים מדי לסבב מהיר,
 // ודיבור צריך מיקרופון, שלא תמיד אפשר בחזרה מהירה)
 export function isReviewable(exercise: Exercise): boolean {
-  return !['dialogue', 'story', 'speak', 'video', 'learn', 'words', 'fact'].includes(exercise.type);
+  return !['dialogue', 'story', 'speak', 'video', 'podcast', 'learn', 'words', 'fact'].includes(exercise.type);
 }
 
 // מוסיף את תרגילי השיעור לחזרה (רק כאלה שעוד לא שם)

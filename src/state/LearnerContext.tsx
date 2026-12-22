@@ -24,6 +24,7 @@ import {
 import { clearSaved, loadSaved, save } from '../services/storage';
 import { setSoundsEnabled } from '../services/sounds';
 import { recordTopicAnswer } from '../services/weakness';
+import { todayKey } from '../services/dates';
 import { hashPassword } from '../services/auth';
 import { getUnit, storyUnitFor } from '../content';
 import { levelBelow, type Exercise, type Level } from '../content/types';
@@ -38,6 +39,11 @@ type Learner = LearnerData & {
   // שינוי רמה (למשל אחרי מבחן מיון חוזר): גם יחידת הסיפור מתעדכנת
   setLevel: (level: Level) => void;
   snoozeLevelSuggestion: () => void;
+  // שמירת תוצאה של מבחן מיון (להיסטוריה ולגרף)
+  recordPlacement: (level: Level, correct: number, total: number) => void;
+  // ליאו: להלביש פריט (או null כדי להוריד), ולסמן פריטים חדשים כ"נראו"
+  equipLeo: (slot: 'head' | 'face' | 'neck' | 'hand', itemId: string | null) => void;
+  markLeoSeen: (ids: string[]) => void;
   setPreferences: (prefs: {
     goal?: Goal | null;
     focus?: Focus | null;
@@ -133,6 +139,19 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
         levelSnoozeUntil: 0,
       })),
     snoozeLevelSuggestion: () => setData((d) => snoozeLevelSuggestion(d)),
+    equipLeo: (slot, itemId) =>
+      setData((d) => {
+        const leoItems = { ...d.leoItems };
+        if (itemId) leoItems[slot] = itemId;
+        else delete leoItems[slot];
+        return { ...d, leoItems };
+      }),
+    markLeoSeen: (ids) => setData((d) => ({ ...d, leoSeen: [...new Set([...d.leoSeen, ...ids])] })),
+    recordPlacement: (level, correct, total) =>
+      setData((d) => ({
+        ...d,
+        placementHistory: [...d.placementHistory, { date: todayKey(), level, correct, total }].slice(-24),
+      })),
     setPreferences: (prefs) => setData((d) => ({ ...d, ...prefs })),
     exerciseChecked: (exercise, correct, fromReview) =>
       setData((d) => {

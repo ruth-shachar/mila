@@ -173,6 +173,16 @@ export type FactExercise = {
 export const isTeaching = (e: Exercise): e is LearnExercise | WordsExercise | FactExercise =>
   e.type === 'learn' || e.type === 'words' || e.type === 'fact';
 
+// פודקאסט: שיחה ארוכה בלי תמונה (רק קול), ואחריה שאלות הבנה. מתרגל הבנת הנשמע אמיתית.
+export type PodcastExercise = {
+  type: 'podcast';
+  id: string;
+  prompt: string;
+  title: string;
+  lines: VideoLine[];
+  questions: StoryQuestion[];
+};
+
 // תרגיל כתיבה: משפט בעברית, ומקלידים אותו באנגלית (כולל אותיות גדולות וסימני פיסוק).
 export type WriteExercise = {
   type: 'write';
@@ -197,7 +207,8 @@ export type Exercise =
   | SpeakExercise
   | PictureExercise
   | VideoExercise
-  | WriteExercise;
+  | WriteExercise
+  | PodcastExercise;
 
 // התשובות הנכונות של הדיאלוג או של שאלות הסיפור, מחוברות בנקודה
 const dialogueAnswers = (exercise: DialogueExercise) =>
@@ -205,7 +216,7 @@ const dialogueAnswers = (exercise: DialogueExercise) =>
     .map((line) => (line.kind === 'choose' ? line.options[line.correctIndex] : null))
     .filter((text) => text !== null)
     .join(' · ');
-const storyAnswers = (exercise: StoryExercise | VideoExercise) =>
+const storyAnswers = (exercise: StoryExercise | VideoExercise | PodcastExercise) =>
   exercise.questions.map((q) => q.options[q.correctIndex]).join(' · ');
 
 // הסבר שמופיע אחרי הבדיקה, אם יש לתרגיל כזה
@@ -241,6 +252,7 @@ export function getQuestionText(exercise: Exercise): string {
     case 'dialogue':
     case 'story':
     case 'video':
+    case 'podcast':
     case 'speak':
       return getAnswerText(exercise);
   }
@@ -297,6 +309,7 @@ export function getAnswerText(exercise: Exercise): string {
       return dialogueAnswers(exercise);
     case 'story':
     case 'video':
+    case 'podcast':
       return storyAnswers(exercise);
     case 'speak':
       return exercise.sentence;

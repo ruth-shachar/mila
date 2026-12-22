@@ -3,6 +3,7 @@ import { allGrammar } from './grammar';
 import { pronunciationLessons } from './pronunciation';
 import { phrasebookLesson, situations } from './phrasebook';
 import { storyLessons } from './stories';
+import { podcastLessons } from './podcasts';
 import { buildUnitTest } from './tests';
 import { bankTopics } from './bank';
 import { lessonFacts } from './facts';
@@ -116,5 +117,5 @@ export const unitTests: LessonContent[] = units.map(buildUnitTest);
 
 // שיעורים שלא שייכים ליחידות: סיפורים, הגייה ומבחנים
 function extraLessons(): LessonContent[] {
-  return [...unitTests, ...storyLessons, ...pronunciationLessons, ...phrasebookLessons];
+  return [...unitTests, ...storyLessons, ...pronunciationLessons, ...phrasebookLessons, ...podcastLessons];
 }

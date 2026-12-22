@@ -66,6 +66,8 @@ export default function PlacementScreen() {
       setBlockScore(0);
     } else {
       setResult(step.result);
+      const correct = Object.values(newScores).reduce((sum, s) => sum + (s ?? 0), 0);
+      learner.recordPlacement(step.result, correct, answered + 1);
       setStage('result');
     }
   }
