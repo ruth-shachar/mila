@@ -34,6 +34,15 @@ export const choose = (he: string, options: string[], correctIndex: number): Dra
   correctIndex,
 });
 
+// איזה משפט כתוב נכון? (לכתיב, אותיות גדולות וסימני פיסוק). word = התרגום בעברית
+export const which = (he: string, options: string[], correctIndex: number): Draft => ({
+  type: 'choice',
+  prompt: 'איזה משפט כתוב נכון?',
+  word: he,
+  options,
+  correctIndex,
+});
+
 // בניית משפט מהמילים
 export const order = (he: string, en: string, extras?: string[]): Draft => ({
   type: 'order',

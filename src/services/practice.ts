@@ -372,3 +372,32 @@ export function gameWords(level: Level, n: number, kind: 'memory' | 'scramble') 
   }
   return chosen.map(({ en, he, emoji }) => ({ en, he, emoji }));
 }
+
+// ---------- משפטים וקטגוריות למשחקים ----------
+// n משפטים מהרמה (רוב מהרמה עצמה), עד maxWords מילים, בלי ביטויים
+export function gameSentences(level: Level, n: number, minWords: number, maxWords: number) {
+  const topics = topicsUpTo(level);
+  const { sentences } = flatten(topics);
+  const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
+  const fit = sentences.filter((s) => {
+    const count = s.en.split(' ').length;
+    return count >= minWords && count <= maxWords && !IDIOM_TOPICS.includes(s.topic);
+  });
+  return pickMixed(fit, currentTopics, n).map(({ en, he }) => ({ en, he }));
+}
+
+// שתי קטגוריות (נושאים מהבנק) עם המילים שלהן, למשחק המיון
+export function categoryPair(level: Level) {
+  const topics = topicsUpTo(level).filter((t) => !IDIOM_TOPICS.includes(t.id) && t.words.length >= 6);
+  const current = topics.filter((t) => t.level === level);
+  const pool = current.length >= 2 ? current : topics;
+  const [a, b] = pick(pool, 2);
+  const words = (t: BankTopic) => t.words.map(([en, , emoji]) => ({ en, emoji }));
+  return {
+    categories: [a.title, b.title],
+    items: shuffle([
+      ...words(a).map((w) => ({ ...w, category: 0 })),
+      ...words(b).map((w) => ({ ...w, category: 1 })),
+    ]),
+  };
+}

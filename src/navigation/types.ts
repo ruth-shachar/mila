@@ -27,6 +27,14 @@ export type RootStackParamList = {
   Games: undefined; // מרכז המשחקים
   MemoryGame: undefined;
   ScrambleGame: undefined;
+  TrueFalseGame: undefined;
+  SpellingGame: undefined;
+  IceCreamGame: undefined;
+  WhoSaidGame: undefined;
+  DictationGame: undefined;
+  HalvesGame: undefined;
+  NumbersGame: undefined;
+  SortGame: undefined;
   Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק

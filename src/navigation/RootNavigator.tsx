@@ -17,6 +17,14 @@ import PhrasebookScreen from '../screens/PhrasebookScreen';
 import GamesScreen from '../screens/GamesScreen';
 import MemoryGameScreen from '../screens/MemoryGameScreen';
 import ScrambleGameScreen from '../screens/ScrambleGameScreen';
+import TrueFalseGameScreen from '../screens/TrueFalseGameScreen';
+import SpellingGameScreen from '../screens/SpellingGameScreen';
+import IceCreamGameScreen from '../screens/IceCreamGameScreen';
+import WhoSaidGameScreen from '../screens/WhoSaidGameScreen';
+import DictationGameScreen from '../screens/DictationGameScreen';
+import HalvesGameScreen from '../screens/HalvesGameScreen';
+import NumbersGameScreen from '../screens/NumbersGameScreen';
+import SortGameScreen from '../screens/SortGameScreen';
 import ChatScreen from '../screens/ChatScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -127,6 +135,14 @@ export default function RootNavigator() {
           <Stack.Screen name="Games" component={GamesScreen} options={fullScreen} />
           <Stack.Screen name="MemoryGame" component={MemoryGameScreen} options={fullScreen} />
           <Stack.Screen name="ScrambleGame" component={ScrambleGameScreen} options={fullScreen} />
+          <Stack.Screen name="TrueFalseGame" component={TrueFalseGameScreen} options={fullScreen} />
+          <Stack.Screen name="SpellingGame" component={SpellingGameScreen} options={fullScreen} />
+          <Stack.Screen name="IceCreamGame" component={IceCreamGameScreen} options={fullScreen} />
+          <Stack.Screen name="WhoSaidGame" component={WhoSaidGameScreen} options={fullScreen} />
+          <Stack.Screen name="DictationGame" component={DictationGameScreen} options={fullScreen} />
+          <Stack.Screen name="HalvesGame" component={HalvesGameScreen} options={fullScreen} />
+          <Stack.Screen name="NumbersGame" component={NumbersGameScreen} options={fullScreen} />
+          <Stack.Screen name="SortGame" component={SortGameScreen} options={fullScreen} />
           <Stack.Screen name="Chat" component={ChatScreen} options={fullScreen} />
         </>
       ) : (

@@ -9,6 +9,7 @@ type Props = {
   exercise: MatchExercise;
   checked: boolean; // האם כבר לחצו "בדיקה"
   onAnswerChange: (isCorrect: boolean | null) => void;
+  silent?: boolean; // בלי הקראה בלחיצה (למשל במשחק חצאי המשפטים)
 };
 
 // מצבים של משבצת: רגילה, נבחרה, הותאמה (ירוק), טעות (אלמוג לרגע)
@@ -28,7 +29,7 @@ function shuffledIndexes(n: number): number[] {
 }
 
 // תרגיל התאמת זוגות. כל משבצת מזוהה לפי מספר הזוג שלה ברשימה pairs.
-export default function MatchExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function MatchExerciseView({ exercise, checked, onAnswerChange, silent = false }: Props) {
   const total = exercise.pairs.length;
   // הסדר של כל עמודה, מעורבב פעם אחת כשהתרגיל עולה
   const [enOrder] = useState(() => shuffledIndexes(total));
@@ -86,7 +87,7 @@ export default function MatchExerciseView({ exercise, checked, onAnswerChange }:
   }
 
   function pressEn(pair: number) {
-    speakEnglish(exercise.pairs[pair].en); // משמיעים את המילה באנגלית
+    if (!silent) speakEnglish(exercise.pairs[pair].en); // משמיעים את המילה באנגלית
     tryPair(pair, selectedHe);
   }
 
