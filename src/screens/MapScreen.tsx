@@ -5,7 +5,8 @@ import AppText from '../components/AppText';
 import LessonItem from '../components/LessonItem';
 import ProgressBar from '../components/ProgressBar';
 import Screen from '../components/Screen';
-import { units } from '../content';
+import { units, unitTests } from '../content';
+import { testIdFor } from '../content/tests';
 import { levelInfo } from '../content/levels';
 import { LEVELS, type Level, type UnitContent } from '../content/types';
 import { getUnitLessonStatuses, getUnitStatus, UnitStatus } from '../services/progress';
@@ -34,6 +35,7 @@ export default function MapScreen() {
     const statuses = getUnitLessonStatuses(learner, unit);
     const done = unit.lessons.filter((l) => statuses[l.id] === 'done').length;
     const isOpen = openUnitId === unit.id;
+    const test = unitTests.find((t) => t.id === testIdFor(unit.id));
 
     return (
       <View key={unit.id} style={styles.unitRow}>
@@ -91,6 +93,20 @@ export default function MapScreen() {
                   onPress={() => navigation.navigate('Lesson', { lessonId: lesson.id })}
                 />
               ))}
+              {/* מבחן סוף היחידה: נפתח אחרי שמסיימים את כל השיעורים */}
+              {test && (
+                <LessonItem
+                  lesson={test}
+                  status={
+                    learner.completedLessonIds.includes(test.id)
+                      ? 'done'
+                      : done === unit.lessons.length
+                        ? 'current'
+                        : 'locked'
+                  }
+                  onPress={() => navigation.navigate('Lesson', { lessonId: test.id })}
+                />
+              )}
             </View>
           )}
         </View>

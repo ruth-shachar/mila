@@ -145,6 +145,8 @@ export type LearnExercise = {
   title: string;
   emoji?: string;
   text: string;
+  // נקודות ממוספרות (כמו בטיפים): כל נקודה מתחילה בעברית, והדוגמה באנגלית בשורה נפרדת
+  points?: { text: string; example?: string }[];
   example?: string; // דוגמה באנגלית (עם השמעה)
   examples?: { en: string; he: string }[];
 };

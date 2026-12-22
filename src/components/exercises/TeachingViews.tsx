@@ -8,6 +8,9 @@ import { colors, englishText, ltrRow, radius, spacing } from '../../theme/theme'
 
 // שלבי לימוד: כרטיסים שמלמדים בין השאלות. אין בהם תשובה ובדיקה, רק "המשך".
 
+// כמה מילים ברשימה ("sheep · leave · beat"): נקודה ביניהן גורמת לקול לעצור לרגע אחרי כל מילה
+const withPauses = (text: string) => text.replace(/\s*·\s*/g, '. ');
+
 // ---------- כרטיס הסבר ----------
 export function LearnCardView({ exercise }: { exercise: LearnExercise }) {
   return (
@@ -19,10 +22,30 @@ export function LearnCardView({ exercise }: { exercise: LearnExercise }) {
       <AppText variant="title" color={colors.primary}>{exercise.title}</AppText>
       <AppText style={styles.body}>{exercise.text}</AppText>
 
+      {/* נקודות ממוספרות, כל אחת עם הדוגמה שלה בשורה נפרדת */}
+      {exercise.points?.map((point, i) => (
+        <View key={i} style={styles.point}>
+          <View style={styles.pointNumber}>
+            <AppText variant="caption" color={colors.onPrimary}>{i + 1}</AppText>
+          </View>
+          <View style={styles.flex}>
+            <AppText style={styles.body}>{point.text}</AppText>
+            {point.example && (
+              <View style={styles.pointExample}>
+                <AppText variant="subtitle" style={[englishText, styles.flex]}>{point.example}</AppText>
+                <SpeakButton text={withPauses(point.example)} size={34} />
+                <SpeakButton text={withPauses(point.example)} slow size={34} />
+              </View>
+            )}
+          </View>
+        </View>
+      ))}
+
       {exercise.example && (
         <View style={styles.exampleBox}>
           <AppText variant="subtitle" style={[englishText, styles.flex]}>{exercise.example}</AppText>
-          <SpeakButton text={exercise.example} size={40} />
+          <SpeakButton text={withPauses(exercise.example)} size={40} />
+          <SpeakButton text={withPauses(exercise.example)} slow size={40} />
         </View>
       )}
 
@@ -93,7 +116,8 @@ export function FactCardView({ exercise }: { exercise: FactExercise }) {
       {exercise.en && (
         <View style={styles.exampleBox}>
           <AppText variant="subtitle" style={[englishText, styles.flex]}>{exercise.en}</AppText>
-          <SpeakButton text={exercise.en} size={40} />
+          <SpeakButton text={withPauses(exercise.en)} size={40} />
+          <SpeakButton text={withPauses(exercise.en)} slow size={40} />
         </View>
       )}
     </View>
@@ -126,6 +150,25 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
   },
   exampleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  point: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  pointNumber: {
+    width: 26,
+    height: 26,
+    marginTop: 2,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pointExample: {
+    flexDirection: ltrRow,
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.primarySoft,
+  },
   wordsWrap: { gap: spacing.sm },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   wordCard: {

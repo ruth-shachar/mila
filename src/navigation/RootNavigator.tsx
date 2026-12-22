@@ -9,6 +9,9 @@ import PreferencesScreen from '../screens/PreferencesScreen';
 import ChallengeScreen from '../screens/ChallengeScreen';
 import MyWordsScreen from '../screens/MyWordsScreen';
 import TalkScreen from '../screens/TalkScreen';
+import PronunciationScreen from '../screens/PronunciationScreen';
+import StoriesScreen from '../screens/StoriesScreen';
+import CertificateScreen from '../screens/CertificateScreen';
 import ChatScreen from '../screens/ChatScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -90,6 +93,9 @@ export default function RootNavigator() {
           <Stack.Screen name="Challenge" component={ChallengeScreen} options={fullScreen} />
           <Stack.Screen name="MyWords" component={MyWordsScreen} options={fullScreen} />
           <Stack.Screen name="Talk" component={TalkScreen} options={fullScreen} />
+          <Stack.Screen name="Pronunciation" component={PronunciationScreen} options={fullScreen} />
+          <Stack.Screen name="Stories" component={StoriesScreen} options={fullScreen} />
+          <Stack.Screen name="Certificate" component={CertificateScreen} options={fullScreen} />
           <Stack.Screen name="Chat" component={ChatScreen} options={fullScreen} />
         </>
       ) : (

@@ -10,6 +10,10 @@ type Word = { en: string; he: string; emoji?: string; topic: string };
 // blank = המשפט עם ___ במקום מילת המפתח. atStart = מילת המפתח בתחילת המשפט (ולכן באות גדולה)
 type Sentence = { en: string; he: string; key: string; blank: string; atStart: boolean; topic: string };
 
+// ביטויים (כמו a piece of cake): המשמעות שלהם לא מילולית, אז מסמנים אותם בבירור
+const IDIOM_TOPICS = ['c1-idioms'];
+const isIdiom = (w: { topic: string }) => IDIOM_TOPICS.includes(w.topic);
+
 // ---------- עזרים לאקראיות ----------
 
 // מערבב רשימה (מחזיר עותק)
@@ -83,7 +87,7 @@ function choiceToEnglish(word: Word, words: Word[]): Exercise {
   return {
     type: 'choice',
     id: newId(),
-    prompt: 'איך אומרים באנגלית?',
+    prompt: isIdiom(word) ? 'איך אומרים את הביטוי באנגלית?' : 'איך אומרים באנגלית?',
     word: word.he,
     ...withAnswer(word.en, distractors),
   };
@@ -94,7 +98,7 @@ function choiceToHebrew(word: Word, words: Word[]): Exercise {
   return {
     type: 'choice',
     id: newId(),
-    prompt: 'מה הפירוש?',
+    prompt: isIdiom(word) ? 'מה הפירוש של הביטוי? (לא תרגום מילולי)' : 'מה הפירוש?',
     word: word.en,
     ...withAnswer(word.he, distractors),
   };
@@ -318,9 +322,11 @@ export function challengeQuestion(level: Level, recent: string[] = []): Challeng
   const topics = topicsUpTo(level);
   const { words } = flatten(topics);
   const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
-  const pool = words.filter((w) => !recent.includes(w.en));
-  const [word] = pickMixed(pool.length ? pool : words, currentTopics, 1);
-  const distractors = wordDistractors(word, words, 3).map((w) => w.he);
+  // באתגר המהיר רק מילים רגילות: ביטויים צריכים זמן לחשוב
+  const plain = words.filter((w) => !isIdiom(w));
+  const pool = plain.filter((w) => !recent.includes(w.en));
+  const [word] = pickMixed(pool.length ? pool : plain, currentTopics, 1);
+  const distractors = wordDistractors(word, plain, 3).map((w) => w.he);
   return { word: word.en, emoji: word.emoji, ...withAnswer(word.he, distractors) };
 }
 

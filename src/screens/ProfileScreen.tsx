@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import Screen from '../components/Screen';
@@ -13,6 +13,8 @@ import { thisWeekKeys } from '../services/dates';
 import { levelInfo } from '../content/levels';
 import { useLearner } from '../state/LearnerContext';
 import { achievements, isUnlocked } from '../services/achievements';
+import { certificateStatus } from '../services/certificates';
+import { LEVELS } from '../content/types';
 import { colors, radius, spacing } from '../theme/theme';
 
 // כרטיס קטן של נתון אחד: אייקון, מספר ותיאור
@@ -107,6 +109,27 @@ export default function ProfileScreen() {
           <WeeklyChart minutes={weeklyMinutes} />
         </Card>
 
+        {/* התעודות */}
+        <Card>
+          <AppText variant="subtitle">🎓 התעודות שלי</AppText>
+          <AppText variant="caption">עוברים את מבחן הסיום של כל יחידה ברמה ומקבלים תעודה.</AppText>
+          {LEVELS.filter((l) => certificateStatus(learner, l).total > 0).map((l) => {
+            const c = certificateStatus(learner, l);
+            return (
+              <Pressable
+                key={l}
+                onPress={() => navigation.navigate('Certificate', { level: l })}
+                accessibilityRole="button"
+                style={styles.certRow}
+              >
+                <AppText style={styles.certEmoji}>{c.earned ? '🏅' : '🔒'}</AppText>
+                <AppText style={styles.flex}>רמה {l}</AppText>
+                <AppText variant="caption">{c.earned ? 'לצפייה ←' : `${c.passed}/${c.total} מבחנים`}</AppText>
+              </Pressable>
+            );
+          })}
+        </Card>
+
         {/* ההעדפות מהשאלון */}
         <Card>
           <AppText variant="subtitle">ההעדפות שלי</AppText>
@@ -171,6 +194,9 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: spacing.sm },
   stat: { flex: 1, alignItems: 'center', gap: 2 },
   center: { textAlign: 'center' },
+  flex: { flex: 1 },
+  certRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs },
+  certEmoji: { fontSize: 24, lineHeight: 32 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   badge: {
     width: '31%',

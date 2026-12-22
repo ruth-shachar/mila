@@ -1,5 +1,8 @@
 import { levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
 import { allGrammar } from './grammar';
+import { pronunciationLessons } from './pronunciation';
+import { storyLessons } from './stories';
+import { buildUnitTest } from './tests';
 import { bankTopics } from './bank';
 import { lessonFacts } from './facts';
 import { unit as a1u1 } from './units/a1-u1';
@@ -82,15 +85,23 @@ export function getLesson(id: string): LessonContent | undefined {
     const lesson = unit.lessons.find((l) => l.id === id);
     if (lesson) return lesson;
   }
-  // גם נושאי הדקדוק הם שיעורים
-  return allGrammar.find((l) => l.id === id);
+  // גם נושאי הדקדוק, הסיפורים, ההגייה ומבחני היחידות הם שיעורים
+  return [...allGrammar, ...extraLessons()].find((l) => l.id === id);
 }
 
 // מחזיר תרגיל לפי המזהה שלו, מכל השיעורים (משמש את מסך החזרה)
 export function getExercise(id: string): Exercise | undefined {
-  for (const lesson of [...units.flatMap((u) => u.lessons), ...allGrammar]) {
+  for (const lesson of [...units.flatMap((u) => u.lessons), ...allGrammar, ...pronunciationLessons]) {
     const exercise = lesson.exercises.find((e) => e.id === id);
     if (exercise) return exercise;
   }
   return undefined;
+}
+
+// מבחן סוף יחידה לכל יחידה (השאלות נבחרות כשהאפליקציה עולה)
+export const unitTests: LessonContent[] = units.map(buildUnitTest);
+
+// שיעורים שלא שייכים ליחידות: סיפורים, הגייה ומבחנים
+function extraLessons(): LessonContent[] {
+  return [...unitTests, ...storyLessons, ...pronunciationLessons];
 }

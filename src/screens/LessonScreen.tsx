@@ -15,6 +15,8 @@ import { pickReaction } from '../content/reactions';
 import { playSound } from '../services/sounds';
 import { buildPracticeLesson, buildWordsPractice } from '../services/practice';
 import Confetti from '../components/Confetti';
+import { isTestId, TEST_PASS, testIdFor } from '../content/tests';
+import { certificateStatus } from '../services/certificates';
 import { getAnswerText, getExplanation, getQuestionText, isTeaching } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
@@ -41,6 +43,9 @@ export default function LessonScreen() {
   const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : sessionLesson;
   // סבב (חזרה או תרגול) ולא שיעור מהמסלול
   const isSession = isReview || isPractice;
+  const isTest = !!lesson && isTestId(lesson.id);
+  // הרמה של היחידה שהמבחן שלה (בשביל התעודה)
+  const testLevel = isTest && lesson ? units.find((u) => testIdFor(u.id) === lesson.id)?.level : undefined;
 
   // index = באיזה תרגיל אנחנו (מתחיל מ-0)
   // answer = מה התרגיל דיווח: true = נכון, false = לא נכון, null = עוד לא ענו
@@ -54,6 +59,8 @@ export default function LessonScreen() {
   const [showTip, setShowTip] = useState(true);
   // unitFinished = השיעור הזה סגר את היחידה (מציגים על זה הודעה במסך הסיום)
   const [unitFinished, setUnitFinished] = useState(false);
+  // מבחן סוף יחידה: האם עברו (80% ומעלה)
+  const [testPassed, setTestPassed] = useState(false);
   // nextLevel = אם השיעור סגר את הרמה כולה, הרמה החדשה (למשל A2)
   const [nextLevel, setNextLevel] = useState<string | null>(null);
   // מתי התחיל השיעור, כדי לחשב כמה זמן למדו
@@ -127,7 +134,15 @@ export default function LessonScreen() {
       <Screen scroll={false} contentStyle={styles.finish}>
         <AppText style={styles.finishEmoji}>🎉</AppText>
         <AppText variant="title" color={colors.primary} style={styles.center}>
-          {isReview ? 'סיימת את החזרה!' : isPractice ? 'סיימת סבב תרגול!' : 'סיימת את השיעור!'}
+          {isTest
+            ? testPassed
+              ? '🏅 עברת את המבחן!'
+              : 'כמעט! צריך 80% כדי לעבור'
+            : isReview
+              ? 'סיימת את החזרה!'
+              : isPractice
+                ? 'סיימת סבב תרגול!'
+                : 'סיימת את השיעור!'}
         </AppText>
         <AppText variant="subtitle" style={styles.center}>
           {correctCount} מתוך {questionCount} תשובות נכונות
@@ -147,6 +162,18 @@ export default function LessonScreen() {
             </View>
           </View>
         ))}
+        {/* מבחן שהשלים רמה שלמה: מגיעה תעודה */}
+        {isTest && testPassed && testLevel && certificateStatus(learner, testLevel).earned && (
+          <Button
+            title={`🎓 לתעודת רמה ${testLevel}`}
+            onPress={() => navigation.navigate('Certificate', { level: testLevel })}
+          />
+        )}
+        {isTest && !testPassed && (
+          <AppText variant="caption" style={styles.center}>
+            אפשר לחזור על השיעורים ולנסות שוב. כל ניסיון מחזק את הזיכרון 💪
+          </AppText>
+        )}
         {unitFinished && (
           <AppText variant="subtitle" color={colors.primary} style={styles.center}>
             {nextLevel
@@ -175,7 +202,7 @@ export default function LessonScreen() {
           {!isSession && <Button title="לתרגל שוב" variant="secondary" onPress={restart} />}
         </View>
         {/* חגיגה! */}
-        <Confetti />
+        {(!isTest || testPassed) && <Confetti />}
       </Screen>
     );
   }
@@ -224,7 +251,12 @@ export default function LessonScreen() {
       learner.earnXp(bonus, perfect);
       playSound('finish');
     }
-    if (isSession && index + 1 === total) {
+    if (isTest && lesson && index + 1 === total) {
+      // מבחן: נחשב כעובר רק עם 80% ומעלה
+      const passed = correctCount / Math.max(questionCount, 1) >= TEST_PASS;
+      setTestPassed(passed);
+      if (passed) learner.lessonCompleted(lesson.id, Math.round((Date.now() - startedAt) / 1000));
+    } else if (isSession && index + 1 === total) {
       // סבב: רק מוסיפים את הזמן (אין שיעור לסמן כהושלם)
       learner.sessionCompleted(isReview ? 'review' : 'practice', Math.round((Date.now() - startedAt) / 1000));
     } else if (lesson && index + 1 === total) {

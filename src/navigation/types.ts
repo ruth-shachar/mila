@@ -20,6 +20,9 @@ export type RootStackParamList = {
   Lesson: { lessonId: string } | { review: true } | { practice: true } | { myWords: true };
   MyWords: undefined; // המילים שלי
   Talk: undefined; // בחירת שיחה עם AI
+  Pronunciation: undefined; // מעבדת הגייה
+  Stories: undefined; // ספריית סיפורים
+  Certificate: { level: Level }; // תעודת סיום רמה
   Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק

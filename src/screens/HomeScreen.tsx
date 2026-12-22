@@ -81,7 +81,8 @@ export default function HomeScreen() {
   const tiles = [
     { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: '#DBEAFE', onPress: () => navigation.navigate('Talk') },
     { emoji: '⚡', title: 'אתגר 60 שניות', detail: `השיא: ${learner.bestChallenge}`, color: '#FEF3C7', onPress: () => navigation.navigate('Challenge') },
-    { emoji: '🏋️', title: 'תרגול חופשי', detail: 'תמיד יש עוד', color: colors.primarySoft, onPress: openPractice },
+    { emoji: '🗣️', title: 'מעבדת הגייה', detail: 'th, v/w, ship/sheep', color: colors.primarySoft, onPress: () => navigation.navigate('Pronunciation') },
+    { emoji: '📖', title: 'סיפורים', detail: '12 סיפורים לפי רמה', color: '#DCFCE7', onPress: () => navigation.navigate('Stories') },
     { emoji: '📒', title: 'המילים שלי', detail: `${Object.keys(learner.myWords).length} מילים`, color: '#EDE9FE', onPress: () => navigation.navigate('MyWords') },
     { emoji: '📘', title: 'דקדוק', detail: `רמה ${learner.level}`, color: colors.accentSoft, onPress: () => navigation.navigate('Tabs', { screen: 'Grammar' }) },
   ];
