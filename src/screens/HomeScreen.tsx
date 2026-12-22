@@ -5,6 +5,7 @@ import AppText from '../components/AppText';
 import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import QuestsCard from '../components/QuestsCard';
+import HomeTour from '../components/HomeTour';
 import SpeakButton from '../components/SpeakButton';
 import { getUnit, units } from '../content';
 import { grammarFor } from '../content/grammar';
@@ -254,6 +255,8 @@ export default function HomeScreen() {
         {/* ---------- משימות היום ---------- */}
         <QuestsCard />
       </View>
+      {/* סיור היכרות: רק בפעם הראשונה */}
+      {!learner.tourDone && <HomeTour onDone={() => learner.setPreferences({ tourDone: true })} />}
     </ScrollView>
   );
 }

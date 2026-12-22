@@ -6,12 +6,17 @@ import OptionCard from '../components/OptionCard';
 import Screen from '../components/Screen';
 import { focusOptions, goalOptions, timeOptions } from '../content/preferences';
 import { useLearner } from '../state/LearnerContext';
+import TextField from '../components/TextField';
+import { levelInfo } from '../content/levels';
+import { LEVELS } from '../content/types';
+import { useState } from 'react';
 import { colors, spacing } from '../theme/theme';
 
 // עריכת ההעדפות מהשאלון: מטרה, מה לשפר, וכמה זמן ביום. כל שינוי נשמר מיד.
 export default function PreferencesScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
+  const [name, setName] = useState(learner.name);
 
   return (
     <Screen>
@@ -20,6 +25,37 @@ export default function PreferencesScreen() {
       </Pressable>
       <AppText variant="title" color={colors.primary}>ההעדפות שלי</AppText>
       <AppText variant="caption">התרגול החופשי מותאם לפי מה שבוחרים כאן.</AppText>
+
+      {/* שם */}
+      <View style={styles.nameRow}>
+        <View style={styles.flex}>
+          <TextField label="השם שלי" value={name} onChangeText={setName} placeholder="איך קוראים לך?" />
+        </View>
+        <Button
+          title={name.trim() === learner.name ? 'נשמר ✓' : 'שמירה'}
+          variant="secondary"
+          disabled={!name.trim() || name.trim() === learner.name}
+          onPress={() => learner.setPreferences({ name: name.trim() })}
+        />
+      </View>
+
+      {/* רמה: אפשר לשנות ישירות, בלי מבחן */}
+      <AppText variant="subtitle">הרמה שלי</AppText>
+      <AppText variant="caption">
+        אפשר לשנות בכל רגע. ההתקדמות שלך נשמרת, ורק השיעורים והתרגול מתאימים את עצמם לרמה החדשה.
+      </AppText>
+      <View style={styles.group}>
+        {LEVELS.map((l) => (
+          <OptionCard
+            key={l}
+            emoji={l === learner.level ? '📍' : '📶'}
+            label={`${l} · ${levelInfo[l].name}`}
+            hint={levelInfo[l].description}
+            selected={learner.level === l}
+            onPress={() => learner.setLevel(l)}
+          />
+        ))}
+      </View>
 
       <AppText variant="subtitle">למה את/ה לומד/ת אנגלית?</AppText>
       <View style={styles.group}>
@@ -67,4 +103,6 @@ export default function PreferencesScreen() {
 
 const styles = StyleSheet.create({
   group: { gap: spacing.sm, marginBottom: spacing.sm },
+  flex: { flex: 1 },
+  nameRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
 });

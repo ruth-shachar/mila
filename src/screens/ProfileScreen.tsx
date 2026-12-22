@@ -15,6 +15,7 @@ import { useLearner } from '../state/LearnerContext';
 import { achievements, isUnlocked } from '../services/achievements';
 import { certificateStatus } from '../services/certificates';
 import ActivityCalendar from '../components/ActivityCalendar';
+import WeekSummary from '../components/WeekSummary';
 import { LEVELS } from '../content/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -102,6 +103,9 @@ export default function ProfileScreen() {
             })}
           </View>
         </Card>
+
+        {/* סיכום השבוע */}
+        <WeekSummary data={learner} />
 
         {/* לוח שנה של ימי הלמידה + הקרח שמגן על הרצף */}
         <Card>

@@ -61,6 +61,8 @@ export default function LessonScreen() {
   const [unitFinished, setUnitFinished] = useState(false);
   // מבחן סוף יחידה: האם עברו (80% ומעלה)
   const [testPassed, setTestPassed] = useState(false);
+  // אישור יציאה באמצע שיעור
+  const [confirmExit, setConfirmExit] = useState(false);
   // nextLevel = אם השיעור סגר את הרמה כולה, הרמה החדשה (למשל A2)
   const [nextLevel, setNextLevel] = useState<string | null>(null);
   // מתי התחיל השיעור, כדי לחשב כמה זמן למדו
@@ -286,7 +288,8 @@ export default function LessonScreen() {
         <View style={styles.top}>
           <View style={styles.topRow}>
             <Pressable
-              onPress={() => navigation.goBack()}
+              // באמצע שיעור: שואלים קודם, כדי לא לאבד התקדמות בטעות
+              onPress={() => (index > 0 ? setConfirmExit(true) : navigation.goBack())}
               accessibilityRole="button"
               accessibilityLabel="יציאה מהשיעור"
               hitSlop={12}
@@ -302,6 +305,21 @@ export default function LessonScreen() {
             {combo >= 3 ? ` · 🔥 ${combo} ברצף` : ''}
           </AppText>
         </View>
+
+        {confirmExit && (
+          <View style={styles.exitBox}>
+            <AppText variant="subtitle">לצאת מהשיעור?</AppText>
+            <AppText variant="caption" color={colors.text}>ההתקדמות בשיעור הזה לא תישמר.</AppText>
+            <View style={styles.exitButtons}>
+              <View style={styles.flex}>
+                <Button title="להישאר" onPress={() => setConfirmExit(false)} />
+              </View>
+              <View style={styles.flex}>
+                <Button title="לצאת" variant="secondary" onPress={() => navigation.goBack()} />
+              </View>
+            </View>
+          </View>
+        )}
 
         {/* התרגיל עצמו. key = מזהה התרגיל, כדי שכל תרגיל חדש יתחיל נקי */}
         <ExerciseView
@@ -357,6 +375,8 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   bar: { flex: 1 },
   flex: { flex: 1 },
+  exitBox: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.accentSoft },
+  exitButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
   feedbackTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   xpBadge: {
     alignSelf: 'center',

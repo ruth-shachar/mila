@@ -31,6 +31,17 @@ export function thisWeekKeys(): string[] {
   });
 }
 
+// 7 התאריכים של השבוע שעבר, מיום ראשון עד שבת
+export function lastWeekKeys(): string[] {
+  const sunday = new Date();
+  sunday.setDate(sunday.getDate() - sunday.getDay() - 7);
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(sunday);
+    d.setDate(sunday.getDate() + i);
+    return toKey(d);
+  });
+}
+
 // התאריך בעוד n ימים (n=0 הוא היום)
 export function addDaysKey(n: number): string {
   const d = new Date();

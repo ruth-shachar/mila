@@ -46,6 +46,7 @@ export type LearnerData = {
   streakFreezes: number; // "קרח": הגנות על הרצף ביום שמפספסים (עד 2)
   frozenDates: string[]; // ימים שהרצף ניצל בהם בזכות קרח (ללוח השנה)
   gameBests: Record<string, number>; // שיאים במשחקים
+  tourDone: boolean; // ראו את סיור ההיכרות במסך הבית
   soundOn: boolean; // צלילי משוב
   bestChallenge: number; // השיא באתגר 60 השניות
   myWords: Record<string, MyWord>; // "המילים שלי", לפי המילה באנגלית (באותיות קטנות)
@@ -74,6 +75,7 @@ export const newLearner: LearnerData = {
   streakFreezes: 0,
   frozenDates: [],
   gameBests: {},
+  tourDone: false,
   soundOn: true,
   bestChallenge: 0,
   myWords: {},

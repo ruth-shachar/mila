@@ -35,7 +35,14 @@ type Learner = LearnerData & {
   finishOnboarding: (profile: OnboardingProfile, level: Level) => void;
   // שינוי רמה (למשל אחרי מבחן מיון חוזר): גם יחידת הסיפור מתעדכנת
   setLevel: (level: Level) => void;
-  setPreferences: (prefs: { goal?: Goal | null; focus?: Focus | null; dailyGoal?: number; soundOn?: boolean }) => void;
+  setPreferences: (prefs: {
+    goal?: Goal | null;
+    focus?: Focus | null;
+    dailyGoal?: number;
+    soundOn?: boolean;
+    name?: string;
+    tourDone?: boolean;
+  }) => void;
   // fromReview = התרגיל נבדק בסבב חזרה (ולא בשיעור)
   exerciseChecked: (exercise: Exercise, correct: boolean, fromReview: boolean) => void;
   // המילים שלי: הוספה, מחיקה, ותוצאה על מילה (טעות = מילה קשה)

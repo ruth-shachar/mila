@@ -1,6 +1,7 @@
 import { units } from '../content';
 import { bankTopics } from '../content/bank';
 import { allGrammar } from '../content/grammar';
+import { glossary } from '../content/glossary';
 
 // מילון קטן לתרגום בלחיצה: מילה באנגלית ← תרגום לעברית (ותמונה, אם יש).
 // נבנה מבנק המילים, מהמילים של השיעורים, ומרשימה של מילים נפוצות (מילות יחס, כינויים, פעלים בסיסיים).
@@ -68,6 +69,7 @@ for (const lesson of [...units.flatMap((u) => u.lessons), ...allGrammar]) {
   }
 }
 for (const [en, he] of CORE) add(en, he);
+for (const [en, he] of glossary) add(en, he);
 
 // מנקה מילה מסימני פיסוק: "Sam's," → "sam's"
 export function cleanWord(word: string): string {
