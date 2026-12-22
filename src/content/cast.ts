@@ -17,6 +17,7 @@ export const cast: Record<string, CastMember> = {
   Seller: { emoji: '🧑‍🍳', pitch: 0.95, name: 'מוכר/ת' },
   Teacher: { emoji: '🧑‍🏫', pitch: 0.95, name: 'המורה' },
   Lily: { emoji: '👱‍♀️', pitch: 1.35, name: 'לילי (חברה מבית הספר)' },
+  Stranger: { emoji: '🧑‍🦳', pitch: 0.9, name: 'עובר אורח' },
   'Mr Evans': { emoji: '👨‍🍳', pitch: 0.7, name: 'מר אוונס (האופה)' },
 };
 

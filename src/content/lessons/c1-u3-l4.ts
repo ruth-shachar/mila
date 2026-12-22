@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 3 · שיעור 4: אחרי הנאום
+// בסיפור: אחרי הטקס כולם ניגשים לנועה. שיחת חולין, מחמאות, ותגובה בענווה בריטית.
+export const lesson: LessonContent = {
+  id: 'c1-u3-l4',
+  title: 'אחרי הנאום',
+  subtitle: "It went well, didn't it? · מקבלים מחמאות",
+  tip: {
+    title: 'שאלות קצרות בסוף משפט (question tags)',
+    points: [
+      { text: 'משפט חיובי מקבל בסוף שאלה שלילית, ומשפט שלילי מקבל שאלה חיובית:', example: "It went well, didn't it? · You weren't nervous, were you?" },
+      { text: 'משתמשים באותו פועל עזר שיש במשפט, או ב-do/does/did:', example: "She's brilliant, isn't she? · You practised, didn't you?" },
+      { text: 'כשהקול יורד בסוף, מצפים להסכמה. כשהקול עולה, זו שאלה אמיתית.', example: "It was lovely, wasn't it? ↘" },
+      { text: 'מקבלים מחמאה בענווה, בסגנון בריטי:', example: "That's very kind of you. · Oh, it was nothing really." },
+    ],
+    examples: [
+      { en: "That was amazing, wasn't it?", he: 'זה היה מדהים, נכון?' },
+      { en: "You didn't see my hands shaking, did you?", he: 'לא ראית שהידיים שלי רעדו, נכון?' },
+      { en: "That's very kind of you to say.", he: 'נחמד מאוד מצדך לומר את זה.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u3-l4-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'After the speech',
+      place: '🎉',
+      props: ['🥂', '🍰', '📚'],
+      lines: [
+        { speaker: 'Martin', text: "Well, that went rather well, didn't it?", translation: 'נו, זה הלך די טוב, לא?', show: '🙂' },
+        { speaker: 'Noa', text: "You didn't see my hands shaking, did you?", translation: 'לא ראית שהידיים שלי רעדו, נכון?', show: '🤲' },
+        { speaker: 'Martin', text: 'Not at all. It was the best speech I’ve heard in years.', translation: 'בכלל לא. זה היה הנאום הכי טוב ששמעתי מזה שנים.', show: '🏅' },
+        { speaker: 'Noa', text: "That's very kind of you. It was nothing really.", translation: 'נחמד מאוד מצדך. זה לא היה כלום, באמת.', show: '😊' },
+        { speaker: 'Sam', text: "Nothing? You mentioned Leo, didn't you? He's famous now!", translation: 'כלום? הזכרת את ליאו, לא? הוא מפורסם עכשיו!', show: '🐱⭐' },
+      ],
+      questions: [
+        { question: 'מה מרטין חושב על הנאום?', options: ['הנאום הכי טוב ששמע מזה שנים', 'שהוא היה ארוך מדי', 'שהוא היה משעמם'], correctIndex: 0 },
+        { question: 'איך נועה מגיבה למחמאה?', options: ['בגאווה', 'בענווה', 'בכעס'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u3-l4-e2',
+      prompt: 'התאימו כל ביטוי לתרגום שלו',
+      pairs: [
+        { en: 'rather', he: 'די, למדי' },
+        { en: 'shaking', he: 'רועד' },
+        { en: 'kind of you', he: 'נחמד מצדך' },
+        { en: 'mention', he: 'להזכיר' },
+        { en: 'famous', he: 'מפורסם' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l4-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "It went well, ___ it?",
+      translation: 'זה הלך טוב, נכון?',
+      options: ["didn't", "wasn't", "doesn't"],
+      correctIndex: 0,
+      explanation: 'went הוא עבר פשוט, אז השאלה בסוף היא didn’t.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l4-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "You weren't nervous, ___ you?",
+      translation: 'לא היית לחוצה, נכון?',
+      options: ['were', "weren't", 'did'],
+      correctIndex: 0,
+      explanation: 'משפט שלילי מקבל שאלה חיובית: were you.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l4-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "She's brilliant, ___ she?",
+      translation: 'היא מבריקה, נכון?',
+      options: ["isn't", "doesn't", "wasn't"],
+      correctIndex: 0,
+      explanation: "She's = She is, אז isn’t she.",
+    },
+    {
+      type: 'choice',
+      id: 'c1-u3-l4-e6',
+      prompt: 'מישהו אומר לכם: "What a wonderful speech!" מה עונים בסגנון בריטי?',
+      word: 'מקבלים מחמאה',
+      options: ["That's very kind of you.", 'Yes, I know. I am the best.', 'No, it was terrible.', 'Speech? What speech?'],
+      correctIndex: 0,
+    },
+    {
+      type: 'write',
+      id: 'c1-u3-l4-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'זה היה מדהים, נכון?',
+      answers: ["That was amazing, wasn't it?", "It was amazing, wasn't it?"],
+      hint: "בסוף: wasn't it?",
+    },
+    {
+      type: 'listen',
+      id: 'c1-u3-l4-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "You didn't see my hands shaking, did you?",
+      options: ["You didn't see my hands shaking, did you?", 'You saw my hands shaking, right?', "Didn't you see my hand?"],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u3-l4-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "That's very kind of you to say.",
+      translation: 'נחמד מאוד מצדך לומר את זה.',
+    },
+  ],
+};

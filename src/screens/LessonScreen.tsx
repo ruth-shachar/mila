@@ -18,9 +18,12 @@ import { buildWeakPractice } from '../services/weakness';
 import Confetti from '../components/Confetti';
 import { isTestId, TEST_PASS, testIdFor } from '../content/tests';
 import { certificateStatus } from '../services/certificates';
-import { getAnswerText, getExplanation, getQuestionText, isTeaching } from '../content/types';
+import { getAnswerText, getExplanation, getQuestionText, isTeaching, type Exercise } from '../content/types';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
+
+// סוגי תרגילים שחוזרים בסוף השיעור אחרי טעות (סרטון, סיפור, שיחה ודיבור ארוכים מדי לחזרה)
+const REPEATABLE: Exercise['type'][] = ['choice', 'fill', 'order', 'listen', 'match', 'picture', 'write'];
 
 // מסך השיעור: עוברים על התרגילים אחד אחרי השני, ובסוף מסך סיום.
 export default function LessonScreen() {
@@ -76,6 +79,10 @@ export default function LessonScreen() {
   const [retrying, setRetrying] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [retryResult, setRetryResult] = useState<boolean | null>(null);
+  // תיקון טעויות: תרגילים שטעו בהם חוזרים פעם אחת בסוף השיעור
+  const [repeats, setRepeats] = useState<Exercise[]>([]);
+  // צפייה בשלב קודם (רק לקריאה, בלי לשנות תשובות). null = לא צופים
+  const [viewIndex, setViewIndex] = useState<number | null>(null);
   const [earned, setEarned] = useState(0);
   const [lastGain, setLastGain] = useState(0);
   // reaction = המשפט במשוב (נבחר באקראי בזמן הבדיקה)
@@ -115,13 +122,17 @@ export default function LessonScreen() {
     );
   }
 
-  const total = lesson.exercises.length; // כל השלבים (שאלות וכרטיסי לימוד)
+  // כל השלבים (שאלות וכרטיסי לימוד), ובסוף התרגילים לתיקון טעויות
+  const steps = [...lesson.exercises, ...repeats];
+  const total = steps.length;
   // רק השאלות נספרות בציון (כרטיסי לימוד הם בלי תשובה)
   const questionCount = lesson.exercises.filter((e) => !isTeaching(e)).length;
   const finished = index >= total;
 
   // מתחילים את השיעור מההתחלה
   function restart() {
+    setRepeats([]);
+    setViewIndex(null);
     setRetrying(false);
     setRetryResult(null);
     setIndex(0);
@@ -238,7 +249,10 @@ export default function LessonScreen() {
   }
 
   // ---------- תרגיל ----------
-  const exercise = lesson.exercises[index];
+  const exercise = steps[index];
+  // האם זה תרגיל שחוזר לתיקון טעות (לא נספר בציון)
+  const isRepeat = index >= lesson.exercises.length;
+  const viewed = viewIndex !== null ? steps[viewIndex] : undefined;
   // כרטיס לימוד: אין בדיקה, רק "המשך"
   const teaching = isTeaching(exercise);
   const isCorrect = answer === true;
@@ -248,7 +262,11 @@ export default function LessonScreen() {
 
   function check() {
     setChecked(true);
-    if (isCorrect) setCorrectCount(correctCount + 1);
+    if (isCorrect && !isRepeat) setCorrectCount(correctCount + 1);
+    // טעות: התרגיל יחזור פעם אחת בסוף השיעור (לא במבחנים)
+    if (!isCorrect && !isRepeat && !isTest && REPEATABLE.includes(exercise.type)) {
+      setRepeats([...repeats, { ...exercise, id: `${exercise.id}-again` }]);
+    }
     // נקודות: על תשובה נכונה, ובונוס מהשלישית ברצף
     const streak = isCorrect ? combo + 1 : 0;
     const gain = isCorrect ? XP.correct + (streak >= 3 ? XP.comboBonus : 0) : XP.tried;
@@ -259,7 +277,8 @@ export default function LessonScreen() {
     learner.earnXp(gain);
     playSound(isCorrect ? 'correct' : 'wrong');
     // נספר ליעד היומי ולרצף, ומעדכן את כרטיס החזרה של התרגיל
-    learner.exerciseChecked(exercise, isCorrect, isReview);
+    // תרגיל חוזר לא משנה את החזרה החכמה ואת הסטטיסטיקה (נספר רק הניסיון הראשון)
+    if (!isRepeat) learner.exerciseChecked(exercise, isCorrect, isReview);
   }
 
   // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
@@ -298,6 +317,7 @@ export default function LessonScreen() {
     setChecked(false);
     setRetrying(false);
     setRetryResult(null);
+    setViewIndex(null);
   }
 
   // מתחילים ניסיון כתיבה נוסף (שדה ריק)
@@ -342,7 +362,20 @@ export default function LessonScreen() {
     </>
   );
 
-  const footer = retrying ? retryFooter : (
+  // בזמן צפייה בשלב קודם: מעבר אחורה, או חזרה לתרגיל הנוכחי
+  const viewFooter = (
+    <>
+      {viewIndex !== null && viewIndex > 0 && (
+        <Button title="→ לשלב הקודם" variant="secondary" onPress={() => setViewIndex(viewIndex - 1)} />
+      )}
+      {viewIndex !== null && viewIndex + 1 < index && (
+        <Button title="לשלב הבא" variant="secondary" onPress={() => setViewIndex(viewIndex + 1)} />
+      )}
+      <Button title="חזרה לתרגיל הנוכחי ←" onPress={() => setViewIndex(null)} />
+    </>
+  );
+
+  const footer = viewed ? viewFooter : retrying ? retryFooter : (
     <>
       {checked && (
         <View style={styles.feedback}>
@@ -385,7 +418,9 @@ export default function LessonScreen() {
     <Screen
       footer={footer}
       footerStyle={
-        retrying
+        viewed
+          ? undefined
+          : retrying
           ? retryResult === null ? undefined : retryResult ? styles.footerCorrect : styles.footerWrong
           : checked ? (isCorrect ? styles.footerCorrect : styles.footerWrong) : undefined
       }
@@ -405,10 +440,23 @@ export default function LessonScreen() {
             <View style={styles.bar}>
               <ProgressBar progress={progress} />
             </View>
+            {/* חזרה לצפייה בשלב הקודם (רק לקריאה) */}
+            {index > 0 && !viewed && (
+              <Pressable
+                onPress={() => setViewIndex(index - 1)}
+                accessibilityRole="button"
+                accessibilityLabel="לצפות בשלב הקודם"
+                hitSlop={8}
+                style={({ pressed }) => [styles.backChip, pressed && styles.pressedChip]}
+              >
+                <AppText variant="caption" color={colors.primary}>→ הקודם</AppText>
+              </Pressable>
+            )}
           </View>
           <AppText variant="caption">
-            {lesson.title} · שלב {index + 1} מתוך {total}
-            {combo >= 3 ? ` · 🔥 ${combo} ברצף` : ''}
+            {viewed
+              ? `👀 מצב צפייה · שלב ${(viewIndex ?? 0) + 1} (אי אפשר לשנות תשובות)`
+              : `${lesson.title} · שלב ${index + 1} מתוך ${total}${combo >= 3 ? ` · 🔥 ${combo} ברצף` : ''}`}
           </AppText>
         </View>
 
@@ -428,12 +476,37 @@ export default function LessonScreen() {
         )}
 
         {/* התרגיל עצמו. key = מזהה התרגיל, כדי שכל תרגיל חדש יתחיל נקי */}
-        <ExerciseView
-          key={`${exercise.id}-${retrying ? retryCount : 0}`}
-          exercise={exercise}
-          checked={retrying ? retryResult !== null : checked}
-          onAnswerChange={setAnswer}
-        />
+        {/* צפייה בשלב קודם: כרטיס לימוד מוצג כמו שהוא, ושאלה מוצגת עם התשובה הנכונה */}
+        {viewed &&
+          (isTeaching(viewed) ? (
+            <ExerciseView key={`view-${viewed.id}`} exercise={viewed} checked onAnswerChange={() => {}} />
+          ) : (
+            <View style={styles.viewCard}>
+              <AppText variant="caption">{'prompt' in viewed ? viewed.prompt : ''}</AppText>
+              {getQuestionText(viewed) !== getAnswerText(viewed) && (
+                <AppText variant="subtitle">{getQuestionText(viewed)}</AppText>
+              )}
+              <AppText color={colors.text}>✅ התשובה הנכונה:</AppText>
+              <AppText variant="subtitle" color={colors.primary}>{getAnswerText(viewed)}</AppText>
+              {getExplanation(viewed) && <AppText variant="caption" color={colors.text}>💡 {getExplanation(viewed)}</AppText>}
+            </View>
+          ))}
+
+        {/* התרגיל הנוכחי נשאר "חי" גם בזמן צפייה (רק מוסתר), כדי שלא תאבד התשובה */}
+        <View style={viewed ? styles.hidden : styles.current}>
+          {isRepeat && (
+            <View style={styles.repeatBanner}>
+              <AppText variant="subtitle">🔁 תיקון טעויות</AppText>
+              <AppText variant="caption" color={colors.text}>עוד ניסיון לתרגיל שטעיתם בו קודם. הפעם זה לא משנה את הציון, רק עוזר לזכור.</AppText>
+            </View>
+          )}
+          <ExerciseView
+            key={`${exercise.id}-${retrying ? retryCount : 0}`}
+            exercise={exercise}
+            checked={retrying ? retryResult !== null : checked}
+            onAnswerChange={setAnswer}
+          />
+        </View>
 
       </Screen>
   );
@@ -441,6 +514,12 @@ export default function LessonScreen() {
 
 const styles = StyleSheet.create({
   top: { gap: spacing.xs },
+  backChip: { paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
+  pressedChip: { opacity: 0.7 },
+  viewCard: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface },
+  current: { gap: spacing.lg },
+  hidden: { display: 'none' },
+  repeatBanner: { gap: 2, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.yellowSoft },
   feedback: { gap: spacing.xs },
   feedbackEmoji: { fontSize: 24, lineHeight: 32 },
   // הפס התחתון נצבע לפי התשובה

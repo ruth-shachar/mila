@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 3 · שיעור 3: הנאום
+// בסיפור: נועה עולה לבמה ונואמת מול כל השכונה.
+export const lesson: LessonContent = {
+  id: 'c1-u3-l3',
+  title: 'הנאום',
+  subtitle: 'It is an honour to… · Without…, none of this…',
+  tip: {
+    title: 'פתיחות, תודות וסיומים רשמיים',
+    points: [
+      { text: 'פתיחה רשמית:', example: 'It is an honour to stand here today.' },
+      { text: 'תודה רשמית: I would like to thank ואז שם, for, ופועל עם ing:', example: 'I would like to thank Mr Evans for opening his door to me.' },
+      { text: 'המבנה without + שם עצם מחליף תנאי שלם, ונשמע מרשים:', example: 'Without you, none of this would have been possible.' },
+      { text: 'סיום שמחזיר את הקהל להתחלה:', example: 'So, what is a street without a library? Not our street.' },
+    ],
+    examples: [
+      { en: 'It is a privilege to be here.', he: 'זו זכות להיות כאן.' },
+      { en: 'I am deeply grateful to all of you.', he: 'אני אסירת תודה עמוקה לכולכם.' },
+      { en: 'Without your help, we would have failed.', he: 'בלי העזרה שלכם, היינו נכשלים.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u3-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The speech',
+      place: '🎤',
+      props: ['📚', '👏', '🎉'],
+      lines: [
+        { speaker: 'Noa', text: 'It is an honour to stand here today. What is a street without a library?', translation: 'זה כבוד לעמוד כאן היום. מה זה רחוב בלי ספרייה?', show: '🎤' },
+        { speaker: 'Noa', text: 'This library gave us knowledge, friendship and hope.', translation: 'הספרייה הזאת נתנה לנו ידע, חברות ותקווה.', show: '📚🤝🌅' },
+        { speaker: 'Noa', text: 'I would like to thank Mr Evans for refusing to give up, and Grandma Ruth for feeding us all.', translation: 'אני רוצה להודות למר אוונס שסירב לוותר, ולסבתא רות שהאכילה את כולנו.', show: '🙏' },
+        { speaker: 'Noa', text: 'Without you, none of this would have been possible.', translation: 'בלעדיכם, שום דבר מזה לא היה אפשרי.', show: '❤️' },
+        { speaker: 'Mr Evans', text: 'Bravo! Bravo!', translation: 'בראבו! בראבו!', show: '👏👏' },
+      ],
+      questions: [
+        { question: 'למי נועה מודה על כך שהאכילה את כולם?', options: ['לקייט', 'לסבתא רות', 'למרטין'], correctIndex: 1 },
+        { question: 'בזכות מה נועה מודה למר אוונס?', options: ['שהוא לא ויתר', 'שהוא כתב את הנאום', 'שהוא קנה את הספרייה'], correctIndex: 0 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u3-l3-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'honour', he: 'כבוד' },
+        { en: 'privilege', he: 'זכות' },
+        { en: 'grateful', he: 'אסיר/ת תודה' },
+        { en: 'refuse', he: 'לסרב' },
+        { en: 'possible', he: 'אפשרי' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'It is an ___ to stand here today.',
+      translation: 'זה כבוד לעמוד כאן היום.',
+      options: ['honour', 'honest', 'happy'],
+      correctIndex: 0,
+      explanation: 'פתיחה רשמית: It is an honour to.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I would like to thank Martin for ___ me.',
+      translation: 'אני רוצה להודות למרטין שהאמין בי.',
+      options: ['believe in', 'believing in', 'to believe in'],
+      correctIndex: 1,
+      explanation: 'אחרי thank someone for בא ing.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l3-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Without your help, we ___ failed.',
+      translation: 'בלי העזרה שלכם, היינו נכשלים.',
+      options: ['would have', 'will have', 'had'],
+      correctIndex: 0,
+      explanation: 'without מחליף תנאי בעבר, ולכן would have.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u3-l3-e6',
+      prompt: 'איזה משפט מתאים לנאום רשמי?',
+      word: 'תודה לכולכם',
+      options: ['Thanks, guys!', 'I am deeply grateful to all of you.', 'Cheers, everyone!', 'Ta very much!'],
+      correctIndex: 1,
+    },
+    {
+      type: 'write',
+      id: 'c1-u3-l3-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'בלעדיכם, שום דבר מזה לא היה אפשרי.',
+      answers: ['Without you, none of this would have been possible.', 'Without you, none of this would’ve been possible.'],
+      hint: 'Without you, none of this…',
+    },
+    {
+      type: 'listen',
+      id: 'c1-u3-l3-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'It is an honour to stand here today.',
+      options: ['It is an honour to stand here today.', 'It is an honour to be here tonight.', 'It was an honour to stand here today.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u3-l3-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Without you, none of this would have been possible.',
+      translation: 'בלעדיכם, שום דבר מזה לא היה אפשרי.',
+    },
+  ],
+};

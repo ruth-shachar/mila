@@ -1,0 +1,115 @@
+import type { LessonContent } from '../types';
+
+// A1 · יחידה 4 · שיעור 4: מה השעה?
+// בסיפור: הם צריכים לפגוש את סבתא רות ליד ביג בן בחמש. האם יגיעו בזמן?
+export const lesson: LessonContent = {
+  id: 'a1-u4-l4',
+  title: 'מה השעה?',
+  subtitle: "It's half past three · at five o'clock",
+  tip: {
+    title: 'אומרים את השעה',
+    points: [
+      { text: 'שעה עגולה:', example: "It's five o'clock." },
+      { text: 'וחצי:', example: "It's half past three. (3:30)" },
+      { text: 'ורבע, ורבע ל־:', example: 'quarter past four (4:15) · quarter to five (4:45)' },
+      { text: 'כשאומרים מתי משהו קורה, מוסיפים at:', example: "We meet at five o'clock." },
+    ],
+    examples: [
+      { en: 'What time is it?', he: 'מה השעה?' },
+      { en: "It's half past four.", he: 'ארבע וחצי.' },
+      { en: "We're late!", he: 'אנחנו מאחרים!' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'a1-u4-l4-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Big Ben',
+      place: '🕰️',
+      props: ['🏰', '🌉', '🚕'],
+      lines: [
+        { speaker: 'Noa', text: 'Sam, what time is it?', translation: 'סאם, מה השעה?', show: '⌚' },
+        { speaker: 'Sam', text: "It's quarter to five.", translation: 'רבע לחמש.', show: '🕓' },
+        { speaker: 'Noa', text: "Oh no! We meet Grandma Ruth at five o'clock at Big Ben!", translation: 'אוי לא! אנחנו פוגשים את סבתא רות בחמש ליד ביג בן!', show: '😱' },
+        { speaker: 'Sam', text: 'Run!', translation: 'רוצי!', show: '🏃🏃' },
+        { speaker: 'Grandma Ruth', text: "Five o'clock. You're right on time, my dears!", translation: 'חמש. הגעתם בדיוק בזמן, יקיריי!', show: '🕔👵' },
+      ],
+      questions: [
+        { question: 'מה השעה כשנועה שואלת?', options: ['חמש', 'רבע לחמש', 'חמש וחצי'], correctIndex: 1 },
+        { question: 'איפה הם פוגשים את סבתא רות?', options: ['ליד ביג בן', 'במוזיאון', 'בתחנה'], correctIndex: 0 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'a1-u4-l4-e2',
+      prompt: 'התאימו כל שעה לתרגום שלה',
+      pairs: [
+        { en: "five o'clock", he: 'חמש בדיוק' },
+        { en: 'half past three', he: 'שלוש וחצי' },
+        { en: 'quarter past four', he: 'ארבע ורבע' },
+        { en: 'quarter to five', he: 'רבע לחמש' },
+        { en: 'late', he: 'מאוחר, מאחר' },
+      ],
+    },
+    {
+      type: 'picture',
+      id: 'a1-u4-l4-e3',
+      prompt: 'מה השעה?',
+      emoji: '🕞',
+      options: ['half past three', 'quarter past three', 'three o’clock'],
+      correctIndex: 0,
+    },
+    {
+      type: 'fill',
+      id: 'a1-u4-l4-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "It's half ___ two.",
+      translation: 'שתיים וחצי.',
+      options: ['to', 'past', 'at'],
+      correctIndex: 1,
+      explanation: 'וחצי = half past.',
+    },
+    {
+      type: 'fill',
+      id: 'a1-u4-l4-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "We meet ___ six o'clock.",
+      translation: 'אנחנו נפגשים בשש.',
+      options: ['in', 'on', 'at'],
+      correctIndex: 2,
+      explanation: 'עם שעה אומרים at.',
+    },
+    {
+      type: 'order',
+      id: 'a1-u4-l4-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'מה השעה?',
+      answer: ['What', 'time', 'is', 'it?'],
+      extras: ['clock'],
+    },
+    {
+      type: 'write',
+      id: 'a1-u4-l4-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'זה רבע לחמש.',
+      answers: ["It's quarter to five.", 'It is quarter to five.', "It's a quarter to five.", 'It is a quarter to five.'],
+      hint: 'רבע ל־ = quarter to',
+    },
+    {
+      type: 'listen',
+      id: 'a1-u4-l4-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "It's quarter past four.",
+      options: ["It's quarter past four.", "It's quarter to four.", "It's half past four."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'a1-u4-l4-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "We meet at five o'clock.",
+      translation: 'אנחנו נפגשים בחמש.',
+    },
+  ],
+};

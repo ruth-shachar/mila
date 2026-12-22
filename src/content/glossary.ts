@@ -90,4 +90,8 @@ export const glossary: [string, string][] = [
   ['herald', 'מבשר (שם של עיתון)'], ['offering', 'מציע'], ["you've", 'את/ה... (you have)'], ['paper', 'נייר, עיתון'], ['won', 'ניצח/ה'],
   ['questions', 'שאלות'], ['interns', 'מתמחים'], ['email', 'מייל'], ['remember', 'לזכור'], ['smiling', 'מחייך/ת'],
   ['busy', 'עסוק'], ["we'd", 'אנחנו... (we would)'], ['thought', 'חשב/ה, מחשבה'], ['forward', 'קדימה (look forward to = לצפות ל־)'],
+  ['twelve', 'שתים עשרה'], ['twenty-five', 'עשרים וחמש'], ['sit', 'לשבת'], ['quarter', 'רבע'], ['ben', 'בן (Big Ben = הפעמון הגדול)'],
+  ['written', 'נכתב (צורה 3 של write)'], ['knowledge', 'ידע'], ['friendship', 'חברות'], ['question', 'שאלה'], ['ignore', 'להתעלם'],
+  ['butterflies', 'פרפרים'], ['earth', 'כדור הארץ (on earth = לעזאזל, בכלל)'], ['care', 'אכפת, לדאוג'], ['born', 'נולד/ה'], ['stand', 'לעמוד'],
+  ['evans', 'אוונס (שם משפחה)'], ['feeding', 'מאכיל/ה'], ['none', 'אף אחד, שום דבר'], ['bravo', 'בראבו'],
 ];

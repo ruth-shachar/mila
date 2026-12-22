@@ -1,0 +1,115 @@
+import type { LessonContent } from '../types';
+
+// A1 · יחידה 4 · שיעור 1: איפה זה?
+// בסיפור: נועה וסאם נוסעים בפעם הראשונה למרכז לונדון, עם מפה.
+export const lesson: LessonContent = {
+  id: 'a1-u4-l1',
+  title: 'איפה זה?',
+  subtitle: 'next to · opposite · between',
+  tip: {
+    title: 'מילים שאומרות איפה משהו נמצא',
+    points: [
+      { text: 'ליד:', example: 'The café is next to the bank.' },
+      { text: 'מול (בצד השני של הרחוב):', example: 'The shop is opposite the park.' },
+      { text: 'בין שני דברים:', example: 'The museum is between the bank and the station.' },
+      { text: 'בפינה:', example: 'The bus stop is on the corner.' },
+    ],
+    examples: [
+      { en: 'Where is the station?', he: 'איפה התחנה?' },
+      { en: "It's next to the park.", he: 'היא ליד הפארק.' },
+      { en: 'Is there a café near here?', he: 'יש פה בית קפה קרוב?' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'a1-u4-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Where is it?',
+      place: '🏙️',
+      props: ['🗺️', '🚌', '🏦'],
+      lines: [
+        { speaker: 'Noa', text: 'Sam, where is the museum?', translation: 'סאם, איפה המוזיאון?', show: '🏛️' },
+        { speaker: 'Sam', text: "It's next to the big park.", translation: 'הוא ליד הפארק הגדול.', show: '🌳' },
+        { speaker: 'Noa', text: 'And where is the ice cream shop?', translation: 'ואיפה חנות הגלידה?', show: '🍦' },
+        { speaker: 'Sam', text: "It's opposite the museum. Ice cream first!", translation: 'היא מול המוזיאון. קודם גלידה!', show: '😋' },
+        { speaker: 'Noa', text: 'Ha ha! OK, ice cream first.', translation: 'חה חה! אוקיי, קודם גלידה.', show: '🍦🍦' },
+      ],
+      questions: [
+        { question: 'איפה המוזיאון?', options: ['ליד הפארק', 'מול התחנה', 'בפינה'], correctIndex: 0 },
+        { question: 'מה הם עושים קודם?', options: ['הולכים למוזיאון', 'אוכלים גלידה', 'נוסעים באוטובוס'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'a1-u4-l1-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'next to', he: 'ליד' },
+        { en: 'opposite', he: 'מול' },
+        { en: 'between', he: 'בין' },
+        { en: 'museum', he: 'מוזיאון' },
+        { en: 'station', he: 'תחנה' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'a1-u4-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The café is ___ to the bank.',
+      translation: 'בית הקפה ליד הבנק.',
+      options: ['next', 'near', 'opposite'],
+      correctIndex: 0,
+      explanation: 'ליד = next to.',
+    },
+    {
+      type: 'fill',
+      id: 'a1-u4-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The shop is ___ the bank and the park.',
+      translation: 'החנות בין הבנק לפארק.',
+      options: ['opposite', 'between', 'next'],
+      correctIndex: 1,
+      explanation: 'בין שני דברים = between.',
+    },
+    {
+      type: 'picture',
+      id: 'a1-u4-l1-e5',
+      prompt: 'מה רואים בתמונה?',
+      emoji: '🏛️',
+      options: ['station', 'museum', 'shop'],
+      correctIndex: 1,
+    },
+    {
+      type: 'order',
+      id: 'a1-u4-l1-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'איפה התחנה?',
+      answer: ['Where', 'is', 'the', 'station?'],
+      extras: ['are'],
+    },
+    {
+      type: 'write',
+      id: 'a1-u4-l1-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'הבנק מול הפארק.',
+      answers: ['The bank is opposite the park.'],
+      hint: 'מול = opposite',
+    },
+    {
+      type: 'listen',
+      id: 'a1-u4-l1-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "It's next to the big park.",
+      options: ["It's next to the big park.", "It's opposite the park.", "It's in the big park."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'a1-u4-l1-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Where is the museum?',
+      translation: 'איפה המוזיאון?',
+    },
+  ],
+};

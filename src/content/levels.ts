@@ -9,7 +9,7 @@ export const levelInfo: Record<Level, LevelInfo> = {
     description: 'מתחילים מההתחלה: ברכות, היכרות, מספרים וצבעים.',
     next: 'A2',
     story: 'נועה מגיעה ללונדון ופוגשת את סאם, סבתא רות וליאו',
-    upcoming: ['יום בעיר הגדולה', 'אוכל בריטי'],
+    upcoming: ['אוכל בריטי'],
   },
   A2: {
     name: 'בסיסי',
@@ -37,6 +37,6 @@ export const levelInfo: Record<Level, LevelInfo> = {
     description: 'אנגלית עשירה ומדויקת: ניואנסים, ניסוחים רשמיים, ביטויים וכתיבה ברמה גבוהה.',
     next: 'C2',
     story: 'נועה עובדת בעיתון בלונדון וכותבת כתבה ראשונה',
-    upcoming: ['נאום'],
+    upcoming: ['הספר הראשון'],
   },
 };

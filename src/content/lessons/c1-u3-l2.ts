@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 3 · שיעור 2: פרפרים בבטן
+// בסיפור: שעה לפני הטקס. נועה לחוצה, וסבתא רות וסאם מעודדים אותה.
+export const lesson: LessonContent = {
+  id: 'c1-u3-l2',
+  title: 'פרפרים בבטן',
+  subtitle: 'I do believe · What on earth…? · ביטויים של התרגשות',
+  tip: {
+    title: 'מדגישים רגש: do, ever, on earth',
+    points: [
+      { text: 'אפשר להוסיף do או does לפני הפועל כדי להדגיש. ככה מראים שאתם באמת מתכוונים:', example: 'I do believe you can do it.' },
+      { text: 'בעבר משתמשים ב-did, והפועל חוזר לצורה הבסיסית:', example: 'I did practise. Three times!' },
+      { text: 'כדי להביע הפתעה או לחץ, מוסיפים on earth או ever אחרי מילת השאלה:', example: 'What on earth was I thinking?' },
+      { text: 'ביטויים של התרגשות:', example: "butterflies in my stomach · break a leg! · You'll be fine." },
+    ],
+    examples: [
+      { en: 'I do hope it goes well.', he: 'אני ממש מקווה שזה ילך טוב.' },
+      { en: 'Why on earth did I say yes?', he: 'למה לעזאזל הסכמתי?' },
+      { en: 'Break a leg!', he: 'בהצלחה! (לפני הופעה)' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u3-l2-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Butterflies',
+      place: '🏛️',
+      props: ['🎤', '🪑', '💐'],
+      lines: [
+        { speaker: 'Noa', text: 'I’ve got butterflies in my stomach. Why on earth did I say yes?', translation: 'יש לי פרפרים בבטן. למה לעזאזל הסכמתי?', show: '🦋' },
+        { speaker: 'Grandma Ruth', text: 'Because you do care about this place, dear. That’s why.', translation: 'כי אכפת לך באמת מהמקום הזה, יקירה. בגלל זה.', show: '❤️' },
+        { speaker: 'Noa', text: 'I did practise, but what if I forget everything?', translation: 'באמת התאמנתי, אבל מה אם אשכח הכול?', show: '😰' },
+        { speaker: 'Sam', text: "Then just talk about Leo. Everyone loves Leo. Break a leg!", translation: 'אז פשוט תדברי על ליאו. כולם אוהבים את ליאו. בהצלחה!', show: '🐱' },
+        { speaker: 'Grandma Ruth', text: "You'll be fine. You were born for this.", translation: 'יהיה בסדר. נולדת בשביל זה.', show: '🌟' },
+      ],
+      questions: [
+        { question: 'איך נועה מרגישה לפני הנאום?', options: ['לחוצה', 'משועממת', 'עייפה'], correctIndex: 0 },
+        { question: 'מה סאם מציע אם היא תשכח?', options: ['לקרוא מהדף', 'לדבר על ליאו', 'לשיר'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u3-l2-e2',
+      prompt: 'התאימו כל ביטוי לתרגום שלו',
+      pairs: [
+        { en: 'butterflies in my stomach', he: 'פרפרים בבטן' },
+        { en: 'break a leg', he: 'בהצלחה (לפני הופעה)' },
+        { en: 'on earth', he: 'לעזאזל, בכלל (הדגשה)' },
+        { en: 'practise', he: 'להתאמן' },
+        { en: 'born for this', he: 'נולד/ה בשביל זה' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l2-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I ___ believe you can do it.',
+      translation: 'אני באמת מאמין/ה שאת/ה יכול/ה.',
+      options: ['do', 'am', 'does'],
+      correctIndex: 0,
+      explanation: 'do לפני הפועל = הדגשה.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l2-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I did ___ the speech three times!',
+      translation: 'באמת התאמנתי על הנאום שלוש פעמים!',
+      options: ['practised', 'practise', 'practising'],
+      correctIndex: 1,
+      explanation: 'אחרי did הפועל חוזר לצורה הבסיסית.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u3-l2-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'What ___ earth is that noise?',
+      translation: 'מה לעזאזל הרעש הזה?',
+      options: ['in', 'on', 'at'],
+      correctIndex: 1,
+      explanation: 'הביטוי הוא on earth.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u3-l2-e6',
+      prompt: 'מה אומרים לחבר/ה רגע לפני הופעה?',
+      word: 'בהצלחה!',
+      options: ['Break a leg!', 'Break a heart!', 'Get well soon!', 'Good night!'],
+      correctIndex: 0,
+    },
+    {
+      type: 'write',
+      id: 'c1-u3-l2-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'אני ממש מקווה שזה ילך טוב.',
+      answers: ['I do hope it goes well.', 'I really hope it goes well.', 'I do hope that it goes well.'],
+      hint: 'הדגשה עם do',
+    },
+    {
+      type: 'listen',
+      id: 'c1-u3-l2-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'Why on earth did I say yes?',
+      options: ['Why on earth did I say yes?', 'Why did I say yes to her?', 'When on earth did I say yes?'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u3-l2-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "You'll be fine. You were born for this.",
+      translation: 'יהיה בסדר. נולדת בשביל זה.',
+    },
+  ],
+};
