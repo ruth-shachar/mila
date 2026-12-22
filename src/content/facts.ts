@@ -36,6 +36,10 @@ export const lessonFacts: Record<string, Fact> = {
   'b1-u2-l2': { emoji: '😅', title: 'My bad', text: 'דרך קלילה להגיד "הטעות שלי" היא My bad. בעבודה עדיף משהו רשמי יותר, כמו I apologise.', en: 'My bad!' },
   'b1-u2-l3': { emoji: '🤔', title: 'With respect…', text: 'בבריטניה מתווכחים בעדינות. משפט כמו "With the greatest respect…" בדרך כלל אומר שהדובר מאוד לא מסכים 😄', en: 'With the greatest respect…' },
   'b1-u2-l4': { emoji: '🍀', title: 'Break a leg', text: 'כשמאחלים הצלחה לפני משהו גדול, אומרים לפעמים Break a leg ("תשבור רגל"). זו דווקא ברכה!', en: 'Break a leg!' },
+  'b2-u1-l1': { emoji: '🎉', title: "Freshers' Week", text: 'בבריטניה, השבוע הראשון באוניברסיטה נקרא Freshers\' Week. סטודנטים חדשים (freshers) מכירים חברים, מצטרפים למועדונים ומקבלים המון דברים בחינם.', en: "Welcome to Freshers' Week!" },
+  'b2-u1-l2': { emoji: '🕯️', title: 'Used to ו-would', text: 'דוברי אנגלית משתמשים ב-would כשהם נזכרים בזיכרונות נעימים מהעבר. זה נשמע כמעט כמו התחלה של סיפור.', en: 'We would sit by the fire for hours.' },
+  'b2-u1-l3': { emoji: '🏰', title: 'אוניברסיטה עתיקה', text: 'אוניברסיטת אדינבורו נוסדה ב-1583 והיא אחת העתיקות בעולם. צ׳ארלס דרווין למד בה (ולא סיים!).', en: 'It was founded in 1583.' },
+  'b2-u1-l4': { emoji: '🎭', title: 'הפסטיבל הכי גדול בעולם', text: 'פסטיבל Fringe באדינבורו הוא פסטיבל האמנות הגדול בעולם: אלפי הופעות בכל אוגוסט, ברחובות, בפאבים ואפילו בשירותים ציבוריים!', en: 'the Edinburgh Fringe' },
   'b1-u1-l4': { emoji: '☕', title: 'הזמנה בבית קפה', text: 'בבית קפה בריטי לא אומרים "תן לי קפה". אומרים Could I have…? או I\'d like…, ותמיד מוסיפים please.', en: "Could I have a flat white, please?" },
 };
 

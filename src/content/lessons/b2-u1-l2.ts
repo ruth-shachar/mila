@@ -1,0 +1,106 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 1 · שיעור 2: כשסבתא הייתה סטודנטית
+// בסיפור: שיחת וידאו עם סבתא רות, שמספרת איך היו החיים של סטודנטים פעם.
+export const lesson: LessonContent = {
+  id: 'b2-u1-l2',
+  title: 'כשסבתא הייתה סטודנטית',
+  subtitle: 'used to · would · be used to',
+  tip: {
+    title: 'מדברים על הרגלים מהעבר',
+    points: [
+      { text: 'used to: משהו שהיה נכון פעם ועכשיו כבר לא. מתאים גם להרגלים וגם למצבים:', example: 'I used to live in London.' },
+      { text: 'would: רק להרגלים (פעולות שחזרו), כשמספרים סיפור על העבר:', example: 'Every Sunday we would go to the lake.' },
+      { text: 'לא להתבלבל: be used to = להיות רגיל למשהו (עכשיו):', example: "I'm used to the cold now." },
+      { text: 'get used to = להתרגל:', example: "You'll get used to it." },
+    ],
+    examples: [
+      { en: "We didn't use to have phones.", he: 'פעם לא היו לנו טלפונים.' },
+      { en: 'She would write letters every week.', he: 'היא הייתה כותבת מכתבים כל שבוע.' },
+      { en: "Noa isn't used to the rain yet.", he: 'נועה עוד לא רגילה לגשם.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u1-l2-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'A video call with Grandma',
+      place: '💻',
+      props: ['🫖', '📷', '📚'],
+      lines: [
+        { speaker: 'Grandma Ruth', text: 'When I was a student, we used to study by candlelight!', translation: 'כשהייתי סטודנטית, היינו לומדים לאור נרות!', show: '🕯️📖' },
+        { speaker: 'Noa', text: 'Really? There was no electricity?', translation: 'באמת? לא היה חשמל?' },
+        { speaker: 'Grandma Ruth', text: "Ha! Of course there was. But the heating didn't use to work in winter.", translation: 'חה! ברור שהיה. אבל החימום לא היה עובד בחורף.', show: '🥶' },
+        { speaker: 'Grandma Ruth', text: 'Every Friday we would meet in a tiny café and talk for hours.', translation: 'כל יום שישי היינו נפגשים בבית קפה קטנטן ומדברים שעות.', show: '☕💬' },
+        { speaker: 'Noa', text: "It's so cold here. I'm not used to it yet.", translation: 'כל כך קר פה. אני עוד לא רגילה לזה.', show: '❄️' },
+        { speaker: 'Grandma Ruth', text: "Don't worry, dear. You'll get used to it.", translation: 'אל תדאגי, יקירתי. את תתרגלי.' },
+      ],
+      questions: [
+        { question: 'מה לא עבד בחורף כשסבתא הייתה סטודנטית?', options: ['החשמל', 'החימום', 'הטלפון'], correctIndex: 1 },
+        { question: 'מה סבתא אומרת לנועה על הקור?', options: ['שהיא תתרגל', 'שהיא צריכה לחזור הביתה', 'שהיא תחלה'], correctIndex: 0 },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l2-e2',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Grandma ___ to study by candlelight.',
+      translation: 'סבתא נהגה ללמוד לאור נרות.',
+      options: ['use', 'used', 'using'],
+      correctIndex: 1,
+      explanation: 'במשפט חיובי: used to.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l2-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "The heating didn't ___ to work in winter.",
+      translation: 'החימום לא היה עובד בחורף.',
+      options: ['used', 'use', 'uses'],
+      correctIndex: 1,
+      explanation: "אחרי didn't: use to (בלי d).",
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l2-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "I'm not ___ to the cold yet.",
+      translation: 'אני עוד לא רגיל/ה לקור.',
+      options: ['use', 'used', 'using'],
+      correctIndex: 1,
+      explanation: 'be used to = להיות רגיל ל-.',
+    },
+    {
+      type: 'choice',
+      id: 'b2-u1-l2-e5',
+      prompt: 'איזה משפט מתאים ל-would?',
+      word: 'בחרו את המשפט שבו would נכון',
+      options: ['We would meet every Friday.', 'I would live in London.', 'She would have long hair.', 'They would be students.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'order',
+      id: 'b2-u1-l2-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'את תתרגלי לזה.',
+      answer: ["You'll", 'get', 'used', 'to', 'it.'],
+      extras: ['use'],
+    },
+    {
+      type: 'listen',
+      id: 'b2-u1-l2-e7',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'We used to talk for hours.',
+      options: ['We used to talk for hours.', 'We use to talk for hours.', 'We are used to talking for hours.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b2-u1-l2-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I'm not used to the cold yet, but I'll get used to it.",
+      translation: 'אני עוד לא רגיל/ה לקור, אבל אתרגל.',
+    },
+  ],
+};

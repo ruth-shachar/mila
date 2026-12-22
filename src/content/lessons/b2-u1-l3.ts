@@ -1,0 +1,115 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 1 · שיעור 3: אם הייתי…
+// בסיפור: נועה ופרייה מתלבטות לאיזה מועדון סטודנטים להצטרף.
+export const lesson: LessonContent = {
+  id: 'b2-u1-l3',
+  title: 'אם הייתי…',
+  subtitle: 'If I had…, I would… · If I were you…',
+  tip: {
+    title: 'תנאי דמיוני (Second Conditional)',
+    points: [
+      { text: 'למצב לא אמיתי עכשיו, או לא סביר: If + עבר, ואחר כך would + פועל:', example: 'If I had more time, I would join the choir.' },
+      { text: 'עם to be משתמשים ב-were לכל הגופים (בעיקר בכתיבה):', example: 'If I were rich, I would travel.' },
+      { text: 'נותנים עצה:', example: "If I were you, I'd try the climbing club." },
+      { text: 'ההבדל מתנאי אמיתי: אם זה באמת יכול לקרות משתמשים ב-will.', example: 'If it rains, we will stay in. (באמת אפשרי)' },
+    ],
+    examples: [
+      { en: "If I lived closer, I'd visit more often.", he: 'אם הייתי גרה קרוב יותר, הייתי מבקרת יותר.' },
+      { en: 'What would you do if you won the lottery?', he: 'מה היית עושה אם היית זוכה בלוטו?' },
+      { en: "If I were you, I wouldn't worry.", he: 'במקומך, לא הייתי דואגת.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u1-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Which society?',
+      place: '🎪',
+      props: ['🎭', '🧗', '🎤'],
+      lines: [
+        { speaker: 'Priya', text: "There are over 300 societies here! If I had time, I'd join them all.", translation: 'יש פה יותר מ-300 מועדונים! אם היה לי זמן, הייתי מצטרפת לכולם.', show: '🎪' },
+        { speaker: 'Noa', text: "I can't decide. If I were braver, I'd try the climbing club.", translation: 'אני לא מצליחה להחליט. אם הייתי אמיצה יותר, הייתי מנסה את מועדון הטיפוס.', show: '🧗' },
+        { speaker: 'Priya', text: "If I were you, I'd just go for it!", translation: 'במקומך, פשוט הייתי הולכת על זה!' },
+        { speaker: 'Noa', text: 'What would you do if you could only choose one?', translation: 'מה היית עושה אם היית יכולה לבחור רק אחד?' },
+        { speaker: 'Priya', text: "Drama, definitely. And you'd be great in the debate society.", translation: 'תיאטרון, בהחלט. ואת היית מצוינת במועדון הדיבייט.', show: '🎭' },
+      ],
+      questions: [
+        { question: 'כמה מועדונים יש באוניברסיטה?', options: ['30', 'יותר מ-300', '3,000'], correctIndex: 1 },
+        { question: 'מה פרייה הייתה בוחרת?', options: ['טיפוס', 'תיאטרון', 'דיבייט'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l3-e2',
+      prompt: 'השלימו את המשפט',
+      sentence: "If I ___ more time, I'd learn to play the guitar.",
+      translation: 'אם היה לי יותר זמן, הייתי לומדת לנגן בגיטרה.',
+      options: ['have', 'had', 'would have'],
+      correctIndex: 1,
+      explanation: 'בחלק של If בתנאי דמיוני: עבר (had).',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'If I were you, I ___ talk to the professor.',
+      translation: 'במקומך, הייתי מדברת עם הפרופסור.',
+      options: ['will', 'would', 'did'],
+      correctIndex: 1,
+      explanation: 'בחלק השני: would + פועל.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'If it ___ tomorrow, we will stay inside.',
+      translation: 'אם ירד גשם מחר, נישאר בפנים.',
+      options: ['rains', 'rained', 'would rain'],
+      correctIndex: 0,
+      explanation: 'זה באמת יכול לקרות, אז זה תנאי אמיתי: הווה + will.',
+    },
+    {
+      type: 'choice',
+      id: 'b2-u1-l3-e5',
+      prompt: 'איך אומרים באנגלית?',
+      word: 'מה היית עושה אם היית זוכה בלוטו?',
+      options: [
+        'What will you do if you win the lottery?',
+        'What would you do if you won the lottery?',
+        'What would you do if you will win the lottery?',
+        'What you would do if you won the lottery?',
+      ],
+      correctIndex: 1,
+    },
+    {
+      type: 'dialogue',
+      id: 'b2-u1-l3-e6',
+      prompt: 'את/ה נועה. בחרו מה לענות',
+      scene: '📚 פרייה לחוצה לפני מבחן',
+      lines: [
+        { kind: 'say', speaker: 'Priya', text: "I haven't started studying for the exam. What should I do?", translation: 'עוד לא התחלתי ללמוד למבחן. מה לעשות?' },
+        { kind: 'choose', options: ["If I were you, I'd make a plan tonight.", 'If I am you, I make a plan.', 'If I was you, I will make plan.'], correctIndex: 0 },
+        { kind: 'say', speaker: 'Priya', text: "And if I failed? I'd be so embarrassed.", translation: 'ואם הייתי נכשלת? הייתי כל כך מתביישת.' },
+        { kind: 'choose', options: ["You won't fail. And if you did, you could take it again.", "You don't fail never.", 'If you fail, you would failed.'], correctIndex: 0 },
+        { kind: 'say', speaker: 'Priya', text: "You're right. Thanks, Noa!", translation: 'את צודקת. תודה, נועה!' },
+      ],
+    },
+    {
+      type: 'order',
+      id: 'b2-u1-l3-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'במקומך, לא הייתי דואגת.',
+      answer: ['If', 'I', 'were', 'you,', 'I', "wouldn't", 'worry.'],
+      extras: ['will'],
+    },
+    {
+      type: 'speak',
+      id: 'b2-u1-l3-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "If I were you, I'd just go for it!",
+      translation: 'במקומך, פשוט הייתי הולך/ת על זה!',
+    },
+  ],
+};

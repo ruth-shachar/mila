@@ -1,0 +1,110 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 1 · שיעור 1: שבוע הסטודנטים
+// בסיפור: נועה בשבוע הראשון באוניברסיטה באדינבורו, ומספרת לסאם בטלפון מה כולם אמרו לה.
+export const lesson: LessonContent = {
+  id: 'b2-u1-l1',
+  title: 'שבוע הסטודנטים',
+  subtitle: 'דיבור עקיף: She told me that…',
+  tip: {
+    title: 'מספרים מה אחרים אמרו',
+    points: [
+      { text: 'כשמספרים מה מישהו אמר, הזמן בדרך כלל "זז אחורה" בצעד אחד:', example: '"I am tired." → She said she was tired.' },
+      { text: 'גם will הופך ל-would, ו-can הופך ל-could:', example: '"I will help." → He said he would help.' },
+      { text: 'אחרי told צריך להגיד למי. אחרי said לא:', example: 'She told me… · She said…' },
+      { text: 'שאלות שמדווחים עליהן הופכות לסדר של משפט רגיל, בלי סימן שאלה:', example: '"Where do you live?" → She asked where I lived.' },
+    ],
+    examples: [
+      { en: 'Priya said she was from Manchester.', he: 'פרייה אמרה שהיא ממנצ׳סטר.' },
+      { en: 'He told me the library would be open.', he: 'הוא אמר לי שהספרייה תהיה פתוחה.' },
+      { en: 'They asked if I wanted to join.', he: 'הם שאלו אם אני רוצה להצטרף.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u1-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: "Freshers' Week",
+      place: '🎓',
+      props: ['📚', '🏛️', '🎒'],
+      lines: [
+        { speaker: 'Sam', text: 'So, how is Edinburgh? Tell me everything!', translation: 'נו, איך אדינבורו? ספרי לי הכול!', show: '📞' },
+        { speaker: 'Noa', text: "It's amazing! My flatmate, Priya, said she had been waiting to meet me all week.", translation: 'זה מדהים! השותפה שלי, פרייה, אמרה שהיא חיכתה לפגוש אותי כל השבוע.', show: '👩🏽' },
+        { speaker: 'Noa', text: 'And a professor told us that the first year would be the hardest.', translation: 'ופרופסור אמר לנו שהשנה הראשונה תהיה הכי קשה.', show: '👨‍🏫' },
+        { speaker: 'Sam', text: 'Did anyone ask where you were from?', translation: 'מישהו שאל מאיפה את?' },
+        { speaker: 'Noa', text: 'Everyone asked! They said they had never met anyone from Israel.', translation: 'כולם שאלו! הם אמרו שהם אף פעם לא פגשו מישהו מישראל.', show: '🌍' },
+        { speaker: 'Sam', text: 'Well, tell them I said hello!', translation: 'טוב, תגידי להם שאמרתי שלום!' },
+      ],
+      questions: [
+        { question: 'מה הפרופסור אמר?', options: ['שהשנה הראשונה תהיה הכי קשה', 'שאין שיעורים בשבוע הראשון', 'שהספרייה סגורה'], correctIndex: 0 },
+        { question: 'מה אמרו הסטודנטים לנועה?', options: ['שהם גרו בישראל', 'שהם אף פעם לא פגשו מישהו מישראל', 'שהם מכירים את סאם'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b2-u1-l1-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'flatmate', he: 'שותף/ה לדירה' },
+        { en: 'professor', he: 'פרופסור' },
+        { en: 'lecture', he: 'הרצאה' },
+        { en: 'society', he: 'מועדון סטודנטים' },
+        { en: 'campus', he: 'קמפוס' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: '"I am nervous." → Noa said she ___ nervous.',
+      translation: 'נועה אמרה שהיא לחוצה.',
+      options: ['is', 'was', 'were'],
+      correctIndex: 1,
+      explanation: 'בדיבור עקיף am/is זזים אחורה ל-was.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: '"I will call you." → Sam said he ___ call me.',
+      translation: 'סאם אמר שהוא יתקשר אליי.',
+      options: ['will', 'would', 'can'],
+      correctIndex: 1,
+      explanation: 'will זז אחורה ל-would.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u1-l1-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Priya ___ me that she loved Edinburgh.',
+      translation: 'פרייה אמרה לי שהיא אוהבת את אדינבורו.',
+      options: ['said', 'told', 'asked'],
+      correctIndex: 1,
+      explanation: 'אחרי told מגיע "למי" (me). אחרי said לא.',
+    },
+    {
+      type: 'choice',
+      id: 'b2-u1-l1-e6',
+      prompt: 'איך אומרים באנגלית?',
+      word: 'היא שאלה איפה אני גרה.',
+      options: ['She asked where do I live.', 'She asked where I lived.', 'She asked where did I live?', 'She said where I lived.'],
+      correctIndex: 1,
+    },
+    {
+      type: 'order',
+      id: 'b2-u1-l1-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'הם שאלו אם אני רוצה להצטרף.',
+      answer: ['They', 'asked', 'if', 'I', 'wanted', 'to', 'join.'],
+      extras: ['do'],
+    },
+    {
+      type: 'speak',
+      id: 'b2-u1-l1-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'She told me that the first year would be the hardest.',
+      translation: 'היא אמרה לי שהשנה הראשונה תהיה הכי קשה.',
+    },
+  ],
+};

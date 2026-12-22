@@ -24,7 +24,7 @@ import { clearSaved, loadSaved, save } from '../services/storage';
 import { setSoundsEnabled } from '../services/sounds';
 import { hashPassword } from '../services/auth';
 import { getUnit, storyUnitFor } from '../content';
-import type { Exercise, Level } from '../content/types';
+import { levelBelow, type Exercise, type Level } from '../content/types';
 import type { DictEntry } from '../services/dictionary';
 import type { Focus, Goal, OnboardingProfile } from '../content/preferences';
 
@@ -81,6 +81,12 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
         const merged = { ...newLearner, ...saved };
         // נתונים מלפני שהייתה "רמה": לוקחים אותה מהיחידה הנוכחית
         if (!saved.level) merged.level = getUnit(merged.currentUnitId)?.level ?? 'A1';
+        // נוספה יחידת סיפור לרמה של הלומד/ת (למשל B2)? עוברים אליה מיחידה של רמה נמוכה יותר
+        const unitNow = getUnit(merged.currentUnitId);
+        const fits = storyUnitFor(merged.level);
+        if (unitNow && levelBelow(unitNow.level, merged.level) && fits.level === merged.level) {
+          merged.currentUnitId = fits.id;
+        }
         setData(seedMyWords(fixCurrentUnit(seedReview(merged))));
       }
       setLoaded(true);

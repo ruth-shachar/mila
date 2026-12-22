@@ -13,6 +13,7 @@ import { unit as a2u1 } from './units/a2-u1';
 import { unit as a2u2 } from './units/a2-u2';
 import { unit as b1u1 } from './units/b1-u1';
 import { unit as b1u2 } from './units/b1-u2';
+import { unit as b2u1 } from './units/b2-u1';
 
 // "ספרייה" של כל התוכן: רמות ← יחידות ← שיעורים ← תרגילים.
 // יחידה חדשה = קובץ חדש בתיקייה units + שורה אחת כאן (לפי הסדר).
@@ -56,7 +57,7 @@ function withTeaching(lesson: LessonContent): LessonContent {
   return { ...lesson, exercises: steps };
 }
 
-export const units: UnitContent[] = [a1u1, a1u2, a1u3, a2u1, a2u2, b1u1, b1u2].map((u) => ({
+export const units: UnitContent[] = [a1u1, a1u2, a1u3, a2u1, a2u2, b1u1, b1u2, b2u1].map((u) => ({
   ...u,
   lessons: u.lessons.map(withTeaching),
 }));
