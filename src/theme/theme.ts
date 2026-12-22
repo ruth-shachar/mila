@@ -38,6 +38,10 @@ export const colors = {
   border: '#E5E7EB', // קווים ומסגרות עדינים
   onPrimary: '#FFFFFF', // טקסט על טורקיז
   onAccent: '#1F2937', // טקסט על אלמוג
+  // גוונים כהים ל"עובי" של כפתורים ואריחים (השפה התחתונה)
+  primaryDark: '#0B544E',
+  successDark: '#059669',
+  accentDark: '#E2553F',
 };
 
 export const fonts = {
@@ -45,6 +49,9 @@ export const fonts = {
   medium: 'Rubik_500Medium',
   bold: 'Rubik_700Bold',
 };
+
+// מעל הרוחב הזה (בפיקסלים) המסך נחשב "מחשב": תפריט צד ופריסה רחבה
+export const WIDE_BREAKPOINT = 960;
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 

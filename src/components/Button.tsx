@@ -1,15 +1,18 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
 import { colors, radius, spacing } from '../theme/theme';
 
 type Props = {
   title: string;
   onPress?: () => void;
-  variant?: 'primary' | 'secondary'; // ראשי = טורקיז מלא, משני = מסגרת בלבד
+  variant?: 'primary' | 'secondary'; // ראשי = טורקיז מלא, משני = לבן עם מסגרת
   disabled?: boolean;
 };
 
-// כפתור אחיד לכל האפליקציה.
+// עובי הכפתור: "שפה" כהה בתחתית שנותנת לו מראה של כפתור אמיתי
+const DEPTH = 4;
+
+// כפתור "מוחשי": יש לו עובי, וכשלוחצים הוא שוקע למטה (כמו כפתור אמיתי).
 export default function Button({ title, onPress, variant = 'primary', disabled = false }: Props) {
   const isPrimary = variant === 'primary';
 
@@ -18,35 +21,40 @@ export default function Button({ title, onPress, variant = 'primary', disabled =
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      // pressed = האם האצבע לוחצת עכשיו. אז מכהים מעט את הכפתור כמשוב.
-      style={({ pressed }) => [
-        styles.base,
-        isPrimary ? styles.primary : styles.secondary,
-        pressed && styles.pressed,
-        disabled && styles.disabled,
-      ]}
+      accessibilityState={{ disabled }}
+      style={[styles.wrap, disabled && styles.disabled]}
     >
-      <AppText
-        variant="subtitle"
-        color={isPrimary ? colors.onPrimary : colors.primary}
-        style={styles.label}
-      >
-        {title}
-      </AppText>
+      {({ pressed }) => (
+        // השכבה התחתונה (הצבע הכהה) + הכפתור עצמו שזז למטה כשלוחצים
+        <View style={[styles.edge, { backgroundColor: isPrimary ? colors.primaryDark : colors.border }]}>
+          <View
+            style={[
+              styles.face,
+              isPrimary ? styles.primary : styles.secondary,
+              { transform: [{ translateY: pressed && !disabled ? 0 : -DEPTH }] },
+            ]}
+          >
+            <AppText variant="subtitle" color={isPrimary ? colors.onPrimary : colors.primary} style={styles.label}>
+              {title}
+            </AppText>
+          </View>
+        </View>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: {
+  wrap: { paddingTop: DEPTH },
+  edge: { borderRadius: radius.md },
+  face: {
     borderRadius: radius.md,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     alignItems: 'center',
   },
   primary: { backgroundColor: colors.primary },
-  secondary: { backgroundColor: 'transparent', borderWidth: 2, borderColor: colors.primary },
-  pressed: { opacity: 0.8 },
-  disabled: { opacity: 0.4 },
+  secondary: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border },
+  disabled: { opacity: 0.45 },
   label: { textAlign: 'center' },
 });

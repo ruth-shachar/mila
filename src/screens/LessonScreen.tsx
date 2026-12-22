@@ -282,8 +282,47 @@ export default function LessonScreen() {
   // הפס מתמלא כשמסיימים כל תרגיל (אחרי הבדיקה)
   const progress = (index + (checked ? 1 : 0)) / total;
 
+  // הפס התחתון: לפני הבדיקה רק כפתור. אחרי הבדיקה הוא נצבע (ירוק או אלמוג) ומראה משוב.
+  const footer = (
+    <>
+      {checked && (
+        <View style={styles.feedback}>
+          <View style={styles.feedbackTitle}>
+            <AppText style={styles.feedbackEmoji}>{isCorrect ? '✅' : '💪'}</AppText>
+            <AppText variant="subtitle" color={isCorrect ? colors.successDark : colors.accentDark} style={styles.flex}>
+              {reaction}
+            </AppText>
+            <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
+          </View>
+          <AppText>
+            {isCorrect
+              ? // בהאזנה השאלה והתשובה זהות, אז אין טעם לכתוב "three = three"
+                questionText === answerText
+                ? answerText
+                : `${questionText} = ${answerText}`
+              : `התשובה הנכונה: ${answerText}`}
+          </AppText>
+          {/* הסבר קצר (אם יש לתרגיל), גם בתשובה נכונה וגם בטעות */}
+          {explanation && <AppText variant="caption" color={colors.text}>💡 {explanation}</AppText>}
+        </View>
+      )}
+      {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
+      {checked || teaching ? (
+        <Button
+          title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : teaching ? 'הבנתי, ממשיכים' : 'המשך'}
+          onPress={next}
+        />
+      ) : (
+        <Button title="בדיקה" disabled={answer === null} onPress={check} />
+      )}
+    </>
+  );
+
   return (
-    <Screen>
+    <Screen
+      footer={footer}
+      footerStyle={checked ? (isCorrect ? styles.footerCorrect : styles.footerWrong) : undefined}
+    >
         {/* כפתור יציאה, פס התקדמות ומספר התרגיל */}
         <View style={styles.top}>
           <View style={styles.topRow}>
@@ -329,44 +368,17 @@ export default function LessonScreen() {
           onAnswerChange={setAnswer}
         />
 
-        {/* משוב אחרי הבדיקה */}
-        {checked && (
-          <View style={[styles.feedback, isCorrect ? styles.feedbackCorrect : styles.feedbackWrong]}>
-            <View style={styles.feedbackTitle}>
-              <AppText variant="subtitle" style={styles.flex}>{reaction}</AppText>
-              <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
-            </View>
-            <AppText>
-              {isCorrect
-                ? // בהאזנה השאלה והתשובה זהות, אז אין טעם לכתוב "three = three"
-                  questionText === answerText
-                  ? answerText
-                  : `${questionText} = ${answerText}`
-                : `התשובה הנכונה: ${answerText}`}
-            </AppText>
-            {/* הסבר קצר (אם יש לתרגיל), גם בתשובה נכונה וגם בטעות */}
-            {explanation && <AppText variant="caption" color={colors.text}>💡 {explanation}</AppText>}
-          </View>
-        )}
-
-        {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
-        {checked || teaching ? (
-          <Button
-            title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : teaching ? 'הבנתי, ממשיכים' : 'המשך'}
-            onPress={next}
-          />
-        ) : (
-          <Button title="בדיקה" disabled={answer === null} onPress={check} />
-        )}
       </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   top: { gap: spacing.xs },
-  feedback: { padding: spacing.md, borderRadius: radius.md, gap: spacing.xs },
-  feedbackCorrect: { backgroundColor: colors.successSoft },
-  feedbackWrong: { backgroundColor: colors.accentSoft },
+  feedback: { gap: spacing.xs },
+  feedbackEmoji: { fontSize: 24, lineHeight: 32 },
+  // הפס התחתון נצבע לפי התשובה
+  footerCorrect: { backgroundColor: colors.successSoft, borderTopColor: colors.success, borderTopWidth: 2 },
+  footerWrong: { backgroundColor: colors.accentSoft, borderTopColor: colors.accent, borderTopWidth: 2 },
   finish: { justifyContent: 'center', gap: spacing.md },
   // lineHeight חייב להיות גדול מגודל האימוג'י, אחרת בטלפון הוא נחתך
   finishEmoji: { fontSize: 64, lineHeight: 80, textAlign: 'center' },

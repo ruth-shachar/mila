@@ -1,5 +1,6 @@
-import { Text } from 'react-native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import SideBar from '../components/SideBar';
+import { BottomTabBar, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import LessonScreen from '../screens/LessonScreen';
@@ -23,29 +24,51 @@ import ReviewScreen from '../screens/ReviewScreen';
 import WelcomeScreen from '../screens/WelcomeScreen';
 import AuthScreen from '../screens/AuthScreen';
 import { useLearner } from '../state/LearnerContext';
-import { colors, fonts } from '../theme/theme';
+import { colors, fonts, WIDE_BREAKPOINT } from '../theme/theme';
 import type { RootStackParamList, TabParamList } from './types';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-// אייקון פשוט מאימוג'י. בהמשך אפשר להחליף לאייקונים מעוצבים.
+// אייקון של לשונית: אימוג'י, ובלשונית הפעילה הוא בתוך "גלולה" צבעונית
 function tabIcon(emoji: string) {
-  return function TabIcon() {
-    return <Text style={{ fontSize: 20 }}>{emoji}</Text>;
+  return function TabIcon({ focused }: { focused: boolean }) {
+    return (
+      <View style={[tabStyles.pill, focused && tabStyles.pillOn]}>
+        <Text style={[tabStyles.emoji, !focused && tabStyles.dim]}>{emoji}</Text>
+      </View>
+    );
   };
 }
 
-// הסרגל התחתון עם הלשוניות
+const tabStyles = StyleSheet.create({
+  pill: { width: 52, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  pillOn: { backgroundColor: colors.primarySoft },
+  emoji: { fontSize: 20, lineHeight: 26 },
+  dim: { opacity: 0.6 },
+});
+
+// הלשוניות: בטלפון סרגל תחתון, במחשב (מסך רחב) תפריט צד
 function Tabs() {
+  const { width } = useWindowDimensions();
+  const wide = width >= WIDE_BREAKPOINT;
   return (
     <Tab.Navigator
+      tabBar={(props) => (wide ? <SideBar {...props} /> : <BottomTabBar {...props} />)}
       screenOptions={{
+        tabBarPosition: wide ? 'right' : 'bottom',
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 12 },
-        tabBarStyle: { backgroundColor: colors.surface },
+        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 12, marginTop: 2 },
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          height: 72,
+          paddingTop: 8,
+          paddingBottom: 10,
+          borderTopWidth: 0,
+          boxShadow: '0 -4px 16px rgba(15, 23, 42, 0.06)',
+        },
       }}
     >
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'בית', tabBarIcon: tabIcon('🏠') }} />

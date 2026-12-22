@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AppText from '../components/AppText';
@@ -6,6 +6,8 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import QuestsCard from '../components/QuestsCard';
 import HomeTour from '../components/HomeTour';
+import ActivityCalendar from '../components/ActivityCalendar';
+import Card from '../components/Card';
 import SpeakButton from '../components/SpeakButton';
 import { getUnit, units } from '../content';
 import { grammarFor } from '../content/grammar';
@@ -13,7 +15,7 @@ import { todayKey } from '../services/dates';
 import { wordOfTheDay } from '../services/practice';
 import { currentStreak, doneToday, getLessonStatuses, todayPlan, xpToday } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
-import { colors, englishText, radius, spacing } from '../theme/theme';
+import { colors, englishText, radius, spacing, WIDE_BREAKPOINT } from '../theme/theme';
 
 // ברכה לפי השעה ביום
 function getGreeting() {
@@ -45,6 +47,9 @@ export default function HomeScreen() {
   const learner = useLearner();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  // במסך רחב (מחשב) מסדרים את המסך בשתי עמודות
+  const { width } = useWindowDimensions();
+  const wide = width >= WIDE_BREAKPOINT;
   const { name, dailyGoal, currentUnitId, completedLessonIds } = learner;
   const streakDays = currentStreak(learner);
   const exercisesToday = doneToday(learner);
@@ -89,174 +94,220 @@ export default function HomeScreen() {
     { emoji: '📘', title: 'דקדוק', detail: `רמה ${learner.level}`, color: colors.accentSoft, onPress: () => navigation.navigate('Tabs', { screen: 'Grammar' }) },
   ];
 
-  return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
-      {/* ---------- החלק העליון הצבעוני ---------- */}
-      <View style={[styles.hero, { paddingTop: insets.top + spacing.lg }]}>
-        <View style={styles.inner}>
-          <View style={styles.heroTop}>
-            <View style={styles.flex}>
-              <AppText variant="caption" color={colors.onPrimary}>{getGreeting()} 👋</AppText>
-              <AppText variant="title" color={colors.onPrimary}>{name || 'ברוכים הבאים'}</AppText>
-            </View>
-            <View style={styles.chip} accessibilityLabel={`${streakDays} ימים ברצף`}>
-              <AppText variant="subtitle" color={colors.onPrimary}>
-                🔥 {streakDays}
-                {learner.streakFreezes > 0 ? ` · 🧊${learner.streakFreezes}` : ''}
-              </AppText>
-            </View>
-            <View style={styles.chip} accessibilityLabel={`${learner.xp} נקודות`}>
-              <AppText variant="subtitle" color={colors.onPrimary}>⭐ {learner.xp}</AppText>
-            </View>
-          </View>
+  // ---------- הבלוקים של המסך (מסודרים אחרת בטלפון ובמחשב) ----------
 
-          {/* ליאו מדבר */}
-          <View style={styles.leoRow}>
-            <View style={styles.leoAvatar}>
-              <AppText style={styles.leoEmoji}>🐱</AppText>
-            </View>
-            <View style={styles.leoBubble}>
-              <AppText variant="caption" color={colors.primary}>ליאו</AppText>
-              <AppText color={colors.text}>{leoLine(streakDays, allDone, today)}</AppText>
-            </View>
-          </View>
-
-          {/* היעד היומי */}
-          <View style={styles.goal}>
-            <View style={styles.goalTop}>
-              <AppText variant="caption" color={colors.onPrimary}>היעד היומי</AppText>
-              <AppText variant="caption" color={colors.onPrimary}>
-                {Math.min(exercisesToday, dailyGoal)}/{dailyGoal} תרגילים · +{xpToday(learner)} ⭐ היום
-              </AppText>
-            </View>
-            <View style={styles.goalTrack}>
-              <View style={[styles.goalFill, { width: `${Math.min(exercisesToday / dailyGoal, 1) * 100}%` }]} />
-            </View>
-          </View>
+  // ברכה, רצף, ליאו והיעד היומי
+  const heroContent = (
+    <>
+      <View style={styles.heroTop}>
+        <View style={styles.flex}>
+          <AppText variant="caption" color={colors.onPrimary}>{getGreeting()} 👋</AppText>
+          <AppText variant="title" color={colors.onPrimary}>{name || 'ברוכים הבאים'}</AppText>
         </View>
-      </View>
-
-      <View style={[styles.inner, styles.body]}>
-        {/* ---------- כרטיס "ממשיכים" ---------- */}
-        <View style={styles.continueCard}>
-          {nextLesson ? (
-            <>
-              <View style={styles.continueTop}>
-                <View style={styles.continueIcon}>
-                  <AppText style={styles.continueEmoji}>{isGrammarNext ? '📘' : '📗'}</AppText>
-                </View>
-                <View style={styles.flex}>
-                  <AppText variant="caption">
-                    {isGrammarNext ? `דקדוק · רמה ${learner.level}` : `רמה ${unit.level} · יחידה ${unit.number} · ${unit.title}`}
-                  </AppText>
-                  <AppText variant="title" color={colors.primary}>{nextLesson.title}</AppText>
-                  <AppText variant="caption">{nextLesson.subtitle}</AppText>
-                </View>
-              </View>
-              <ProgressBar progress={isGrammarNext ? grammarDone / grammarTopics.length : doneLessons / unit.lessons.length} />
-              <AppText variant="caption">
-                {isGrammarNext
-                  ? `${grammarDone} מתוך ${grammarTopics.length} נושאים`
-                  : `${doneLessons} מתוך ${unit.lessons.length} שיעורים ביחידה`}
-              </AppText>
-              <Button title="ממשיכים ▶" onPress={() => openLesson(nextLesson.id)} />
-            </>
-          ) : (
-            <>
-              <AppText variant="title" color={colors.primary}>🎉 סיימת את כל השיעורים הזמינים!</AppText>
-              <AppText>יחידות חדשות בדרך. בינתיים: תרגול חופשי, חזרה ואתגרים.</AppText>
-              <Button title="לתרגול חופשי" onPress={openPractice} />
-            </>
-          )}
-          <Pressable onPress={() => navigation.navigate('Tabs', { screen: 'Map' })} accessibilityRole="link" hitSlop={8}>
-            <AppText variant="caption" color={colors.primary} style={styles.center}>לכל המסלול ←</AppText>
-          </Pressable>
-        </View>
-
-        {/* ---------- התוכנית של היום: מסלול של 3 תחנות ---------- */}
-        <View style={styles.section}>
-          <AppText variant="subtitle">התוכנית של היום</AppText>
-          <View style={styles.track}>
-            {steps.map((step, i) => {
-              const active = i === activeIndex;
-              return (
-                <View key={step.title} style={styles.trackItem}>
-                  {/* הקו שמחבר לתחנה הבאה */}
-                  {i < steps.length - 1 && <View style={[styles.trackLine, step.done && styles.trackLineDone]} />}
-                  <Pressable
-                    onPress={step.onPress}
-                    disabled={!step.onPress}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${step.title}${step.done ? ', הושלם' : ''}`}
-                    style={[styles.station, step.done && styles.stationDone, active && styles.stationActive]}
-                  >
-                    <AppText style={styles.stationEmoji}>{step.done ? '✅' : step.emoji}</AppText>
-                  </Pressable>
-                  <AppText variant="caption" color={active ? colors.primary : colors.textMuted}>{step.title}</AppText>
-                </View>
-              );
-            })}
-          </View>
-          <AppText variant="caption" style={styles.center}>
-            {allDone
-              ? 'כל הכבוד! סיימת את התוכנית של היום 🎉'
-              : plan.reviewDue > 0
-                ? `🧠 ${plan.reviewDue} תרגילים מחכים לחזרה`
-                : 'לחצו על תחנה כדי להתחיל'}
+        <View style={styles.chip} accessibilityLabel={`${streakDays} ימים ברצף`}>
+          <AppText variant="subtitle" color={colors.onPrimary}>
+            🔥 {streakDays}
+            {learner.streakFreezes > 0 ? ` · 🧊${learner.streakFreezes}` : ''}
           </AppText>
         </View>
-
-        {/* ---------- אריחי גישה מהירה ---------- */}
-        <View style={styles.tiles}>
-          {tiles.map((tile) => (
-            <Pressable
-              key={tile.title}
-              onPress={tile.onPress}
-              accessibilityRole="button"
-              style={({ pressed }) => [styles.tile, { backgroundColor: tile.color }, pressed && styles.pressed]}
-            >
-              <AppText style={styles.tileEmoji}>{tile.emoji}</AppText>
-              <AppText variant="subtitle">{tile.title}</AppText>
-              <AppText variant="caption" color={colors.text}>{tile.detail}</AppText>
-            </Pressable>
-          ))}
+        <View style={styles.chip} accessibilityLabel={`${learner.xp} נקודות`}>
+          <AppText variant="subtitle" color={colors.onPrimary}>⭐ {learner.xp}</AppText>
         </View>
+      </View>
 
-        {/* ---------- מילת היום ---------- */}
-        <View style={styles.wordCard}>
-          <View style={styles.wordBadge}>
-            <AppText variant="caption" color={colors.onAccent}>🌟 מילת היום</AppText>
-          </View>
-          <View style={styles.wordRow}>
-            {word.emoji && <AppText style={styles.wordEmoji}>{word.emoji}</AppText>}
+      {/* ליאו מדבר */}
+      <View style={styles.leoRow}>
+        <View style={styles.leoAvatar}>
+          <AppText style={styles.leoEmoji}>🐱</AppText>
+        </View>
+        <View style={styles.leoBubble}>
+          <AppText variant="caption" color={colors.primary}>ליאו</AppText>
+          <AppText color={colors.text}>{leoLine(streakDays, allDone, today)}</AppText>
+        </View>
+      </View>
+
+      {/* היעד היומי */}
+      <View style={styles.goal}>
+        <View style={styles.goalTop}>
+          <AppText variant="caption" color={colors.onPrimary}>היעד היומי</AppText>
+          <AppText variant="caption" color={colors.onPrimary}>
+            {Math.min(exercisesToday, dailyGoal)}/{dailyGoal} תרגילים · +{xpToday(learner)} ⭐ היום
+          </AppText>
+        </View>
+        <View style={styles.goalTrack}>
+          <View style={[styles.goalFill, { width: `${Math.min(exercisesToday / dailyGoal, 1) * 100}%` }]} />
+        </View>
+      </View>
+    </>
+  );
+
+  // כרטיס "ממשיכים"
+  const continueCard = (
+    <View style={styles.continueCard}>
+      {nextLesson ? (
+        <>
+          <View style={styles.continueTop}>
+            <View style={styles.continueIcon}>
+              <AppText style={styles.continueEmoji}>{isGrammarNext ? '📘' : '📗'}</AppText>
+            </View>
             <View style={styles.flex}>
-              <AppText variant="title" style={englishText}>{word.en}</AppText>
-              <AppText>{word.he}</AppText>
+              <AppText variant="caption">
+                {isGrammarNext ? `דקדוק · רמה ${learner.level}` : `רמה ${unit.level} · יחידה ${unit.number} · ${unit.title}`}
+              </AppText>
+              <AppText variant="title" color={colors.primary}>{nextLesson.title}</AppText>
+              <AppText variant="caption">{nextLesson.subtitle}</AppText>
             </View>
-            <SpeakButton text={word.en} size={44} />
           </View>
-          {word.example && (
-            <View style={styles.wordExample}>
-              <AppText style={englishText}>{word.example.en}</AppText>
-              <AppText variant="caption">{word.example.he}</AppText>
-            </View>
-          )}
-          <Pressable
-            onPress={() => learner.addWord({ en: word.en, he: word.he, emoji: word.emoji })}
-            disabled={!!learner.myWords[word.en.toLowerCase()]}
-            accessibilityRole="button"
-          >
-            <AppText variant="caption" color={colors.primary}>
-              {learner.myWords[word.en.toLowerCase()] ? '✓ במילים שלי' : '➕ להוסיף למילים שלי'}
-            </AppText>
-          </Pressable>
-        </View>
+          <ProgressBar progress={isGrammarNext ? grammarDone / grammarTopics.length : doneLessons / unit.lessons.length} />
+          <AppText variant="caption">
+            {isGrammarNext
+              ? `${grammarDone} מתוך ${grammarTopics.length} נושאים`
+              : `${doneLessons} מתוך ${unit.lessons.length} שיעורים ביחידה`}
+          </AppText>
+          <Button title="ממשיכים ▶" onPress={() => openLesson(nextLesson.id)} />
+        </>
+      ) : (
+        <>
+          <AppText variant="title" color={colors.primary}>🎉 סיימת את כל השיעורים הזמינים!</AppText>
+          <AppText>יחידות חדשות בדרך. בינתיים: תרגול חופשי, חזרה ואתגרים.</AppText>
+          <Button title="לתרגול חופשי" onPress={openPractice} />
+        </>
+      )}
+      <Pressable onPress={() => navigation.navigate('Tabs', { screen: 'Map' })} accessibilityRole="link" hitSlop={8}>
+        <AppText variant="caption" color={colors.primary} style={styles.center}>לכל המסלול ←</AppText>
+      </Pressable>
+    </View>
+  );
 
-        {/* ---------- משימות היום ---------- */}
+  // התוכנית של היום: מסלול של 3 תחנות
+  const planSection = (
+    <View style={[styles.section, wide && styles.panel]}>
+      <AppText variant="subtitle">התוכנית של היום</AppText>
+      <View style={styles.track}>
+        {steps.map((step, i) => {
+          const active = i === activeIndex;
+          return (
+            <View key={step.title} style={styles.trackItem}>
+              {/* הקו שמחבר לתחנה הבאה */}
+              {i < steps.length - 1 && <View style={[styles.trackLine, step.done && styles.trackLineDone]} />}
+              <Pressable
+                onPress={step.onPress}
+                disabled={!step.onPress}
+                accessibilityRole="button"
+                accessibilityLabel={`${step.title}${step.done ? ', הושלם' : ''}`}
+                style={[styles.station, step.done && styles.stationDone, active && styles.stationActive]}
+              >
+                <AppText style={styles.stationEmoji}>{step.done ? '✅' : step.emoji}</AppText>
+              </Pressable>
+              <AppText variant="caption" color={active ? colors.primary : colors.textMuted}>{step.title}</AppText>
+            </View>
+          );
+        })}
+      </View>
+      <AppText variant="caption" style={styles.center}>
+        {allDone
+          ? 'כל הכבוד! סיימת את התוכנית של היום 🎉'
+          : plan.reviewDue > 0
+            ? `🧠 ${plan.reviewDue} תרגילים מחכים לחזרה`
+            : 'לחצו על תחנה כדי להתחיל'}
+      </AppText>
+    </View>
+  );
+
+  // אריחי גישה מהירה (במחשב: 3 בשורה)
+  const tilesGrid = (
+    <View style={styles.tiles}>
+      {tiles.map((tile) => (
+        <Pressable
+          key={tile.title}
+          onPress={tile.onPress}
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.tile, wide && styles.tileWide, { backgroundColor: tile.color }, pressed && styles.pressed]}
+        >
+          <AppText style={styles.tileEmoji}>{tile.emoji}</AppText>
+          <AppText variant="subtitle">{tile.title}</AppText>
+          <AppText variant="caption" color={colors.text}>{tile.detail}</AppText>
+        </Pressable>
+      ))}
+    </View>
+  );
+
+  // מילת היום
+  const wordCard = (
+    <View style={styles.wordCard}>
+      <View style={styles.wordBadge}>
+        <AppText variant="caption" color={colors.onAccent}>🌟 מילת היום</AppText>
+      </View>
+      <View style={styles.wordRow}>
+        {word.emoji && <AppText style={styles.wordEmoji}>{word.emoji}</AppText>}
+        <View style={styles.flex}>
+          <AppText variant="title" style={englishText}>{word.en}</AppText>
+          <AppText>{word.he}</AppText>
+        </View>
+        <SpeakButton text={word.en} size={44} />
+      </View>
+      {word.example && (
+        <View style={styles.wordExample}>
+          <AppText style={englishText}>{word.example.en}</AppText>
+          <AppText variant="caption">{word.example.he}</AppText>
+        </View>
+      )}
+      <Pressable
+        onPress={() => learner.addWord({ en: word.en, he: word.he, emoji: word.emoji })}
+        disabled={!!learner.myWords[word.en.toLowerCase()]}
+        accessibilityRole="button"
+      >
+        <AppText variant="caption" color={colors.primary}>
+          {learner.myWords[word.en.toLowerCase()] ? '✓ במילים שלי' : '➕ להוסיף למילים שלי'}
+        </AppText>
+      </Pressable>
+    </View>
+  );
+
+  const tour = !learner.tourDone && <HomeTour onDone={() => learner.setPreferences({ tourDone: true })} />;
+
+  // ---------- מחשב (מסך רחב): שתי עמודות ----------
+  if (wide) {
+    return (
+      <ScrollView style={styles.page} contentContainerStyle={styles.wideContent}>
+        <View style={styles.wideRow}>
+          {/* העמודה הראשית */}
+          <View style={styles.wideMain}>
+            <View style={styles.heroBanner}>{heroContent}</View>
+            {continueCard}
+            {planSection}
+            <AppText variant="subtitle">עוד דרכים ללמוד</AppText>
+            {tilesGrid}
+          </View>
+          {/* עמודת הצד */}
+          <View style={styles.wideAside}>
+            <QuestsCard />
+            {wordCard}
+            <Card>
+              <AppText variant="subtitle">🗓️ הרצף שלי</AppText>
+              <ActivityCalendar activity={learner.activity} frozenDates={learner.frozenDates} />
+            </Card>
+          </View>
+        </View>
+        {tour}
+      </ScrollView>
+    );
+  }
+
+  // ---------- טלפון: עמודה אחת ----------
+  return (
+    <ScrollView style={styles.page} contentContainerStyle={styles.pageContent}>
+      <View style={[styles.hero, { paddingTop: insets.top + spacing.lg }]}>
+        <View style={styles.inner}>{heroContent}</View>
+      </View>
+      <View style={[styles.inner, styles.body]}>
+        {continueCard}
+        {planSection}
+        {tilesGrid}
+        {wordCard}
         <QuestsCard />
       </View>
-      {/* סיור היכרות: רק בפעם הראשונה */}
-      {!learner.tourDone && <HomeTour onDone={() => learner.setPreferences({ tourDone: true })} />}
+      {tour}
     </ScrollView>
   );
 }
@@ -360,6 +411,15 @@ const styles = StyleSheet.create({
   // אריחים
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tile: { width: '47%', flexGrow: 1, gap: 2, padding: spacing.md, borderRadius: radius.lg },
+  tileWide: { width: '31%' },
+
+  // פריסת מחשב
+  wideContent: { paddingVertical: spacing.xl, paddingHorizontal: spacing.xl },
+  wideRow: { flexDirection: 'row', gap: spacing.xl, width: '100%', maxWidth: 1160, alignSelf: 'center', alignItems: 'flex-start' },
+  wideMain: { flex: 1, gap: spacing.lg, minWidth: 0 },
+  wideAside: { width: 340, gap: spacing.lg },
+  heroBanner: { backgroundColor: colors.primary, borderRadius: radius.lg, padding: spacing.lg, paddingBottom: spacing.lg },
+  panel: { padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface, ...SHADOW },
   tileEmoji: { fontSize: 30, lineHeight: 40 },
 
   // מילת היום

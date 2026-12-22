@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -14,37 +14,57 @@ type Props = {
   disabled?: boolean;
 };
 
-// כפתור של תשובה אחת בתרגיל בחירה.
+// הצבעים של כל מצב: רקע, מסגרת, וה"שפה" התחתונה שנותנת עובי
+const LOOK: Record<ChoiceState, { bg: string; border: string; edge: string }> = {
+  idle: { bg: colors.surface, border: colors.border, edge: colors.border },
+  selected: { bg: colors.primarySoft, border: colors.primary, edge: colors.primary },
+  correct: { bg: colors.successSoft, border: colors.success, edge: colors.successDark },
+  wrong: { bg: colors.accentSoft, border: colors.accent, edge: colors.accentDark },
+  faded: { bg: colors.surface, border: colors.border, edge: colors.border },
+};
+
+// כפתור של תשובה אחת: אריח "מוחשי" עם עובי, שקוע קצת כשהוא נבחר.
 export default function ChoiceOption({ label, state, onPress, disabled }: Props) {
+  const look = LOOK[state];
+  const sunk = state === 'selected';
+
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ selected: state === 'selected', disabled }}
-      style={({ pressed }) => [styles.base, styles[state], pressed && styles.pressed]}
+      style={[styles.wrap, state === 'faded' && styles.faded]}
     >
-      <AppText variant="subtitle" style={styles.label}>
-        {state === 'correct' ? '✅ ' : state === 'wrong' ? '❌ ' : ''}
-        {label}
-      </AppText>
+      {({ pressed }) => (
+        <View
+          style={[
+            styles.tile,
+            { backgroundColor: look.bg, borderColor: look.border, borderBottomColor: look.edge },
+            (pressed || sunk) && styles.sunk,
+          ]}
+        >
+          <AppText variant="subtitle" style={styles.label}>
+            {state === 'correct' ? '✅ ' : state === 'wrong' ? '❌ ' : ''}
+            {label}
+          </AppText>
+        </View>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: {
+  wrap: { paddingTop: 2 },
+  tile: {
     borderWidth: 2,
+    borderBottomWidth: 5,
     borderRadius: radius.md,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
-    backgroundColor: colors.surface,
   },
-  idle: { borderColor: '#E5E7EB' },
-  selected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
-  correct: { borderColor: colors.success, backgroundColor: colors.successSoft },
-  wrong: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
-  faded: { borderColor: '#E5E7EB', opacity: 0.5 },
-  pressed: { opacity: 0.8 },
+  // לחוץ: השפה התחתונה נעלמת והאריח יורד קצת
+  sunk: { borderBottomWidth: 2, transform: [{ translateY: 3 }] },
+  faded: { opacity: 0.45 },
   label: { textAlign: 'center' },
 });
