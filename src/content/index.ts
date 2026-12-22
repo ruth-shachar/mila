@@ -1,6 +1,7 @@
 import { levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
 import { allGrammar } from './grammar';
 import { pronunciationLessons } from './pronunciation';
+import { phrasebookLesson, situations } from './phrasebook';
 import { storyLessons } from './stories';
 import { buildUnitTest } from './tests';
 import { bankTopics } from './bank';
@@ -98,10 +99,13 @@ export function getExercise(id: string): Exercise | undefined {
   return undefined;
 }
 
+// תרגול לכל מצב בשיחון
+const phrasebookLessons: LessonContent[] = situations.map((s) => phrasebookLesson(s.id) as LessonContent);
+
 // מבחן סוף יחידה לכל יחידה (השאלות נבחרות כשהאפליקציה עולה)
 export const unitTests: LessonContent[] = units.map(buildUnitTest);
 
 // שיעורים שלא שייכים ליחידות: סיפורים, הגייה ומבחנים
 function extraLessons(): LessonContent[] {
-  return [...unitTests, ...storyLessons, ...pronunciationLessons];
+  return [...unitTests, ...storyLessons, ...pronunciationLessons, ...phrasebookLessons];
 }

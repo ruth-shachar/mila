@@ -43,6 +43,9 @@ export type LearnerData = {
   xp: number; // סך כל הנקודות
   bestStreak: number; // הרצף הכי ארוך אי פעם (להישגים)
   perfectLessons: number; // כמה שיעורים הושלמו בלי אף טעות
+  streakFreezes: number; // "קרח": הגנות על הרצף ביום שמפספסים (עד 2)
+  frozenDates: string[]; // ימים שהרצף ניצל בהם בזכות קרח (ללוח השנה)
+  gameBests: Record<string, number>; // שיאים במשחקים
   soundOn: boolean; // צלילי משוב
   bestChallenge: number; // השיא באתגר 60 השניות
   myWords: Record<string, MyWord>; // "המילים שלי", לפי המילה באנגלית (באותיות קטנות)
@@ -68,6 +71,9 @@ export const newLearner: LearnerData = {
   xp: 0,
   bestStreak: 0,
   perfectLessons: 0,
+  streakFreezes: 0,
+  frozenDates: [],
+  gameBests: {},
   soundOn: true,
   bestChallenge: 0,
   myWords: {},
@@ -82,8 +88,14 @@ export function currentStreak(data: LearnerData): number {
   if (data.lastStudyDate === todayKey() || data.lastStudyDate === yesterdayKey()) {
     return data.streakDays;
   }
+  // פספסו יום אחד, אבל יש קרח: הרצף עדיין חי (הקרח ינוצל כשלומדים היום)
+  if (data.lastStudyDate === addDaysKey(-2) && data.streakFreezes > 0) return data.streakDays;
   return 0;
 }
+
+// כל 7 ימים ברצף מקבלים קרח אחד (אפשר להחזיק עד 2)
+export const MAX_FREEZES = 2;
+export const FREEZE_EVERY = 7;
 
 // כמה תרגילים נעשו היום
 export function doneToday(data: LearnerData): number {
@@ -94,8 +106,40 @@ export function doneToday(data: LearnerData): number {
 function touchStreak(data: LearnerData): LearnerData {
   const today = todayKey();
   if (data.lastStudyDate === today) return data; // כבר למדו היום
-  const streakDays = data.lastStudyDate === yesterdayKey() ? data.streakDays + 1 : 1;
-  return { ...data, streakDays, bestStreak: Math.max(data.bestStreak, streakDays), lastStudyDate: today };
+  let { streakFreezes, frozenDates } = data;
+  let streakDays = 1;
+  if (data.lastStudyDate === yesterdayKey()) {
+    streakDays = data.streakDays + 1;
+  } else if (data.lastStudyDate === addDaysKey(-2) && streakFreezes > 0) {
+    // פספסו אתמול, אבל יש קרח: הוא נמס, והרצף ממשיך
+    streakFreezes -= 1;
+    frozenDates = [...frozenDates, yesterdayKey()];
+    streakDays = data.streakDays + 1;
+  }
+  // הגיעו ל-7, 14, 21... ימים: מקבלים קרח חדש
+  if (streakDays % FREEZE_EVERY === 0) streakFreezes = Math.min(streakFreezes + 1, MAX_FREEZES);
+  return {
+    ...data,
+    streakDays,
+    streakFreezes,
+    frozenDates,
+    bestStreak: Math.max(data.bestStreak, streakDays),
+    lastStudyDate: today,
+  };
+}
+
+// סוף משחק: שיא (גבוה יותר, או נמוך יותר כשמודדים מהלכים), נקודות וזמן למידה
+export function recordGame(data: LearnerData, game: string, score: number, lowerIsBetter: boolean, xp: number, seconds: number): LearnerData {
+  const today = todayKey();
+  const old = data.gameBests[game];
+  const better = old === undefined || (lowerIsBetter ? score < old : score > old);
+  const withXp = addXp(data, xp);
+  const day = withXp.activity[today] ?? { exercises: 0, seconds: 0 };
+  return touchStreak({
+    ...withXp,
+    gameBests: better ? { ...data.gameBests, [game]: score } : data.gameBests,
+    activity: { ...withXp.activity, [today]: { ...day, seconds: day.seconds + seconds } },
+  });
 }
 
 // ---------- נקודות (XP) ----------

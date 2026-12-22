@@ -8,12 +8,13 @@ import Card from '../components/Card';
 import ProgressBar from '../components/ProgressBar';
 import WeeklyChart from '../components/WeeklyChart';
 import { focusOptions, goalOptions } from '../content/preferences';
-import { currentStreak, levelProgress } from '../services/progress';
+import { currentStreak, FREEZE_EVERY, levelProgress, MAX_FREEZES } from '../services/progress';
 import { thisWeekKeys } from '../services/dates';
 import { levelInfo } from '../content/levels';
 import { useLearner } from '../state/LearnerContext';
 import { achievements, isUnlocked } from '../services/achievements';
 import { certificateStatus } from '../services/certificates';
+import ActivityCalendar from '../components/ActivityCalendar';
 import { LEVELS } from '../content/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -99,6 +100,23 @@ export default function ProfileScreen() {
                 </View>
               );
             })}
+          </View>
+        </Card>
+
+        {/* לוח שנה של ימי הלמידה + הקרח שמגן על הרצף */}
+        <Card>
+          <AppText variant="subtitle">🗓️ ימי הלמידה שלי</AppText>
+          <ActivityCalendar activity={learner.activity} frozenDates={learner.frozenDates} />
+          <View style={styles.freezeBox}>
+            <AppText style={styles.freezeEmoji}>🧊</AppText>
+            <View style={styles.flex}>
+              <AppText variant="subtitle">
+                {learner.streakFreezes} מתוך {MAX_FREEZES} הגנות רצף
+              </AppText>
+              <AppText variant="caption" color={colors.text}>
+                פספסת יום? הקרח שומר על הרצף. כל {FREEZE_EVERY} ימים ברצף מקבלים קרח חדש.
+              </AppText>
+            </View>
           </View>
         </Card>
 
@@ -195,6 +213,8 @@ const styles = StyleSheet.create({
   stat: { flex: 1, alignItems: 'center', gap: 2 },
   center: { textAlign: 'center' },
   flex: { flex: 1 },
+  freezeBox: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: '#E0F2FE' },
+  freezeEmoji: { fontSize: 30, lineHeight: 40 },
   certRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs },
   certEmoji: { fontSize: 24, lineHeight: 32 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },

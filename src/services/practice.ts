@@ -352,3 +352,23 @@ export function wordOfTheDay(level: Level, dateKey: string) {
     sentences.find((s) => s.topic === word.topic);
   return { en: word.en, he: word.he, emoji: word.emoji, example: example ? { en: example.en, he: example.he } : undefined };
 }
+
+// ---------- מילים למשחקים ----------
+// n מילים מהרמה (רוב מהרמה עצמה), בלי ביטויים. kind = 'memory' (מילים קצרות) או 'scramble' (מילה אחת, רק אותיות)
+export function gameWords(level: Level, n: number, kind: 'memory' | 'scramble') {
+  const topics = topicsUpTo(level);
+  const { words } = flatten(topics);
+  const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
+  const fit = words.filter(
+    (w) =>
+      !isIdiom(w) &&
+      (kind === 'memory' ? w.en.length <= 14 : /^[a-z]{3,9}$/i.test(w.en)),
+  );
+  // בלי תרגום כפול (כדי שבמשחק הזיכרון יהיה רק זוג אחד נכון)
+  const chosen: Word[] = [];
+  for (const w of pickMixed(fit, currentTopics, n * 3)) {
+    if (!chosen.some((c) => c.he === w.he || c.en === w.en)) chosen.push(w);
+    if (chosen.length === n) break;
+  }
+  return chosen.map(({ en, he, emoji }) => ({ en, he, emoji }));
+}

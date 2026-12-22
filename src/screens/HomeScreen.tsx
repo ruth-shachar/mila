@@ -80,7 +80,8 @@ export default function HomeScreen() {
   // אריחי גישה מהירה
   const tiles = [
     { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: '#DBEAFE', onPress: () => navigation.navigate('Talk') },
-    { emoji: '⚡', title: 'אתגר 60 שניות', detail: `השיא: ${learner.bestChallenge}`, color: '#FEF3C7', onPress: () => navigation.navigate('Challenge') },
+    { emoji: '🎮', title: 'משחקים', detail: 'זיכרון, מילה מבולגנת, אתגר', color: '#FEF3C7', onPress: () => navigation.navigate('Games') },
+    { emoji: '📇', title: 'שיחון', detail: 'משפטים לכל מצב בחיים', color: '#FFE4E6', onPress: () => navigation.navigate('Phrasebook') },
     { emoji: '🗣️', title: 'מעבדת הגייה', detail: 'th, v/w, ship/sheep', color: colors.primarySoft, onPress: () => navigation.navigate('Pronunciation') },
     { emoji: '📖', title: 'סיפורים', detail: '12 סיפורים לפי רמה', color: '#DCFCE7', onPress: () => navigation.navigate('Stories') },
     { emoji: '📒', title: 'המילים שלי', detail: `${Object.keys(learner.myWords).length} מילים`, color: '#EDE9FE', onPress: () => navigation.navigate('MyWords') },
@@ -98,7 +99,10 @@ export default function HomeScreen() {
               <AppText variant="title" color={colors.onPrimary}>{name || 'ברוכים הבאים'}</AppText>
             </View>
             <View style={styles.chip} accessibilityLabel={`${streakDays} ימים ברצף`}>
-              <AppText variant="subtitle" color={colors.onPrimary}>🔥 {streakDays}</AppText>
+              <AppText variant="subtitle" color={colors.onPrimary}>
+                🔥 {streakDays}
+                {learner.streakFreezes > 0 ? ` · 🧊${learner.streakFreezes}` : ''}
+              </AppText>
             </View>
             <View style={styles.chip} accessibilityLabel={`${learner.xp} נקודות`}>
               <AppText variant="subtitle" color={colors.onPrimary}>⭐ {learner.xp}</AppText>

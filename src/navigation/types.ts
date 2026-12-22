@@ -23,6 +23,10 @@ export type RootStackParamList = {
   Pronunciation: undefined; // מעבדת הגייה
   Stories: undefined; // ספריית סיפורים
   Certificate: { level: Level }; // תעודת סיום רמה
+  Phrasebook: undefined; // שיחון
+  Games: undefined; // מרכז המשחקים
+  MemoryGame: undefined;
+  ScrambleGame: undefined;
   Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק

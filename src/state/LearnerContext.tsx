@@ -9,6 +9,7 @@ import {
   removeMyWord,
   wordOfExercise,
   recordChallenge,
+  recordGame,
   fixCurrentUnit,
   LearnerData,
   newLearner,
@@ -52,6 +53,7 @@ type Learner = LearnerData & {
   // נקודות. perfectLesson = השיעור הושלם בלי טעויות (נספר להישגים)
   earnXp: (amount: number, perfectLesson?: boolean) => void;
   challengeFinished: (score: number) => void;
+  gameFinished: (game: string, score: number, lowerIsBetter: boolean, xp: number, seconds: number) => void;
   resetProgress: () => void;
 };
 
@@ -141,6 +143,8 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     sessionCompleted: (kind, seconds) => setData((d) => recordSessionComplete(d, kind, seconds)),
     earnXp: (amount, perfectLesson) => setData((d) => addXp(d, amount, perfectLesson)),
     challengeFinished: (score) => setData((d) => recordChallenge(d, score)),
+    gameFinished: (game, score, lowerIsBetter, xp, seconds) =>
+      setData((d) => recordGame(d, game, score, lowerIsBetter, xp, seconds)),
     resetProgress: () => {
       clearSaved();
       setData(newLearner);
