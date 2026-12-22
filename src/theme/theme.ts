@@ -1,7 +1,7 @@
 // קובץ העיצוב המרכזי של Mila.
 // כל המסכים לוקחים מכאן צבעים, גדלים ופונטים, כך ששינוי כאן משנה את כל האפליקציה.
 
-import { I18nManager, Platform, TextStyle, ViewStyle } from 'react-native';
+import { Appearance, I18nManager, Platform, TextStyle, ViewStyle } from 'react-native';
 
 // יישור טקסט ל"תחילת השורה": בעברית זה ימין.
 // בטלפון 'left' מתהפך לבד לימין במצב RTL. בדפדפן הוא לא מתהפך, אז כותבים שם 'right' במפורש.
@@ -23,7 +23,9 @@ export const englishText: TextStyle = {
   writingDirection: 'ltr',
 };
 
-export const colors = {
+// ---------- צבעים: מצב בהיר ומצב כהה ----------
+
+export const lightColors = {
   primary: '#0F766E', // טורקיז עמוק: כפתורים ראשיים, כותרות
   primarySoft: '#CCFBF1', // טורקיז רך: רקעים של כרטיסים מודגשים
   accent: '#F97362', // אלמוג: הדגשות, רצף ימים (טקסט כהה מעליו)
@@ -42,7 +44,86 @@ export const colors = {
   primaryDark: '#0B544E',
   successDark: '#059669',
   accentDark: '#E2553F',
+  // רקעים רכים לאריחים ולכרטיסים צבעוניים
+  yellowSoft: '#FEF3C7',
+  gold: '#FCD34D', // הדגשה זהובה (פס היעד היומי, תגים)
+  warmSoft: '#FFF4E8',
+  purpleSoft: '#EDE9FE',
+  pinkSoft: '#FFE4E6',
+  greenSoft: '#DCFCE7',
+  blueSoft: '#DBEAFE',
+  iceSoft: '#E0F2FE',
+  paper: '#FFFDF7', // נייר של תעודה
+  sceneWall: '#DDF1EC', // קיר בסרטונים
+  sceneFloor: '#E8D3B0', // רצפה בסרטונים
+  errorText: '#C2410C', // טקסט של שגיאה
+  calendarMid: '#5EB8AE', // ימים עם למידה בינונית בלוח השנה
 };
+
+// מצב כהה: רקעים כהים, טקסט בהיר, והטורקיז בהיר יותר (כדי שיהיה קריא)
+export const darkColors: typeof lightColors = {
+  primary: '#2DD4BF',
+  primarySoft: '#134E4A',
+  accent: '#FB8A7A',
+  background: '#0F1720',
+  surface: '#1B2430',
+  text: '#F1F5F9',
+  textMuted: '#94A3B8',
+  success: '#34D399',
+  successSoft: '#0B3B2E',
+  accentSoft: '#45211D',
+  chart: '#2DD4BF',
+  border: '#2E3A48',
+  onPrimary: '#042F2E', // טקסט כהה על טורקיז בהיר
+  onAccent: '#1F2937',
+  primaryDark: '#0F766E',
+  successDark: '#059669',
+  accentDark: '#E2553F',
+  yellowSoft: '#3A2E0F',
+  gold: '#FBBF24',
+  warmSoft: '#36261A',
+  purpleSoft: '#2A2147',
+  pinkSoft: '#3F1D27',
+  greenSoft: '#123524',
+  blueSoft: '#1A2B4A',
+  iceSoft: '#0E3147',
+  paper: '#1F2937',
+  sceneWall: '#1E3B3A',
+  sceneFloor: '#3D3122',
+  errorText: '#FDBA74',
+  calendarMid: '#0F766E',
+};
+
+// ---------- בחירת מצב (בהיר / כהה / לפי המכשיר) ----------
+// הבחירה נשמרת בדפדפן. כשמשנים אותה, הדף נטען מחדש עם הצבעים החדשים.
+export type ThemeMode = 'light' | 'dark' | 'system';
+const THEME_KEY = 'mila:theme';
+
+type WebStorage = { getItem: (k: string) => string | null; setItem: (k: string, v: string) => void };
+const storage = (globalThis as unknown as { localStorage?: WebStorage }).localStorage;
+
+function savedThemeMode(): ThemeMode {
+  try {
+    const value = storage?.getItem(THEME_KEY);
+    if (value === 'light' || value === 'dark' || value === 'system') return value;
+  } catch {
+    // אין גישה לאחסון: נשארים במצב בהיר
+  }
+  return 'light';
+}
+
+export const themeMode: ThemeMode = savedThemeMode();
+export const isDark = themeMode === 'dark' || (themeMode === 'system' && Appearance.getColorScheme() === 'dark');
+export const colors = isDark ? darkColors : lightColors;
+
+// האם אפשר להחליף מצב (כרגע רק בדפדפן)
+export const canChangeTheme = !!storage;
+
+export function setThemeMode(mode: ThemeMode) {
+  storage?.setItem(THEME_KEY, mode);
+  // הצבעים נקבעים כשהאפליקציה עולה, אז טוענים את הדף מחדש
+  (globalThis as unknown as { location?: { reload: () => void } }).location?.reload();
+}
 
 export const fonts = {
   regular: 'Rubik_400Regular',

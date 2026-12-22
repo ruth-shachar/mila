@@ -86,12 +86,12 @@ export default function HomeScreen() {
 
   // אריחי גישה מהירה
   const tiles = [
-    { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: '#DBEAFE', onPress: () => navigation.navigate('Talk') },
-    { emoji: '🎮', title: 'משחקים', detail: 'זיכרון, מילה מבולגנת, אתגר', color: '#FEF3C7', onPress: () => navigation.navigate('Games') },
-    { emoji: '📇', title: 'שיחון', detail: 'משפטים לכל מצב בחיים', color: '#FFE4E6', onPress: () => navigation.navigate('Phrasebook') },
+    { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: colors.blueSoft, onPress: () => navigation.navigate('Talk') },
+    { emoji: '🎮', title: 'משחקים', detail: 'זיכרון, מילה מבולגנת, אתגר', color: colors.yellowSoft, onPress: () => navigation.navigate('Games') },
+    { emoji: '📇', title: 'שיחון', detail: 'משפטים לכל מצב בחיים', color: colors.pinkSoft, onPress: () => navigation.navigate('Phrasebook') },
     { emoji: '🗣️', title: 'מעבדת הגייה', detail: 'th, v/w, ship/sheep', color: colors.primarySoft, onPress: () => navigation.navigate('Pronunciation') },
-    { emoji: '📖', title: 'סיפורים', detail: '12 סיפורים לפי רמה', color: '#DCFCE7', onPress: () => navigation.navigate('Stories') },
-    { emoji: '📒', title: 'המילים שלי', detail: `${Object.keys(learner.myWords).length} מילים`, color: '#EDE9FE', onPress: () => navigation.navigate('MyWords') },
+    { emoji: '📖', title: 'סיפורים', detail: '12 סיפורים לפי רמה', color: colors.greenSoft, onPress: () => navigation.navigate('Stories') },
+    { emoji: '📒', title: 'המילים שלי', detail: `${Object.keys(learner.myWords).length} מילים`, color: colors.purpleSoft, onPress: () => navigation.navigate('MyWords') },
     { emoji: '📘', title: 'דקדוק', detail: `רמה ${learner.level}`, color: colors.accentSoft, onPress: () => navigation.navigate('Tabs', { screen: 'Grammar' }) },
   ];
 
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
   goal: { gap: 6, marginTop: spacing.md },
   goalTop: { flexDirection: 'row', justifyContent: 'space-between' },
   goalTrack: { height: 10, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.25)', overflow: 'hidden' },
-  goalFill: { height: '100%', borderRadius: radius.pill, backgroundColor: '#FCD34D' },
+  goalFill: { height: '100%', borderRadius: radius.pill, backgroundColor: colors.gold },
 
   // כרטיס "ממשיכים"
   continueCard: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface, ...SHADOW },
@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
 
   // מילת היום
   wordCard: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface, ...SHADOW },
-  wordBadge: { alignSelf: 'flex-start', backgroundColor: '#FCD34D', borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 },
+  wordBadge: { alignSelf: 'flex-start', backgroundColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 },
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   wordEmoji: { fontSize: 44, lineHeight: 56 },
   wordExample: { padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.background, gap: 2 },

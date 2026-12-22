@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 70,
     borderRadius: radius.sm,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.yellowSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },

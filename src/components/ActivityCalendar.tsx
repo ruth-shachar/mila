@@ -18,7 +18,7 @@ function toKey(d: Date) {
 // צבע לפי כמה תרגילים נעשו באותו יום
 function shade(exercises: number): string {
   if (exercises >= 30) return colors.primary;
-  if (exercises >= 10) return '#5EB8AE';
+  if (exercises >= 10) return colors.calendarMid;
   if (exercises > 0) return colors.primarySoft;
   return colors.background;
 }

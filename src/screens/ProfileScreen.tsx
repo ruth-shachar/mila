@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   stat: { flex: 1, alignItems: 'center', gap: 2 },
   center: { textAlign: 'center' },
   flex: { flex: 1 },
-  freezeBox: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: '#E0F2FE' },
+  freezeBox: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.iceSoft },
   freezeEmoji: { fontSize: 30, lineHeight: 40 },
   certRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs },
   certEmoji: { fontSize: 24, lineHeight: 32 },

@@ -15,7 +15,7 @@ type Props = {
 };
 
 // צבעי הסצנה: קיר בהיר ורצפת עץ
-const SCENE = { wall: '#DDF1EC', floor: '#E8D3B0' };
+const SCENE = { wall: colors.sceneWall, floor: colors.sceneFloor };
 
 // אנימציה: בדפדפן אין "native driver", אז משתמשים בו רק בטלפון
 const useNativeDriver = Platform.OS !== 'web';

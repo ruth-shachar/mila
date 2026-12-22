@@ -1,9 +1,10 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import AppText from './AppText';
+import Logo from './Logo';
 import { currentStreak } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
-import { colors, fonts, radius, spacing } from '../theme/theme';
+import { colors, radius, spacing } from '../theme/theme';
 
 // האייקונים של הלשוניות (לפי שם המסך)
 const ICONS: Record<string, string> = { Home: '🏠', Map: '🗺️', Grammar: '📘', Review: '🔁', Profile: '👤' };
@@ -41,7 +42,9 @@ export default function SideBar({ state, descriptors, navigation }: BottomTabBar
 
   return (
     <View style={styles.bar}>
-      <AppText style={styles.logo}>Mila</AppText>
+      <View style={styles.logo}>
+        <Logo size={40} />
+      </View>
       <AppText variant="caption" style={styles.tagline}>אנגלית שבאמת מדברים</AppText>
 
       {/* הרשימה נגללת לבד אם המסך נמוך, בלי פס גלילה */}
@@ -95,7 +98,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   flex: { flex: 1 },
-  logo: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 44, color: colors.primary, paddingHorizontal: spacing.sm },
+  logo: { paddingHorizontal: spacing.sm, marginBottom: 4 },
   tagline: { paddingHorizontal: spacing.sm, marginBottom: spacing.md },
   items: { gap: 4, paddingBottom: spacing.md },
   section: { paddingHorizontal: spacing.sm, marginTop: spacing.md, marginBottom: 2 },

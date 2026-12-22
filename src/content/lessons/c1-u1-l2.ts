@@ -1,0 +1,105 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 1 · שיעור 2: הלוואי ש…
+// בסיפור: נועה מפספסת דדליין חשוב, ומרטין מספר לה על הטעויות שלו.
+export const lesson: LessonContent = {
+  id: 'c1-u1-l2',
+  title: 'הלוואי ש…',
+  subtitle: 'I wish · If only · I\'d rather',
+  tip: {
+    title: 'משאלות וחרטות',
+    points: [
+      { text: 'משאלה על ההווה (שזה יהיה אחרת עכשיו): wish ועבר.', example: 'I wish I had more time.' },
+      { text: 'חרטה על העבר: wish ו-had וצורה שלישית.', example: "I wish I hadn't sent that email." },
+      { text: 'תלונה על מישהו אחר: wish ו-would.', example: 'I wish you would listen to me.' },
+      { text: 'If only זה אותו דבר, אבל רגשי יותר:', example: 'If only I had checked the facts!' },
+    ],
+    examples: [
+      { en: 'I wish I could turn back time.', he: 'הלוואי שיכולתי להחזיר את הזמן לאחור.' },
+      { en: "If only I'd listened to you.", he: 'הלוואי שהייתי מקשיב/ה לך.' },
+      { en: "I'd rather you didn't tell anyone.", he: 'הייתי מעדיף/ה שלא תספר/י לאף אחד.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u1-l2-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The missed deadline',
+      place: '⏰',
+      props: ['💻', '🗞️', '☕'],
+      lines: [
+        { speaker: 'Noa', text: "I missed the deadline by ten minutes. I wish I'd started earlier.", translation: 'פספסתי את הדדליין בעשר דקות. הלוואי שהייתי מתחילה מוקדם יותר.', show: '⏱️' },
+        { speaker: 'Martin', text: 'If only that were my worst mistake! Twenty years ago I printed the wrong name on the front page.', translation: 'הלוואי שזו הייתה הטעות הכי גרועה שלי! לפני עשרים שנה הדפסתי שם לא נכון בעמוד הראשון.', show: '🗞️😱' },
+        { speaker: 'Noa', text: 'Really? What happened?', translation: 'באמת? מה קרה?' },
+        { speaker: 'Martin', text: 'I wish I could say it was fine. It wasn’t. But I never made that mistake again.', translation: 'הלוואי שיכולתי להגיד שהכול היה בסדר. זה לא היה. אבל אף פעם לא עשיתי את הטעות הזאת שוב.' },
+        { speaker: 'Martin', text: "I'd rather you learned from my mistakes than from your own.", translation: 'הייתי מעדיף שתלמדי מהטעויות שלי ולא מהטעויות שלך.', show: '🎓' },
+      ],
+      questions: [
+        { question: 'בכמה זמן נועה פספסה את הדדליין?', options: ['בעשר דקות', 'ביום שלם', 'בשעה'], correctIndex: 0 },
+        { question: 'מה הייתה הטעות של מרטין?', options: ['הוא איחר לעבודה', 'הוא הדפיס שם לא נכון בעמוד הראשון', 'הוא איבד את המחשב'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u1-l2-e2',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I wish I ___ more time to finish the article.',
+      translation: 'הלוואי שהיה לי יותר זמן לסיים את הכתבה.',
+      options: ['have', 'had', 'would have'],
+      correctIndex: 1,
+      explanation: 'משאלה על ההווה: wish + עבר (had).',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u1-l2-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "I wish I ___ sent that email. It was a terrible idea.",
+      translation: 'הלוואי שלא הייתי שולח/ת את המייל הזה. זה היה רעיון נורא.',
+      options: ["didn't", "hadn't", "haven't"],
+      correctIndex: 1,
+      explanation: 'חרטה על העבר: wish + had + צורה שלישית.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u1-l2-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I wish you ___ stop interrupting me.',
+      translation: 'הלוואי שתפסיק/י להפריע לי.',
+      options: ['will', 'would', 'did'],
+      correctIndex: 1,
+      explanation: 'תלונה על התנהגות של מישהו אחר: wish + would.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u1-l2-e5',
+      prompt: 'איך אומרים באנגלית?',
+      word: 'הלוואי שהייתי מקשיב/ה לך!',
+      options: ['If only I listened to you!', "If only I'd listened to you!", 'If only I will listen to you!', 'If only I have listened to you!'],
+      correctIndex: 1,
+    },
+    {
+      type: 'order',
+      id: 'c1-u1-l2-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'הייתי מעדיף/ה שלא תספר/י לאף אחד.',
+      answer: ["I'd", 'rather', 'you', "didn't", 'tell', 'anyone.'],
+      extras: ["don't"],
+    },
+    {
+      type: 'listen',
+      id: 'c1-u1-l2-e7',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "I wish I'd started earlier.",
+      options: ["I wish I'd started earlier.", 'I wish I start earlier.', "I wish I'd stayed later."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u1-l2-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I wish I'd started earlier.",
+      translation: 'הלוואי שהייתי מתחיל/ה מוקדם יותר.',
+    },
+  ],
+};

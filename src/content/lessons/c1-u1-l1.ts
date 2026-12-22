@@ -1,0 +1,105 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 1 · שיעור 1: תעלומה במערכת
+// בסיפור: שנים אחר כך. נועה עובדת בעיתון בלונדון, ומישהו השאיר על השולחן שלה מעטפה מסתורית.
+export const lesson: LessonContent = {
+  id: 'c1-u1-l1',
+  title: 'תעלומה במערכת',
+  subtitle: "must have · can't have · might have",
+  tip: {
+    title: 'מסיקים מסקנות על העבר',
+    points: [
+      { text: 'כשאנחנו כמעט בטוחים שמשהו קרה, אומרים must have וצורה שלישית:', example: 'Someone must have left it here.' },
+      { text: 'כשאנחנו בטוחים שזה לא קרה, אומרים can\'t have:', example: "Martin can't have written it. He was in Paris." },
+      { text: 'כשזה רק אפשרי, אומרים might have או could have:', example: 'It might have come from a reader.' },
+      { text: 'חרטה או ביקורת על מה שלא נעשה, אומרים should have:', example: 'I should have locked my desk.' },
+    ],
+    examples: [
+      { en: 'She must have been exhausted.', he: 'היא בטח הייתה מותשת.' },
+      { en: "He can't have seen us.", he: 'אין סיכוי שהוא ראה אותנו.' },
+      { en: 'You should have told me earlier.', he: 'היית צריך/ה לספר לי קודם.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u1-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The mysterious envelope',
+      place: '📰',
+      props: ['🗞️', '💻', '☕'],
+      lines: [
+        { speaker: 'Noa', text: 'Martin, someone must have left this envelope on my desk last night.', translation: 'מרטין, מישהו בטח השאיר את המעטפה הזאת על השולחן שלי אתמול בלילה.', show: '✉️' },
+        { speaker: 'Martin', text: "It can't have been anyone from the team. Everyone left at six.", translation: 'זה לא יכול להיות מישהו מהצוות. כולם יצאו בשש.', show: '🕕' },
+        { speaker: 'Noa', text: 'Then the cleaner might have let someone in.', translation: 'אז אולי המנקה הכניס מישהו.', show: '🧹' },
+        { speaker: 'Martin', text: "Whoever it was, they must have known you'd be interested.", translation: 'מי שזה לא יהיה, הוא בטח ידע שזה יעניין אותך.', show: '🕵️' },
+        { speaker: 'Noa', text: 'Look, it’s a tip about the old bakery on our street!', translation: 'תראה, זה מידע על המאפייה הישנה ברחוב שלנו!', show: '🥖' },
+      ],
+      questions: [
+        { question: 'מתי כולם יצאו מהמשרד?', options: ['בשש', 'בחצות', 'בשמונה'], correctIndex: 0 },
+        { question: 'על מה המידע במעטפה?', options: ['על פוליטיקאי', 'על המאפייה הישנה', 'על בית הקפה של קייט'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u1-l1-e2',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The door was open. Someone ___ have forgotten to lock it.',
+      translation: 'הדלת הייתה פתוחה. מישהו בטח שכח לנעול אותה.',
+      options: ['must', "can't", 'should'],
+      correctIndex: 0,
+      explanation: 'מסקנה כמעט בטוחה = must have.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u1-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "Martin ___ have written it. He was in Paris all week.",
+      translation: 'מרטין לא יכול היה לכתוב את זה. הוא היה בפריז כל השבוע.',
+      options: ["can't", 'must', 'might'],
+      correctIndex: 0,
+      explanation: "בטוחים שלא קרה = can't have.",
+    },
+    {
+      type: 'fill',
+      id: 'c1-u1-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I ___ have backed up my files. Now everything is gone!',
+      translation: 'הייתי צריך/ה לגבות את הקבצים. עכשיו הכול נמחק!',
+      options: ['should', 'must', 'might'],
+      correctIndex: 0,
+      explanation: 'חרטה = should have.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u1-l1-e5',
+      prompt: 'איך אומרים באנגלית?',
+      word: 'אולי הם כבר יצאו.',
+      options: ['They might have already left.', 'They must leave already.', 'They might already leaving.', 'They should left already.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'order',
+      id: 'c1-u1-l1-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'היא בטח הייתה מותשת.',
+      answer: ['She', 'must', 'have', 'been', 'exhausted.'],
+      extras: ['was'],
+    },
+    {
+      type: 'listen',
+      id: 'c1-u1-l1-e7',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "It can't have been anyone from the team.",
+      options: ["It can't have been anyone from the team.", 'It could have been anyone from the team.', 'It must have been someone from the team.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u1-l1-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Someone must have left this envelope on my desk.',
+      translation: 'מישהו בטח השאיר את המעטפה הזאת על השולחן שלי.',
+    },
+  ],
+};

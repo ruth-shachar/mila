@@ -40,6 +40,14 @@ export const lessonFacts: Record<string, Fact> = {
   'b2-u1-l2': { emoji: '🕯️', title: 'Used to ו-would', text: 'דוברי אנגלית משתמשים ב-would כשהם נזכרים בזיכרונות נעימים מהעבר. זה נשמע כמעט כמו התחלה של סיפור.', en: 'We would sit by the fire for hours.' },
   'b2-u1-l3': { emoji: '🏰', title: 'אוניברסיטה עתיקה', text: 'אוניברסיטת אדינבורו נוסדה ב-1583 והיא אחת העתיקות בעולם. צ׳ארלס דרווין למד בה (ולא סיים!).', en: 'It was founded in 1583.' },
   'b2-u1-l4': { emoji: '🎭', title: 'הפסטיבל הכי גדול בעולם', text: 'פסטיבל Fringe באדינבורו הוא פסטיבל האמנות הגדול בעולם: אלפי הופעות בכל אוגוסט, ברחובות, בפאבים ואפילו בשירותים ציבוריים!', en: 'the Edinburgh Fringe' },
+  'b2-u2-l1': { emoji: '🎓', title: 'מועדוני דיבייט', text: 'למועדון הדיבייט של אוקספורד (Oxford Union) הגיעו לדבר נשיאים, מדענים ואפילו אלברט איינשטיין!', en: 'the Oxford Union' },
+  'b2-u2-l2': { emoji: '😅', title: 'Hindsight', text: 'יש באנגלית מילה לחוכמה שבאה רק אחרי מעשה: hindsight. ואומרים: "Hindsight is 20/20", כלומר בדיעבד הכול ברור.', en: 'Hindsight is 20/20.' },
+  'b2-u2-l3': { emoji: '🏛️', title: 'Hear, hear!', text: 'בפרלמנט הבריטי לא מוחאים כפיים. מי שמסכים עם הדובר קורא "Hear, hear!".', en: 'Hear, hear!' },
+  'b2-u2-l4': { emoji: '🏆', title: 'Over the moon', text: 'כשבריטים שמחים במיוחד הם אומרים שהם over the moon, כלומר "מעל הירח".', en: "I'm over the moon!" },
+  'c1-u1-l1': { emoji: '🗞️', title: 'Scoop', text: 'בעיתונות, scoop זו כתבה בלעדית שאף עיתון אחר עוד לא פרסם. כל עיתונאי חולם על אחת כזאת.', en: "It's a scoop!" },
+  'c1-u1-l2': { emoji: '⏰', title: 'Deadline', text: 'המילה deadline הופיעה במאה ה-19 כ"קו מוות" בבתי כלא. היום זה פשוט מועד אחרון, אבל לפעמים זה עדיין מרגיש ככה 😅', en: 'Tight deadline!' },
+  'c1-u1-l3': { emoji: '✍️', title: 'Headlinese', text: 'לכותרות בעיתונים בריטיים יש "שפה" משלהן: מילים קצרות ודרמטיות כמו slam, vow ו-axe. למשל: "PM vows to axe tax".', en: 'PM vows to axe tax' },
+  'c1-u1-l4': { emoji: '🥖', title: 'The best thing since sliced bread', text: 'כשמשהו מעולה ומהפכני אומרים שהוא "the best thing since sliced bread", הדבר הכי טוב מאז הלחם הפרוס.', en: 'the best thing since sliced bread' },
   'b1-u1-l4': { emoji: '☕', title: 'הזמנה בבית קפה', text: 'בבית קפה בריטי לא אומרים "תן לי קפה". אומרים Could I have…? או I\'d like…, ותמיד מוסיפים please.', en: "Could I have a flat white, please?" },
 };
 

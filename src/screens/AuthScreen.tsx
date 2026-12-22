@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import TextField from '../components/TextField';
+import Logo from '../components/Logo';
 import { emailError, nameError, passwordError } from '../services/auth';
 import { useLearner } from '../state/LearnerContext';
 import { colors, fonts, radius, spacing } from '../theme/theme';
@@ -73,7 +74,7 @@ export default function AuthScreen() {
     <ScrollView style={styles.page} contentContainerStyle={styles.pageContent} keyboardShouldPersistTaps="handled">
       {/* החלק העליון: הלוגו והדמויות */}
       <View style={[styles.hero, { paddingTop: insets.top + spacing.xl }]}>
-        <AppText style={styles.logo}>Mila</AppText>
+        <Logo size={64} textColor={colors.onPrimary} />
         <AppText variant="subtitle" color={colors.onPrimary} style={styles.center}>
           אנגלית שבאמת מדברים 💬
         </AppText>

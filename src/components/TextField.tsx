@@ -13,7 +13,7 @@ type Props = {
 } & Pick<TextInputProps, 'placeholder' | 'keyboardType' | 'autoComplete' | 'autoCapitalize' | 'onSubmitEditing' | 'returnKeyType'>;
 
 // צבע טקסט לשגיאה: כתום כהה, קריא על רקע בהיר (האלמוג הרגיל בהיר מדי לטקסט)
-const ERROR_TEXT = '#C2410C';
+const ERROR_TEXT = colors.errorText;
 
 // שדה טקסט עם כותרת, מצב מודגש כשכותבים בו, והודעת שגיאה.
 export default function TextField({ label, value, onChangeText, error, secure = false, ltr = false, ...rest }: Props) {

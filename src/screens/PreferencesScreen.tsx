@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Appearance, Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
@@ -10,13 +10,29 @@ import TextField from '../components/TextField';
 import { levelInfo } from '../content/levels';
 import { LEVELS } from '../content/types';
 import { useState } from 'react';
-import { colors, spacing } from '../theme/theme';
+import {
+  canChangeTheme,
+  colors,
+  darkColors,
+  lightColors,
+  setThemeMode,
+  spacing,
+  themeMode,
+  type ThemeMode,
+} from '../theme/theme';
+import ThemePreview from '../components/ThemePreview';
+
+// הצבעים של כל מצב, בשביל התצוגה המקדימה
+const paletteFor = (mode: ThemeMode) =>
+  mode === 'dark' || (mode === 'system' && Appearance.getColorScheme() === 'dark') ? darkColors : lightColors;
 
 // עריכת ההעדפות מהשאלון: מטרה, מה לשפר, וכמה זמן ביום. כל שינוי נשמר מיד.
 export default function PreferencesScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
   const [name, setName] = useState(learner.name);
+  // המראה שנבחר (עוד לא הוחל: מוחל רק אחרי "אישור")
+  const [pendingTheme, setPendingTheme] = useState<ThemeMode>(themeMode);
 
   return (
     <Screen>
@@ -84,6 +100,34 @@ export default function PreferencesScreen() {
           />
         ))}
       </View>
+
+      {canChangeTheme && (
+        <>
+          <AppText variant="subtitle">מראה</AppText>
+          <View style={styles.group}>
+            {[
+              { mode: 'light' as const, emoji: '☀️', label: 'בהיר' },
+              { mode: 'dark' as const, emoji: '🌙', label: 'כהה' },
+              { mode: 'system' as const, emoji: '💻', label: 'לפי המכשיר' },
+            ].map((o) => (
+              <OptionCard
+                key={o.mode}
+                emoji={o.emoji}
+                label={o.label}
+                hint={o.mode === themeMode ? 'המצב הנוכחי' : undefined}
+                selected={pendingTheme === o.mode}
+                onPress={() => setPendingTheme(o.mode)}
+              />
+            ))}
+          </View>
+          {/* תצוגה מקדימה: רואים איך זה ייראה לפני שמחליפים */}
+          <AppText variant="caption">תצוגה מקדימה:</AppText>
+          <ThemePreview palette={paletteFor(pendingTheme)} />
+          {pendingTheme !== themeMode && (
+            <Button title="✓ אישור והחלפה" onPress={() => setThemeMode(pendingTheme)} />
+          )}
+        </>
+      )}
 
       <AppText variant="subtitle">צלילים</AppText>
       <View style={styles.group}>

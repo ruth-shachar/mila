@@ -110,5 +110,5 @@ const styles = StyleSheet.create({
   tileEmoji: { fontSize: 36, lineHeight: 46 },
   // הרמה של המצב. מעל הרמה שלך: מסגרת כתומה עדינה
   levelBadge: { paddingHorizontal: spacing.sm, borderRadius: radius.pill, backgroundColor: colors.background },
-  levelHigh: { backgroundColor: '#FEF3C7' },
+  levelHigh: { backgroundColor: colors.yellowSoft },
 });

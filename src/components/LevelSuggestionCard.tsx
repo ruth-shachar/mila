@@ -39,7 +39,7 @@ export default function LevelSuggestionCard() {
 
 const styles = StyleSheet.create({
   card: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.lg, borderWidth: 2 },
-  up: { backgroundColor: '#FEF3C7', borderColor: '#FCD34D' },
+  up: { backgroundColor: colors.yellowSoft, borderColor: colors.gold },
   down: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   buttons: { flexDirection: 'row', gap: spacing.sm },
   flex: { flex: 1 },

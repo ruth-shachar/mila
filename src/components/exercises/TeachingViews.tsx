@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   textCenter: { textAlign: 'center' },
   card: { gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg },
   learnCard: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.primarySoft },
-  factCard: { backgroundColor: '#FFF4E8', borderWidth: 2, borderColor: colors.accentSoft },
+  factCard: { backgroundColor: colors.warmSoft, borderWidth: 2, borderColor: colors.accentSoft },
   badgeRow: { flexDirection: 'row' },
   badge: {
     alignSelf: 'flex-start',

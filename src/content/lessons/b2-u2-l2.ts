@@ -1,0 +1,115 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 2 · שיעור 2: אילו הייתי יודעת…
+// בסיפור: הקבוצה של נועה מפסידה בסיבוב הראשון, וכולם חושבים מה היו עושים אחרת.
+export const lesson: LessonContent = {
+  id: 'b2-u2-l2',
+  title: 'אילו הייתי יודעת…',
+  subtitle: 'Third Conditional: If I had known, I would have…',
+  tip: {
+    title: 'תנאי בעבר (Third Conditional)',
+    points: [
+      { text: 'מדברים על עבר שלא קרה, ועל מה שהיה קורה אילו. If + had + צורה שלישית:', example: 'If we had practised more…' },
+      { text: 'ובחלק השני: would have + צורה שלישית:', example: '…we would have won.' },
+      { text: 'אפשר גם בשלילה, למשל כדי לדבר על חרטה:', example: "If I hadn't been so nervous, I wouldn't have forgotten." },
+      { text: 'בדיבור מקצרים: would have → would\'ve, ו-had → \'d.', example: "If I'd known, I would've come." },
+    ],
+    examples: [
+      { en: 'If we had prepared better, we would have won.', he: 'אילו התכוננו טוב יותר, היינו מנצחים.' },
+      { en: "If she hadn't helped me, I would have failed.", he: 'אילו היא לא הייתה עוזרת לי, הייתי נכשל/ת.' },
+      { en: 'What would you have done?', he: 'מה את/ה היית עושה?' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u2-l2-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'After the first round',
+      place: '😔',
+      props: ['🏆', '📋', '☕'],
+      lines: [
+        { speaker: 'Priya', text: "We lost by one point. One point!", translation: 'הפסדנו בנקודה אחת. נקודה אחת!', show: '1️⃣' },
+        { speaker: 'Noa', text: "If I hadn't been so nervous, I wouldn't have forgotten my best argument.", translation: 'אילו לא הייתי כל כך לחוצה, לא הייתי שוכחת את הטיעון הכי טוב שלי.', show: '😰' },
+        { speaker: 'Priya', text: 'And if we had practised more, we would have been faster.', translation: 'ואילו התאמנו יותר, היינו מהירות יותר.' },
+        { speaker: 'Sam', text: "Hey! If you hadn't lost, you wouldn't have learned so much!", translation: 'היי! אילו לא הייתן מפסידות, לא הייתן לומדות כל כך הרבה!', show: '📞😄' },
+        { speaker: 'Noa', text: "You're right, Sam. Next time we'll be ready.", translation: 'אתה צודק, סאם. בפעם הבאה נהיה מוכנות.', show: '💪' },
+      ],
+      questions: [
+        { question: 'בכמה הן הפסידו?', options: ['בנקודה אחת', 'בעשר נקודות', 'הן ניצחו'], correctIndex: 0 },
+        { question: 'מה נועה שכחה בגלל הלחץ?', options: ['את השם שלה', 'את הטיעון הכי טוב שלה', 'את הרשימות'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u2-l2-e2',
+      prompt: 'השלימו את המשפט',
+      sentence: 'If we ___ practised more, we would have won.',
+      translation: 'אילו התאמנו יותר, היינו מנצחים.',
+      options: ['have', 'had', 'would'],
+      correctIndex: 1,
+      explanation: 'בחלק של If: had + צורה שלישית.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u2-l2-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'If I had known, I would ___ come earlier.',
+      translation: 'אילו הייתי יודע/ת, הייתי בא/ה מוקדם יותר.',
+      options: ['have', 'had', 'be'],
+      correctIndex: 0,
+      explanation: 'בחלק השני: would have + צורה שלישית.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u2-l2-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "If she hadn't helped me, I would have ___.",
+      translation: 'אילו היא לא הייתה עוזרת לי, הייתי נכשל/ת.',
+      options: ['fail', 'failed', 'failing'],
+      correctIndex: 1,
+      explanation: 'would have + צורה שלישית: failed.',
+    },
+    {
+      type: 'choice',
+      id: 'b2-u2-l2-e5',
+      prompt: 'איך אומרים באנגלית?',
+      word: 'מה את/ה היית עושה במקומי?',
+      options: [
+        'What would you do in my place?',
+        'What would you have done in my place?',
+        'What will you have done in my place?',
+        'What had you done in my place?',
+      ],
+      correctIndex: 1,
+    },
+    {
+      type: 'dialogue',
+      id: 'b2-u2-l2-e6',
+      prompt: 'את/ה נועה. בחרו מה לענות',
+      scene: '☕ פרייה מאוכזבת אחרי ההפסד',
+      lines: [
+        { kind: 'say', speaker: 'Priya', text: 'I should never have chosen that topic.', translation: 'אף פעם לא הייתי צריכה לבחור את הנושא הזה.' },
+        { kind: 'choose', options: ["If you hadn't chosen it, we wouldn't have reached the final round.", "If you don't choose it, we don't reach.", 'If you chose it, we reach.'], correctIndex: 0 },
+        { kind: 'say', speaker: 'Priya', text: 'Hmm, that’s true. What would you have done differently?', translation: 'הממ, זה נכון. מה את היית עושה אחרת?' },
+        { kind: 'choose', options: ['I would have slept more the night before!', 'I will sleep more yesterday!', 'I would sleep more before!'], correctIndex: 0 },
+        { kind: 'say', speaker: 'Priya', text: 'Ha! Me too.', translation: 'חה! גם אני.' },
+      ],
+    },
+    {
+      type: 'order',
+      id: 'b2-u2-l2-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'אילו התכוננו טוב יותר, היינו מנצחים.',
+      answer: ['If', 'we', 'had', 'prepared', 'better,', 'we', 'would', 'have', 'won.'],
+      extras: ['will'],
+    },
+    {
+      type: 'speak',
+      id: 'b2-u2-l2-e8',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'If I had known, I would have come earlier.',
+      translation: 'אילו הייתי יודע/ת, הייתי בא/ה מוקדם יותר.',
+    },
+  ],
+};

@@ -68,7 +68,7 @@ export default function TalkScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
-  notice: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: '#FEF3C7' },
+  notice: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.yellowSoft },
   list: { gap: spacing.sm },
   card: {
     flexDirection: 'row',

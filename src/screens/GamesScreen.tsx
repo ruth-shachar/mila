@@ -15,11 +15,11 @@ export default function GamesScreen() {
   const games = [
     {
       emoji: '⚡', title: 'אתגר 60 שניות', description: 'כמה מילים תתרגם/י בדקה אחת?',
-      best: `שיא: ${learner.bestChallenge}`, color: '#FEF3C7', onPress: () => navigation.navigate('Challenge'),
+      best: `שיא: ${learner.bestChallenge}`, color: colors.yellowSoft, onPress: () => navigation.navigate('Challenge'),
     },
     {
       emoji: '🃏', title: 'משחק זיכרון', description: 'הופכים קלפים ומוצאים כל מילה והתרגום שלה',
-      best: memoryBest !== undefined ? `שיא: ${memoryBest} מהלכים` : 'עוד אין שיא', color: '#EDE9FE', onPress: () => navigation.navigate('MemoryGame'),
+      best: memoryBest !== undefined ? `שיא: ${memoryBest} מהלכים` : 'עוד אין שיא', color: colors.purpleSoft, onPress: () => navigation.navigate('MemoryGame'),
     },
     {
       emoji: '🔤', title: 'מילה מבולגנת', description: 'מסדרים את האותיות לפי הרמז',

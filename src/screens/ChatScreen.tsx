@@ -261,10 +261,10 @@ const styles = StyleSheet.create({
   them: { backgroundColor: colors.surface, borderBottomLeftRadius: 4, flexShrink: 1 },
   me: { backgroundColor: colors.primary, borderBottomRightRadius: 4 },
   tools: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  correction: { gap: 4, padding: spacing.sm, borderRadius: radius.md, backgroundColor: '#FFF4E8' },
+  correction: { gap: 4, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.warmSoft },
   correctedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   errorBox: { padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.accentSoft },
-  notConnected: { padding: spacing.md, backgroundColor: '#FEF3C7' },
+  notConnected: { padding: spacing.md, backgroundColor: colors.yellowSoft },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
