@@ -3,7 +3,8 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import AppText from '../AppText';
 import SpeakButton from '../SpeakButton';
 import type { WriteExercise } from '../../content/types';
-import { checkWriting, MarkStatus } from '../../services/writing';
+import WriteFeedback from '../WriteFeedback';
+import { checkWriting } from '../../services/writing';
 import { colors, englishText, fonts, ltrRow, radius, spacing } from '../../theme/theme';
 
 type Props = {
@@ -11,9 +12,6 @@ type Props = {
   checked: boolean; // האם כבר לחצו "בדיקה"
   onAnswerChange: (isCorrect: boolean | null) => void;
 };
-
-// הצבע של כל מילה אחרי הבדיקה: ירוק = נכון, אלמוג = משהו לא נכון
-const markColor = (status: MarkStatus) => (status === 'ok' ? colors.successSoft : colors.accentSoft);
 
 // תרגיל כתיבה: מקלידים את המשפט באנגלית. אחרי הבדיקה רואים בדיוק איפה הטעות.
 export default function WriteExerciseView({ exercise, checked, onAnswerChange }: Props) {
@@ -49,20 +47,7 @@ export default function WriteExerciseView({ exercise, checked, onAnswerChange }:
       />
       {!checked && <AppText variant="caption">שימו לב לאות גדולה בהתחלה ולסימן בסוף המשפט ✍️</AppText>}
 
-      {result && !result.correct && (
-        <View style={styles.result}>
-          <View style={[{ flexDirection: ltrRow }, styles.marks]}>
-            {result.marks.map((m, i) => (
-              <View key={i} style={[styles.mark, { backgroundColor: markColor(m.status) }]}>
-                <AppText style={englishText}>{m.text}</AppText>
-              </View>
-            ))}
-          </View>
-          {result.notes.map((note) => (
-            <AppText key={note} variant="caption" color={colors.text}>{note}</AppText>
-          ))}
-        </View>
-      )}
+      {result && !result.correct && <WriteFeedback result={result} />}
 
       {checked && (
         <View style={[{ flexDirection: ltrRow }, styles.answerRow]}>
@@ -91,9 +76,6 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   inputDone: { opacity: 0.8 },
-  result: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface },
-  marks: { flexWrap: 'wrap', gap: spacing.xs },
-  mark: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm },
   answerRow: { alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
 });

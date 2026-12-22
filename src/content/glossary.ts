@@ -84,4 +84,10 @@ export const glossary: [string, string][] = [
   ['march', 'מרץ, לצעוד'], ['wow', 'וואו'], ['sound', 'להישמע, צליל'], ['queen', 'מלכה'], ['appreciate', 'להעריך, להודות על'],
   ['faithfully', 'בנאמנות (Yours faithfully = בכבוד רב)'], ['cancelled', 'ביטל'], ['staying', 'נשאר/ת'], ['watching', 'צופה, צופים'],
   ['bulldozers', 'דחפורים'], ["weren't", 'לא היו... (were not)'], ['fewer', 'פחות (במספר)'],
+  ['wonderful', 'נפלא'], ['twice', 'פעמיים'], ["shouldn't", 'לא כדאי (should not)'], ['pancakes', 'פנקייקים'], ['ought', 'כדאי (ought to)'],
+  ['pros', 'יתרונות, בעד'], ['cons', 'חסרונות, נגד'], ['pro', 'בעד, יתרון'], ['con', 'נגד, חיסרון'], ['matters', 'חשוב, משנה'],
+  ['show', 'להראות, הצגה'], ['shows', 'מראה'], ['jokes', 'בדיחות'], ['touch', 'מגע (keep in touch = לשמור על קשר)'], ['properly', 'כמו שצריך'],
+  ['herald', 'מבשר (שם של עיתון)'], ['offering', 'מציע'], ["you've", 'את/ה... (you have)'], ['paper', 'נייר, עיתון'], ['won', 'ניצח/ה'],
+  ['questions', 'שאלות'], ['interns', 'מתמחים'], ['email', 'מייל'], ['remember', 'לזכור'], ['smiling', 'מחייך/ת'],
+  ['busy', 'עסוק'], ["we'd", 'אנחנו... (we would)'], ['thought', 'חשב/ה, מחשבה'], ['forward', 'קדימה (look forward to = לצפות ל־)'],
 ];

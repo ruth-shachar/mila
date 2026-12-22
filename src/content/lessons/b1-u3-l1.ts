@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// B1 · יחידה 3 · שיעור 1: מכתב מהאוניברסיטה
+// בסיפור: נועה קיבלה מכתב: התקבלה לאוניברסיטה באדינבורו! אבל היא עוד לא סיפרה לקייט.
+export const lesson: LessonContent = {
+  id: 'b1-u3-l1',
+  title: 'מכתב מהאוניברסיטה',
+  subtitle: 'just · already · yet',
+  tip: {
+    title: 'Present Perfect עם just, already ו-yet',
+    points: [
+      { text: 'המילה just: משהו שקרה ממש עכשיו. היא באה בין have לפועל:', example: "I've just opened the letter!" },
+      { text: 'המילה already: כבר, מוקדם ממה שחשבו. גם היא באה באמצע:', example: "She's already read it three times." },
+      { text: 'המילה yet: עד עכשיו, בשאלות ובשלילה. היא באה בסוף המשפט:', example: "Have you told Kate yet? · I haven't told her yet." },
+      { text: 'כשאומרים מתי בדיוק זה קרה, עוברים לעבר פשוט:', example: 'I got the letter yesterday.' },
+    ],
+    examples: [
+      { en: "I've just finished my shift.", he: 'בדיוק סיימתי את המשמרת שלי.' },
+      { en: 'Have you decided yet?', he: 'כבר החלטת?' },
+      { en: "Mum has already told everyone!", he: 'אמא כבר סיפרה לכולם!' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b1-u3-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The letter',
+      place: '🏠',
+      props: ['✉️', '🛋️', '☕'],
+      lines: [
+        { speaker: 'Noa', text: "Mum! I've just opened the letter. I've been accepted to Edinburgh University!", translation: 'אמא! בדיוק פתחתי את המכתב. התקבלתי לאוניברסיטה באדינבורו!', show: '🎓' },
+        { speaker: 'Mum', text: "That's wonderful! I've already called Grandma Ruth.", translation: 'זה נפלא! כבר התקשרתי לסבתא רות.', show: '📞' },
+        { speaker: 'Noa', text: "Already? But I haven't decided yet.", translation: 'כבר? אבל עוד לא החלטתי.', show: '🤔' },
+        { speaker: 'Mum', text: 'Have you told Kate yet?', translation: 'כבר סיפרת לקייט?', show: '👩‍💼' },
+        { speaker: 'Noa', text: "Not yet. She's just made me manager of the menu!", translation: 'עוד לא. היא בדיוק מינתה אותי לאחראית על התפריט!', show: '📋' },
+      ],
+      questions: [
+        { question: 'לאיזו אוניברסיטה נועה התקבלה?', options: ['לונדון', 'אדינבורו', 'אוקספורד'], correctIndex: 1 },
+        { question: 'למי אמא כבר התקשרה?', options: ['לקייט', 'לסאם', 'לסבתא רות'], correctIndex: 2 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b1-u3-l1-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'letter', he: 'מכתב' },
+        { en: 'accepted', he: 'התקבל/ה' },
+        { en: 'university', he: 'אוניברסיטה' },
+        { en: 'decide', he: 'להחליט' },
+        { en: 'manager', he: 'מנהל/ת, אחראי/ת' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "I've ___ opened the letter. It's still in my hand!",
+      translation: 'בדיוק פתחתי את המכתב. הוא עוד ביד שלי!',
+      options: ['yet', 'just', 'ever'],
+      correctIndex: 1,
+      explanation: 'קרה ממש עכשיו = just, באמצע המשפט.',
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "I haven't told Kate ___.",
+      translation: 'עוד לא סיפרתי לקייט.',
+      options: ['already', 'just', 'yet'],
+      correctIndex: 2,
+      explanation: 'שלילה, "עוד לא" = yet בסוף המשפט.',
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l1-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I ___ the letter yesterday.',
+      translation: 'קיבלתי את המכתב אתמול.',
+      options: ['have got', 'got', 'have just got'],
+      correctIndex: 1,
+      explanation: 'יש זמן מדויק (yesterday), אז עבר פשוט.',
+    },
+    {
+      type: 'write',
+      id: 'b1-u3-l1-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'כבר החלטת?',
+      answers: ['Have you decided yet?'],
+      hint: 'yet בסוף השאלה',
+    },
+    {
+      type: 'order',
+      id: 'b1-u3-l1-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'אמא כבר סיפרה לכולם.',
+      answer: ['Mum', 'has', 'already', 'told', 'everyone.'],
+      extras: ['yet'],
+    },
+    {
+      type: 'listen',
+      id: 'b1-u3-l1-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "I haven't decided yet.",
+      options: ["I haven't decided yet.", "I've already decided.", "I didn't decide."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b1-u3-l1-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I've just been accepted to university!",
+      translation: 'בדיוק התקבלתי לאוניברסיטה!',
+    },
+  ],
+};

@@ -27,9 +27,10 @@ export default function GamesScreen() {
       ],
     },
     {
-      title: '✏️ כתיב',
+      title: '✏️ כתיב וכתיבה',
       games: [
         { emoji: '🔤', title: 'מילה מבולגנת', description: 'מסדרים את האותיות לפי הרמז', best: bestText('scramble', '/8'), color: colors.primarySoft, onPress: () => navigation.navigate('ScrambleGame') },
+        { emoji: '⌨️', title: 'מירוץ כתיבה', description: 'כמה משפטים תכתבו נכון בשתי דקות?', best: bestText('writerace'), color: colors.blueSoft, onPress: () => navigation.navigate('WriteRaceGame') },
         { emoji: '🍦', title: 'גלידה נמסה', description: 'מנחשים אותיות לפני שהגלידה נמסה', best: bestText('icecream', '/5'), color: colors.pinkSoft, onPress: () => navigation.navigate('IceCreamGame') },
       ],
     },

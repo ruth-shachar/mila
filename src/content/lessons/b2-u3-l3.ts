@@ -1,0 +1,116 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 3 · שיעור 3: מחכים לתשובה
+// בסיפור: עברו שלושה ימים מהראיון ואין תשובה. נועה ופרייה מנחשות מה קורה.
+export const lesson: LessonContent = {
+  id: 'b2-u3-l3',
+  title: 'מחכים לתשובה',
+  subtitle: "must be · might be · can't be",
+  tip: {
+    title: 'מנחשים על ההווה: כמה אנחנו בטוחים?',
+    points: [
+      { text: 'כמעט בטוחים שזה נכון:', example: 'They must be busy.' },
+      { text: 'אולי, יכול להיות:', example: 'He might be on holiday. · It could be good news.' },
+      { text: 'כמעט בטוחים שזה לא נכון. אומרים can’t ולא mustn’t:', example: "It can't be bad news. They called me twice!" },
+      { text: 'על משהו שקורה עכשיו: must be ופועל עם ing:', example: 'Martin must be reading all the CVs.' },
+    ],
+    examples: [
+      { en: 'You must be exhausted.', he: 'את/ה בטח מותש/ת.' },
+      { en: 'She might be in a meeting.', he: 'אולי היא בישיבה.' },
+      { en: "That can't be true!", he: 'זה לא יכול להיות נכון!' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u3-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Waiting',
+      place: '🏫',
+      props: ['📱', '🍫', '🪟'],
+      lines: [
+        { speaker: 'Noa', text: "Three days and no email. They must be choosing someone else.", translation: 'שלושה ימים ואין מייל. הם בטח בוחרים מישהו אחר.', show: '📭' },
+        { speaker: 'Priya', text: "That can't be true. Martin smiled at you, remember?", translation: 'זה לא יכול להיות נכון. מרטין חייך אלייך, זוכרת?', show: '🙂' },
+        { speaker: 'Noa', text: 'He might be smiling at everyone.', translation: 'אולי הוא מחייך לכולם.', show: '😬' },
+        { speaker: 'Priya', text: "Martin? He can't be that friendly. He must be busy with two hundred CVs.", translation: 'מרטין? הוא לא יכול להיות כזה חביב. הוא בטח עסוק עם מאתיים קורות חיים.', show: '📚' },
+        { speaker: 'Noa', text: 'Wait... my phone is ringing. It could be them!', translation: 'רגע... הטלפון שלי מצלצל. אולי זה הם!', show: '📱' },
+      ],
+      questions: [
+        { question: 'כמה ימים נועה מחכה לתשובה?', options: ['יום אחד', 'שלושה ימים', 'שבוע'], correctIndex: 1 },
+        { question: 'למה פרייה חושבת שעוד לא ענו?', options: ['כי מרטין עסוק עם הרבה קורות חיים', 'כי מרטין בחופש', 'כי נועה לא שלחה את המייל'], correctIndex: 0 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b2-u3-l3-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'must be', he: 'בטח, כנראה' },
+        { en: 'might be', he: 'אולי' },
+        { en: "can't be", he: 'לא ייתכן' },
+        { en: 'exhausted', he: 'מותש' },
+        { en: 'ringing', he: 'מצלצל' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "You've worked all night. You ___ be exhausted.",
+      translation: 'עבדת כל הלילה. את/ה בטח מותש/ת.',
+      options: ['must', "can't", 'might not'],
+      correctIndex: 0,
+      explanation: 'כמעט בטוחים שזה נכון = must.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "It ___ be bad news. They called twice!",
+      translation: 'זה לא יכול להיות חדשות רעות. הם התקשרו פעמיים!',
+      options: ["mustn't", "can't", "don't"],
+      correctIndex: 1,
+      explanation: 'בטוחים שזה לא נכון = can’t (ולא mustn’t).',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l3-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "She isn't answering. She ___ be in a meeting.",
+      translation: 'היא לא עונה. אולי היא בישיבה.',
+      options: ['might', 'must not', "can't"],
+      correctIndex: 0,
+      explanation: 'רק אפשרות, לא בטוחים = might.',
+    },
+    {
+      type: 'write',
+      id: 'b2-u3-l3-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'זה לא יכול להיות נכון!',
+      answers: ["That can't be true!", "It can't be true!", 'That cannot be true!', 'It cannot be true!'],
+    },
+    {
+      type: 'order',
+      id: 'b2-u3-l3-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'מרטין בטח קורא את כל קורות החיים.',
+      answer: ['Martin', 'must', 'be', 'reading', 'all', 'the', 'CVs.'],
+      extras: ['mustn’t'],
+    },
+    {
+      type: 'listen',
+      id: 'b2-u3-l3-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'It could be them!',
+      options: ['It could be them!', "It can't be them!", 'It must be him!'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b2-u3-l3-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'They must be busy with two hundred CVs.',
+      translation: 'הם בטח עסוקים עם מאתיים קורות חיים.',
+    },
+  ],
+};

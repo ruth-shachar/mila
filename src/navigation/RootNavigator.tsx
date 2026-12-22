@@ -26,6 +26,7 @@ import HalvesGameScreen from '../screens/HalvesGameScreen';
 import NumbersGameScreen from '../screens/NumbersGameScreen';
 import SortGameScreen from '../screens/SortGameScreen';
 import ReferenceScreen from '../screens/ReferenceScreen';
+import WriteRaceGameScreen from '../screens/WriteRaceGameScreen';
 import ChatScreen from '../screens/ChatScreen';
 import PlacementScreen from '../screens/PlacementScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -145,6 +146,7 @@ export default function RootNavigator() {
           <Stack.Screen name="NumbersGame" component={NumbersGameScreen} options={fullScreen} />
           <Stack.Screen name="SortGame" component={SortGameScreen} options={fullScreen} />
           <Stack.Screen name="Reference" component={ReferenceScreen} options={fullScreen} />
+          <Stack.Screen name="WriteRaceGame" component={WriteRaceGameScreen} options={fullScreen} />
           <Stack.Screen name="Chat" component={ChatScreen} options={fullScreen} />
         </>
       ) : (

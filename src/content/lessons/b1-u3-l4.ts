@@ -1,0 +1,116 @@
+import type { LessonContent } from '../types';
+
+// B1 · יחידה 3 · שיעור 4: פרידה מבית הקפה
+// בסיפור: נועה החליטה לנסוע. מסיבת פרידה בבית הקפה של קייט, והבטחות לעתיד.
+export const lesson: LessonContent = {
+  id: 'b1-u3-l4',
+  title: 'פרידה מבית הקפה',
+  subtitle: "will: הבטחות וניחושים · I'll miss you",
+  tip: {
+    title: 'will להבטחות, להחלטות ולניחושים',
+    points: [
+      { text: 'הבטחה: will ופועל. בדיבור מקצרים ל-I’ll:', example: "I'll visit every holiday. I promise!" },
+      { text: 'ניחוש על העתיד, מה שאנחנו חושבים שיקרה:', example: "You'll love Edinburgh." },
+      { text: 'שלילה: won’t (קיצור של will not):', example: "I won't forget you." },
+      { text: 'ביטויים של פרידה:', example: "I'll miss you · Keep in touch! · Good luck!" },
+    ],
+    examples: [
+      { en: "I'll call you every week.", he: 'אתקשר אלייך כל שבוע.' },
+      { en: "It won't be the same without you.", he: 'זה לא יהיה אותו דבר בלעדייך.' },
+      { en: 'Keep in touch!', he: 'נשמור על קשר!' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b1-u3-l4-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Goodbye party',
+      place: '☕',
+      props: ['🎈', '🍰', '🧳'],
+      lines: [
+        { speaker: 'Kate', text: "It won't be the same without you, Noa. You'll be a brilliant journalist.", translation: 'זה לא יהיה אותו דבר בלעדייך, נועה. את תהיי עיתונאית מבריקה.', show: '📰' },
+        { speaker: 'Noa', text: "Thank you for everything, Kate. I'll work here every summer, I promise.", translation: 'תודה על הכול, קייט. אעבוד פה כל קיץ, אני מבטיחה.', show: '🤝' },
+        { speaker: 'Sam', text: "I'll visit you in Edinburgh. Will you show me the castle?", translation: 'אני אבקר אותך באדינבורו. תראי לי את הטירה?', show: '🏰' },
+        { speaker: 'Noa', text: "Of course I will! And I won't forget your terrible jokes.", translation: 'בטח! ואני לא אשכח את הבדיחות הנוראיות שלך.', show: '😂' },
+        { speaker: 'Grandma Ruth', text: "Keep in touch, dear. And eat properly!", translation: 'שמרי על קשר, יקירה. ותאכלי כמו שצריך!', show: '🥪' },
+      ],
+      questions: [
+        { question: 'מה נועה מבטיחה לקייט?', options: ['לעבוד בבית הקפה כל קיץ', 'לכתוב עליה כתבה', 'לא לנסוע'], correctIndex: 0 },
+        { question: 'מה סאם רוצה לראות באדינבורו?', options: ['את האוניברסיטה', 'את הטירה', 'את הים'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b1-u3-l4-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'promise', he: 'להבטיח' },
+        { en: 'brilliant', he: 'מבריק' },
+        { en: 'castle', he: 'טירה' },
+        { en: 'forget', he: 'לשכוח' },
+        { en: 'keep in touch', he: 'לשמור על קשר' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l4-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "I ___ visit you every holiday. I promise!",
+      translation: 'אבקר אותך כל חופשה. אני מבטיח/ה!',
+      options: ['will', 'am', 'going'],
+      correctIndex: 0,
+      explanation: 'הבטחה = will.',
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l4-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "Don't worry. I ___ forget you.",
+      translation: 'אל תדאגי. אני לא אשכח אותך.',
+      options: ["don't", "won't", "isn't"],
+      correctIndex: 1,
+      explanation: 'הבטחה בשלילה = won’t.',
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l4-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "I'm sure you'll ___ Edinburgh.",
+      translation: 'אני בטוח/ה שתאהבי את אדינבורו.',
+      options: ['love', 'to love', 'loving'],
+      correctIndex: 0,
+      explanation: 'אחרי will בא פועל בלי to.',
+    },
+    {
+      type: 'write',
+      id: 'b1-u3-l4-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'אני אתגעגע אלייך.',
+      answers: ["I'll miss you.", 'I will miss you.'],
+    },
+    {
+      type: 'order',
+      id: 'b1-u3-l4-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'זה לא יהיה אותו דבר בלעדייך.',
+      answer: ['It', "won't", 'be', 'the', 'same', 'without', 'you.'],
+      extras: ["don't"],
+    },
+    {
+      type: 'listen',
+      id: 'b1-u3-l4-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "You'll be a brilliant journalist.",
+      options: ["You'll be a brilliant journalist.", 'You were a brilliant journalist.', "You'll meet a brilliant journalist."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b1-u3-l4-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "Thank you for everything. I'll miss you!",
+      translation: 'תודה על הכול. אתגעגע אלייך!',
+    },
+  ],
+};

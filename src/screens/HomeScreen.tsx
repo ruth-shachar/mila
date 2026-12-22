@@ -87,7 +87,7 @@ export default function HomeScreen() {
   // אריחי גישה מהירה
   const tiles = [
     { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: colors.blueSoft, onPress: () => navigation.navigate('Talk') },
-    { emoji: '🎮', title: 'משחקים', detail: '11 משחקים: מילים, כתיב והקשבה', color: colors.yellowSoft, onPress: () => navigation.navigate('Games') },
+    { emoji: '🎮', title: 'משחקים', detail: '12 משחקים: מילים, כתיבה והקשבה', color: colors.yellowSoft, onPress: () => navigation.navigate('Games') },
     { emoji: '📇', title: 'שיחון', detail: 'משפטים לכל מצב בחיים', color: colors.pinkSoft, onPress: () => navigation.navigate('Phrasebook') },
     { emoji: '🗣️', title: 'מעבדת הגייה', detail: 'th, v/w, ship/sheep', color: colors.primarySoft, onPress: () => navigation.navigate('Pronunciation') },
     { emoji: '📖', title: 'סיפורים', detail: '12 סיפורים לפי רמה', color: colors.greenSoft, onPress: () => navigation.navigate('Stories') },

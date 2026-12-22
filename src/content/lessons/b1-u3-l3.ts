@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// B1 · יחידה 3 · שיעור 3: בעד ונגד
+// בסיפור: נועה וסאם כותבים רשימה של בעד ונגד, כדי להחליט.
+export const lesson: LessonContent = {
+  id: 'b1-u3-l3',
+  title: 'בעד ונגד',
+  subtitle: 'although · however · that’s why',
+  tip: {
+    title: 'מחברים רעיונות כשמתלבטים',
+    points: [
+      { text: 'המילה although מחברת ניגוד בתוך משפט אחד:', example: "Although I love the café, I want to study." },
+      { text: 'המילה however מתחילה משפט חדש עם ניגוד, ואחריה פסיק:', example: 'Edinburgh is far. However, it has a great course.' },
+      { text: 'הביטוי that’s why מסביר תוצאה:', example: "I love writing. That's why I want to study journalism." },
+      { text: 'כשמשווים בין יתרונות לחסרונות: the pros and the cons.', example: 'Let’s write the pros and cons.' },
+    ],
+    examples: [
+      { en: 'Although it is expensive, it is worth it.', he: 'למרות שזה יקר, זה שווה את זה.' },
+      { en: "It's far. However, the trains are fast.", he: 'זה רחוק. עם זאת, הרכבות מהירות.' },
+      { en: "That's why I'm going.", he: 'בגלל זה אני נוסעת.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b1-u3-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Pros and cons',
+      place: '📝',
+      props: ['🖊️', '📒', '🍪'],
+      lines: [
+        { speaker: 'Sam', text: "Let's write the pros and cons. Pro: Edinburgh has a great journalism course.", translation: 'בואי נכתוב בעד ונגד. בעד: לאדינבורו יש קורס עיתונאות מעולה.', show: '✅' },
+        { speaker: 'Noa', text: "Con: although I'll make new friends, I'll miss all of you.", translation: 'נגד: למרות שאכיר חברים חדשים, אתגעגע לכולכם.', show: '😢' },
+        { speaker: 'Sam', text: "It's far. However, the train only takes four hours.", translation: 'זה רחוק. עם זאת, הרכבת לוקחת רק ארבע שעות.', show: '🚆' },
+        { speaker: 'Noa', text: "I've always wanted to write. That's why this course matters so much.", translation: 'תמיד רציתי לכתוב. בגלל זה הקורס הזה כל כך חשוב.', show: '✍️' },
+        { speaker: 'Sam', text: 'So... more pros than cons. I think you know the answer.', translation: 'אז... יותר בעד מנגד. אני חושב שאת יודעת את התשובה.', show: '😉' },
+      ],
+      questions: [
+        { question: 'כמה זמן לוקחת הרכבת לאדינבורו?', options: ['שעתיים', 'ארבע שעות', 'יום שלם'], correctIndex: 1 },
+        { question: 'מה נועה תמיד רצתה לעשות?', options: ['לבשל', 'לכתוב', 'לטייל'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b1-u3-l3-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'pros and cons', he: 'בעד ונגד' },
+        { en: 'although', he: 'למרות ש' },
+        { en: 'however', he: 'עם זאת' },
+        { en: 'journalism', he: 'עיתונאות' },
+        { en: 'miss', he: 'להתגעגע' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: '___ I love the café, I want to study.',
+      translation: 'למרות שאני אוהבת את בית הקפה, אני רוצה ללמוד.',
+      options: ['However', 'Although', "That's why"],
+      correctIndex: 1,
+      explanation: 'ניגוד בתוך אותו משפט = Although.',
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "It's far. ___, the train is fast.",
+      translation: 'זה רחוק. עם זאת, הרכבת מהירה.',
+      options: ['Although', 'However', 'Because'],
+      correctIndex: 1,
+      explanation: 'משפט חדש עם ניגוד = However עם פסיק.',
+    },
+    {
+      type: 'fill',
+      id: 'b1-u3-l3-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "I love writing. ___ I want to study journalism.",
+      translation: 'אני אוהבת לכתוב. בגלל זה אני רוצה ללמוד עיתונאות.',
+      options: ["That's why", 'However', 'Although'],
+      correctIndex: 0,
+      explanation: 'תוצאה = That’s why.',
+    },
+    {
+      type: 'write',
+      id: 'b1-u3-l3-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'זה רחוק. עם זאת, זה שווה את זה.',
+      answers: ["It's far. However, it's worth it.", 'It is far. However, it is worth it.', "It's far. However, it is worth it.", "It is far. However, it's worth it."],
+      hint: 'However עם פסיק אחריו',
+    },
+    {
+      type: 'order',
+      id: 'b1-u3-l3-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'בואו נכתוב בעד ונגד.',
+      answer: ["Let's", 'write', 'the', 'pros', 'and', 'cons.'],
+      extras: ['however'],
+    },
+    {
+      type: 'listen',
+      id: 'b1-u3-l3-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "That's why this course matters so much.",
+      options: ["That's why this course matters so much.", 'This course is too much.', "That's what the course is about."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b1-u3-l3-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "Although I'll make new friends, I'll miss all of you.",
+      translation: 'למרות שאכיר חברים חדשים, אתגעגע לכולכם.',
+    },
+  ],
+};

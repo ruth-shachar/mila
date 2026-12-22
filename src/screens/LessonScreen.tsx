@@ -72,6 +72,10 @@ export default function LessonScreen() {
   const [startedAt, setStartedAt] = useState(() => Date.now());
   // combo = כמה תשובות נכונות ברצף, earned = נקודות בשיעור הזה, lastGain = נקודות בתרגיל האחרון
   const [combo, setCombo] = useState(0);
+  // ניסיון נוסף אחרי טעות בתרגיל כתיבה: לא משנה את הניקוד, רק עוזר לזכור
+  const [retrying, setRetrying] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const [retryResult, setRetryResult] = useState<boolean | null>(null);
   const [earned, setEarned] = useState(0);
   const [lastGain, setLastGain] = useState(0);
   // reaction = המשפט במשוב (נבחר באקראי בזמן הבדיקה)
@@ -118,6 +122,8 @@ export default function LessonScreen() {
 
   // מתחילים את השיעור מההתחלה
   function restart() {
+    setRetrying(false);
+    setRetryResult(null);
     setIndex(0);
     setAnswer(null);
     setChecked(false);
@@ -290,13 +296,53 @@ export default function LessonScreen() {
     setIndex(index + 1);
     setAnswer(null);
     setChecked(false);
+    setRetrying(false);
+    setRetryResult(null);
+  }
+
+  // מתחילים ניסיון כתיבה נוסף (שדה ריק)
+  function startRetry() {
+    setRetrying(true);
+    setRetryResult(null);
+    setAnswer(null);
+    setRetryCount(retryCount + 1);
+  }
+
+  function checkRetry() {
+    const ok = answer === true;
+    setRetryResult(ok);
+    playSound(ok ? 'correct' : 'wrong');
   }
 
   // הפס מתמלא כשמסיימים כל תרגיל (אחרי הבדיקה)
   const progress = (index + (checked ? 1 : 0)) / total;
 
   // הפס התחתון: לפני הבדיקה רק כפתור. אחרי הבדיקה הוא נצבע (ירוק או אלמוג) ומראה משוב.
-  const footer = (
+  const retryFooter = (
+    <>
+      {retryResult !== null && (
+        <View style={styles.feedback}>
+          <View style={styles.feedbackTitle}>
+            <AppText style={styles.feedbackEmoji}>{retryResult ? '🎉' : '💪'}</AppText>
+            <AppText variant="subtitle" color={retryResult ? colors.successDark : colors.accentDark} style={styles.flex}>
+              {retryResult ? 'יפה! עכשיו זה נכון ✓' : 'עוד לא מדויק. אפשר לנסות שוב'}
+            </AppText>
+          </View>
+          {!retryResult && <AppText>התשובה הנכונה: {answerText}</AppText>}
+        </View>
+      )}
+      {retryResult === null ? (
+        <Button title="בדיקה" disabled={answer === null} onPress={checkRetry} />
+      ) : (
+        <>
+          {!retryResult && <Button title="✍️ לנסות שוב" variant="secondary" onPress={startRetry} />}
+          <Button title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : 'המשך'} onPress={next} />
+        </>
+      )}
+    </>
+  );
+
+  const footer = retrying ? retryFooter : (
     <>
       {checked && (
         <View style={styles.feedback}>
@@ -320,6 +366,10 @@ export default function LessonScreen() {
         </View>
       )}
       {/* לפני הבדיקה: "בדיקה" (פעיל רק אחרי שענו). אחרי: "המשך" */}
+      {/* אחרי טעות בכתיבה: אפשר לכתוב שוב, אחרי שראינו את ההסבר */}
+      {checked && !isCorrect && exercise.type === 'write' && (
+        <Button title="✍️ לנסות לכתוב שוב" variant="secondary" onPress={startRetry} />
+      )}
       {checked || teaching ? (
         <Button
           title={index + 1 === total ? (isSession ? 'לסיום הסבב' : 'לסיום השיעור') : teaching ? 'הבנתי, ממשיכים' : 'המשך'}
@@ -334,7 +384,11 @@ export default function LessonScreen() {
   return (
     <Screen
       footer={footer}
-      footerStyle={checked ? (isCorrect ? styles.footerCorrect : styles.footerWrong) : undefined}
+      footerStyle={
+        retrying
+          ? retryResult === null ? undefined : retryResult ? styles.footerCorrect : styles.footerWrong
+          : checked ? (isCorrect ? styles.footerCorrect : styles.footerWrong) : undefined
+      }
     >
         {/* כפתור יציאה, פס התקדמות ומספר התרגיל */}
         <View style={styles.top}>
@@ -375,9 +429,9 @@ export default function LessonScreen() {
 
         {/* התרגיל עצמו. key = מזהה התרגיל, כדי שכל תרגיל חדש יתחיל נקי */}
         <ExerciseView
-          key={exercise.id}
+          key={`${exercise.id}-${retrying ? retryCount : 0}`}
           exercise={exercise}
-          checked={checked}
+          checked={retrying ? retryResult !== null : checked}
           onAnswerChange={setAnswer}
         />
 

@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 3 · שיעור 2: הראיון
+// בסיפור: נועה בראיון אצל מרטין, העורך של העיתון. מרטין קשוח, והשאלות קשות.
+export const lesson: LessonContent = {
+  id: 'b2-u3-l2',
+  title: 'הראיון',
+  subtitle: 'Could you tell me what…? · I was wondering if…',
+  tip: {
+    title: 'שאלות עקיפות: שואלים בנימוס',
+    points: [
+      { text: 'שאלה ישירה יכולה להישמע חדה. מתחילים בפתיחה מנומסת:', example: 'Could you tell me… · Do you know… · I was wondering…' },
+      { text: 'אחרי הפתיחה, הסדר הוא כמו במשפט רגיל ולא כמו בשאלה:', example: 'What does the job involve? → Could you tell me what the job involves?' },
+      { text: 'בלי do, does או did:', example: 'When does it start? → Do you know when it starts?' },
+      { text: 'בשאלת כן/לא מוסיפים if:', example: 'Is it paid? → I was wondering if it is paid.' },
+    ],
+    examples: [
+      { en: 'Could you tell me where the office is?', he: 'תוכל/י להגיד לי איפה המשרד?' },
+      { en: 'Do you know when I will hear back?', he: 'את/ה יודע/ת מתי אקבל תשובה?' },
+      { en: 'I was wondering if I could ask a question.', he: 'תהיתי אם אוכל לשאול שאלה.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u3-l2-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The interview',
+      place: '📰',
+      props: ['🗞️', '🖥️', '🕰️'],
+      lines: [
+        { speaker: 'Martin', text: 'So, Noa. Why should we choose you out of two hundred applicants?', translation: 'אז, נועה. למה שנבחר בך מתוך מאתיים מועמדים?', show: '🧐' },
+        { speaker: 'Noa', text: "Because I don't give up. I won a national debate final this year.", translation: 'כי אני לא מוותרת. ניצחתי השנה בגמר דיבייט ארצי.', show: '🏆' },
+        { speaker: 'Martin', text: 'Impressive. Do you have any questions for me?', translation: 'מרשים. יש לך שאלות אליי?', show: '🤔' },
+        { speaker: 'Noa', text: 'Yes. Could you tell me what a typical day involves?', translation: 'כן. תוכל לספר לי מה כולל יום עבודה רגיל?', show: '📋' },
+        { speaker: 'Noa', text: 'And I was wondering if interns ever write their own stories.', translation: 'ותהיתי אם מתמחים כותבים לפעמים כתבות משלהם.', show: '✍️' },
+      ],
+      questions: [
+        { question: 'כמה מועמדים יש להתמחות?', options: ['עשרים', 'מאתיים', 'אלפיים'], correctIndex: 1 },
+        { question: 'מה נועה רוצה לדעת על המתמחים?', options: ['כמה הם מרוויחים', 'אם הם כותבים כתבות משלהם', 'מתי הם יוצאים לחופש'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b2-u3-l2-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'applicant', he: 'מועמד/ת' },
+        { en: 'involve', he: 'לכלול' },
+        { en: 'typical', he: 'טיפוסי, רגיל' },
+        { en: 'impressive', he: 'מרשים' },
+        { en: 'wonder', he: 'לתהות' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l2-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Could you tell me where the office ___?',
+      translation: 'תוכל להגיד לי איפה המשרד?',
+      options: ['is', 'does', 'is it'],
+      correctIndex: 0,
+      explanation: 'בשאלה עקיפה הסדר רגיל: where the office is.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l2-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Do you know when the internship ___?',
+      translation: 'את/ה יודע/ת מתי ההתמחות מתחילה?',
+      options: ['does start', 'starts', 'start'],
+      correctIndex: 1,
+      explanation: 'בלי does: when the internship starts.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l2-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I was wondering ___ the position is paid.',
+      translation: 'תהיתי אם המשרה בתשלום.',
+      options: ['that', 'if', 'what'],
+      correctIndex: 1,
+      explanation: 'שאלת כן/לא בצורה עקיפה = if.',
+    },
+    {
+      type: 'choice',
+      id: 'b2-u3-l2-e6',
+      prompt: 'איזו שאלה מנומסת ונכונה?',
+      word: 'מתי אקבל תשובה?',
+      options: ['Do you know when will I hear back?', 'Do you know when I will hear back?', 'Do you know when do I hear back?', 'When I will hear back?'],
+      correctIndex: 1,
+    },
+    {
+      type: 'write',
+      id: 'b2-u3-l2-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'תוכל/י להגיד לי מה כוללת העבודה?',
+      answers: ['Could you tell me what the job involves?', 'Could you tell me what the work involves?'],
+      hint: 'Could you tell me what…',
+    },
+    {
+      type: 'listen',
+      id: 'b2-u3-l2-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'Why should we choose you?',
+      options: ['Why should we choose you?', 'Why did you choose us?', 'Who should we choose?'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b2-u3-l2-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'I was wondering if I could ask you a question.',
+      translation: 'תהיתי אם אוכל לשאול אותך שאלה.',
+    },
+  ],
+};

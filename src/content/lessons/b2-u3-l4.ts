@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 3 · שיעור 4: התשובה
+// בסיפור: מרטין מתקשר. נועה התקבלה! (ככה מתחיל הסיפור שלה בעיתון, ברמה C1)
+export const lesson: LessonContent = {
+  id: 'b2-u3-l4',
+  title: 'התשובה',
+  subtitle: 'Phrasal verbs לעבודה: take on, come up with…',
+  tip: {
+    title: 'פעלים עם מילת יחס (Phrasal verbs) בעבודה',
+    points: [
+      { text: 'פועל ומילה קטנה יחד יוצרים משמעות חדשה, ולפעמים שונה לגמרי:', example: 'take = לקחת, take on = לקבל לעבודה' },
+      { text: 'ארבעה ביטויים חשובים בעבודה:', example: 'take on (לקבל לעבודה) · come up with (להמציא רעיון) · carry out (לבצע) · turn down (לסרב, לדחות)' },
+      { text: 'כשהמושא הוא it או them, הוא בא באמצע:', example: 'They offered me a job, but I turned it down.' },
+      { text: 'הביטוי look forward to: אחריו בא שם עצם או ing.', example: "I'm looking forward to starting." },
+    ],
+    examples: [
+      { en: "We'd like to take you on.", he: 'נשמח לקבל אותך לעבודה.' },
+      { en: 'She came up with a brilliant idea.', he: 'היא המציאה רעיון מבריק.' },
+      { en: "I can't wait to carry out my first interview.", he: 'אני לא יכולה לחכות לערוך את הראיון הראשון שלי.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u3-l4-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The phone call',
+      place: '📱',
+      props: ['🎉', '🏫', '☕'],
+      lines: [
+        { speaker: 'Martin', text: "Noa, it's Martin from the Herald. We'd like to take you on for the summer.", translation: 'נועה, מדבר מרטין מה"הרלד". נשמח לקבל אותך לעבודה לקיץ.', show: '📰' },
+        { speaker: 'Noa', text: "Really? I thought you'd turned me down!", translation: 'באמת? חשבתי שדחית אותי!', show: '😮' },
+        { speaker: 'Martin', text: 'You came up with the best questions of all the applicants.', translation: 'את שאלת את השאלות הכי טובות מכל המועמדים.', show: '💡' },
+        { speaker: 'Noa', text: "Thank you! I'm really looking forward to starting.", translation: 'תודה! אני ממש מחכה להתחיל.', show: '🤩' },
+        { speaker: 'Priya', text: "I told you! Now let's go and tell Grandma Ruth.", translation: 'אמרתי לך! עכשיו בואי נלך לספר לסבתא רות.', show: '👵' },
+      ],
+      questions: [
+        { question: 'מה מרטין מציע לנועה?', options: ['עבודה לקיץ', 'כתבה בעיתון', 'ראיון נוסף'], correctIndex: 0 },
+        { question: 'למה מרטין בחר בנועה?', options: ['בגלל הציונים שלה', 'בגלל השאלות הטובות שלה', 'כי פרייה המליצה עליה'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b2-u3-l4-e2',
+      prompt: 'התאימו כל ביטוי לתרגום שלו',
+      pairs: [
+        { en: 'take on', he: 'לקבל לעבודה' },
+        { en: 'turn down', he: 'לסרב, לדחות' },
+        { en: 'come up with', he: 'להמציא, להעלות רעיון' },
+        { en: 'carry out', he: 'לבצע' },
+        { en: 'look forward to', he: 'לצפות בקוצר רוח ל־' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l4-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The company is taking ___ ten new interns.',
+      translation: 'החברה מקבלת לעבודה עשרה מתמחים חדשים.',
+      options: ['on', 'up', 'off'],
+      correctIndex: 0,
+      explanation: 'take on = לקבל לעבודה.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l4-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'They offered her the job, but she turned ___ down.',
+      translation: 'הציעו לה את העבודה, אבל היא סירבה.',
+      options: ['it', 'him', 'its'],
+      correctIndex: 0,
+      explanation: 'כשהמושא הוא it, הוא בא באמצע: turned it down.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l4-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "I'm looking forward to ___ you.",
+      translation: 'אני מצפה לפגוש אותך.',
+      options: ['meet', 'meeting', 'met'],
+      correctIndex: 1,
+      explanation: 'אחרי look forward to בא ing.',
+    },
+    {
+      type: 'write',
+      id: 'b2-u3-l4-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'היא המציאה רעיון מבריק.',
+      answers: ['She came up with a brilliant idea.', 'She came up with a great idea.'],
+      hint: 'come up with בעבר',
+    },
+    {
+      type: 'order',
+      id: 'b2-u3-l4-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'נשמח לקבל אותך לעבודה.',
+      answer: ["We'd", 'like', 'to', 'take', 'you', 'on.'],
+      extras: ['up'],
+    },
+    {
+      type: 'listen',
+      id: 'b2-u3-l4-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "I thought you'd turned me down!",
+      options: ["I thought you'd turned me down!", "I thought you'd taken me on!", 'I thought you turned it off!'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b2-u3-l4-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "Thank you! I'm really looking forward to starting.",
+      translation: 'תודה! אני ממש מחכה להתחיל.',
+    },
+  ],
+};

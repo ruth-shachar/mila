@@ -36,6 +36,7 @@ export type RootStackParamList = {
   NumbersGame: undefined;
   SortGame: undefined;
   Reference: undefined;
+  WriteRaceGame: undefined;
   Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק

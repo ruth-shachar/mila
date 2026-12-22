@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// B2 · יחידה 3 · שיעור 1: קורות חיים
+// בסיפור: נועה רוצה התמחות בקיץ בעיתון בלונדון. פרייה עוזרת לה לכתוב קורות חיים ומכתב.
+export const lesson: LessonContent = {
+  id: 'b2-u3-l1',
+  title: 'קורות חיים',
+  subtitle: "I've been writing… for / since",
+  tip: {
+    title: 'Present Perfect Continuous: משהו שנמשך עד עכשיו',
+    points: [
+      { text: 'פעולה שהתחילה בעבר ועדיין נמשכת: have been ופועל עם ing:', example: "I've been studying journalism for two years." },
+      { text: 'המילה for באה עם משך זמן:', example: 'for two years · for six months' },
+      { text: 'המילה since באה עם נקודת התחלה:', example: 'since 2024 · since September' },
+      { text: 'עם פעלים של מצב (know, like, be) משתמשים ב-Present Perfect רגיל:', example: "I've known Priya since our first week." },
+    ],
+    examples: [
+      { en: "She's been working at a café since she was sixteen.", he: 'היא עובדת בבית קפה מגיל שש עשרה.' },
+      { en: 'How long have you been writing?', he: 'כמה זמן את/ה כותב/ת?' },
+      { en: "I've been editing the student paper for a year.", he: 'אני עורכת את עיתון הסטודנטים כבר שנה.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'b2-u3-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The CV',
+      place: '💻',
+      props: ['📄', '☕', '📚'],
+      lines: [
+        { speaker: 'Noa', text: 'The London Herald is offering a summer internship. I have to send a CV by Friday.', translation: 'ה"לונדון הרלד" מציע התמחות בקיץ. אני צריכה לשלוח קורות חיים עד יום שישי.', show: '📰' },
+        { speaker: 'Priya', text: "Start with experience. You've been writing for the student paper since your first term.", translation: 'תתחילי עם הניסיון. את כותבת בעיתון הסטודנטים מאז הסמסטר הראשון.', show: '✍️' },
+        { speaker: 'Noa', text: "And I've been working at Kate's café every summer for three years.", translation: 'ואני עובדת בבית הקפה של קייט כל קיץ כבר שלוש שנים.', show: '☕' },
+        { speaker: 'Priya', text: "Don't forget the debate final. That shows you can think under pressure.", translation: 'אל תשכחי את גמר הדיבייט. זה מראה שאת יודעת לחשוב תחת לחץ.', show: '🏆' },
+        { speaker: 'Noa', text: "You're right. I've been worrying for nothing!", translation: 'את צודקת. דאגתי סתם!', show: '😅' },
+      ],
+      questions: [
+        { question: 'עד מתי נועה צריכה לשלוח קורות חיים?', options: ['עד יום שני', 'עד יום שישי', 'עד סוף החודש'], correctIndex: 1 },
+        { question: 'כמה זמן נועה עובדת בבית הקפה בקיץ?', options: ['שנה', 'שלוש שנים', 'חמש שנים'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'b2-u3-l1-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'internship', he: 'התמחות' },
+        { en: 'CV', he: 'קורות חיים' },
+        { en: 'experience', he: 'ניסיון' },
+        { en: 'pressure', he: 'לחץ' },
+        { en: 'term', he: 'סמסטר' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "I've been studying journalism ___ two years.",
+      translation: 'אני לומדת עיתונאות כבר שנתיים.',
+      options: ['since', 'for', 'from'],
+      correctIndex: 1,
+      explanation: 'משך זמן (two years) = for.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: "She's been writing for the paper ___ September.",
+      translation: 'היא כותבת לעיתון מאז ספטמבר.',
+      options: ['for', 'since', 'ago'],
+      correctIndex: 1,
+      explanation: 'נקודת התחלה (September) = since.',
+    },
+    {
+      type: 'fill',
+      id: 'b2-u3-l1-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "I've ___ Priya since our first week.",
+      translation: 'אני מכירה את פרייה מאז השבוע הראשון שלנו.',
+      options: ['been knowing', 'known', 'knew'],
+      correctIndex: 1,
+      explanation: 'know הוא פועל של מצב, ולכן לא בא עם ing.',
+    },
+    {
+      type: 'write',
+      id: 'b2-u3-l1-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'כמה זמן את/ה כותב/ת?',
+      answers: ['How long have you been writing?'],
+      hint: 'How long have you been…',
+    },
+    {
+      type: 'order',
+      id: 'b2-u3-l1-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'אני עובדת כאן כבר שלוש שנים.',
+      answer: ["I've", 'been', 'working', 'here', 'for', 'three', 'years.'],
+      extras: ['since'],
+    },
+    {
+      type: 'listen',
+      id: 'b2-u3-l1-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "I've been worrying for nothing!",
+      options: ["I've been worrying for nothing!", "I've been waiting for nothing!", "I'm not worried about anything!"],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'b2-u3-l1-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "I've been writing for the student paper for two years.",
+      translation: 'אני כותבת בעיתון הסטודנטים כבר שנתיים.',
+    },
+  ],
+};

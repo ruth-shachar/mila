@@ -1,15 +1,21 @@
 // בדיקת תרגיל כתיבה: משווים את מה שהוקלד לתשובה הנכונה, מילה מול מילה,
 // ומסמנים בדיוק מה לא נכון (אות גדולה, איות, סימן פיסוק, מילה חסרה או מיותרת).
 
-export type MarkStatus = 'ok' | 'case' | 'punct' | 'spelling' | 'wrong' | 'extra';
+export type MarkStatus = 'ok' | 'case' | 'punct' | 'spelling' | 'wrong' | 'extra' | 'order';
 export type WordMark = { text: string; status: MarkStatus; expected?: string };
 export type WriteResult = {
   correct: boolean;
   answer: string; // התשובה הנכונה הכי קרובה למה שנכתב
   marks: WordMark[]; // המילים שנכתבו, כל אחת עם הסימון שלה
   missing: string[]; // מילים שחסרות
-  notes: string[]; // הסברים קצרים בעברית
+  notes: WriteNote[]; // הסברים קצרים בעברית
 };
+
+// הסבר אחד: אייקון, משפט בעברית, ומילים באנגלית (מוצגות כתגיות נפרדות, כדי שלא יתבלבלו בתוך העברית)
+export type WriteNote = { icon: string; text: string; words: string[] };
+
+// מילים שפותחות שאלה באנגלית (בעברית אין להן מקבילה, אז קל לשכוח אותן)
+const QUESTION_STARTERS = ['is', 'are', 'am', 'was', 'were', 'do', 'does', 'did', 'can', 'could', 'will', 'would', 'have', 'has', 'should'];
 
 // גרשים "חכמים" ורווחים כפולים
 const tidy = (s: string) => s.replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
@@ -118,25 +124,51 @@ function compareOne(rawInput: string, answer: string): WriteResult {
   }
   gap(ui, user.length, ti, target.length);
 
+  // מילה שגם חסרה וגם מיותרת = היא פשוט במקום הלא נכון
+  marks.forEach((m) => {
+    const core = split(m.text).core.toLowerCase();
+    const at = missing.findIndex((w) => w.toLowerCase() === core);
+    if (m.status === 'extra' && at >= 0) {
+      m.status = 'order';
+      missing.splice(at, 1);
+    }
+  });
+
   const correct = marks.every((m) => m.status === 'ok') && missing.length === 0 && fixedApostrophes.length === 0;
   const notes = notesFor(marks, missing);
-  if (fixedApostrophes.length) notes.unshift(`✍️ חסר גרש: ${fixedApostrophes.join(', ')}`);
+  if (fixedApostrophes.length) notes.unshift({ icon: '✍️', text: 'חסר גרש:', words: fixedApostrophes });
+  // סימן בסוף המשפט (אם עוד לא סומן כטעות פיסוק)
+  const endWanted = split(target[target.length - 1] ?? '').punct;
+  const endGiven = split(user[user.length - 1] ?? '').punct;
+  if (endWanted !== endGiven && !marks.some((m) => m.status === 'punct')) {
+    notes.push({ icon: '❗', text: 'המשפט צריך להיגמר בסימן:', words: [endWanted || '(בלי סימן)'] });
+  }
+  // שאלה: המילה הראשונה (Is, Do, Can...) חייבת לבוא בהתחלה
+  const first = split(target[0] ?? '').core;
+  const userFirst = split(user[0] ?? '').core;
+  if (QUESTION_STARTERS.includes(first.toLowerCase()) && userFirst.toLowerCase() !== first.toLowerCase() && answer.trim().endsWith('?')) {
+    notes.push({ icon: '❓', text: 'בשאלה באנגלית, המילה הזאת באה בתחילת המשפט:', words: [first] });
+  }
   return { correct, answer, marks, missing, notes };
 }
 
 // הסברים בעברית לפי סוגי הטעויות
-function notesFor(marks: WordMark[], missing: string[]): string[] {
-  const notes: string[] = [];
+function notesFor(marks: WordMark[], missing: string[]): WriteNote[] {
+  const notes: WriteNote[] = [];
   const of = (s: MarkStatus) => marks.filter((m) => m.status === s);
+  const add = (icon: string, text: string, words: string[]) => {
+    if (words.length) notes.push({ icon, text, words });
+  };
   const caseMarks = of('case');
-  if (caseMarks.length) notes.push(`🔠 אות גדולה או קטנה: ${caseMarks.map((m) => m.expected).join(', ')}`);
-  if (of('punct').length) notes.push('❗ שימו לב לסימני הפיסוק (נקודה, סימן שאלה, פסיק)');
-  const spelling = of('spelling');
-  if (spelling.length) notes.push(`✏️ איות: ${spelling.map((m) => `${m.text} ← ${m.expected}`).join(', ')}`);
-  const wrong = of('wrong');
-  if (wrong.length) notes.push(`🔄 מילה אחרת: ${wrong.map((m) => `${m.text} ← ${m.expected}`).join(', ')}`);
-  if (missing.length) notes.push(`➕ חסר: ${missing.join(', ')}`);
-  if (of('extra').length) notes.push(`➖ מיותר: ${of('extra').map((m) => m.text).join(', ')}`);
+  const startsUpper = (w?: string) => !!w && w[0] !== w[0].toLowerCase();
+  add('🔠', 'צריך אות גדולה:', caseMarks.filter((m) => startsUpper(m.expected)).map((m) => m.expected as string));
+  add('🔡', 'צריך אות קטנה:', caseMarks.filter((m) => !startsUpper(m.expected)).map((m) => m.expected as string));
+  add('❗', 'סימן הפיסוק לא נכון. צריך להיות:', of('punct').map((m) => m.expected as string));
+  add('✏️', 'טעות כתיב:', of('spelling').map((m) => `${split(m.text).core} → ${m.expected}`));
+  add('🔄', 'מילה אחרת:', of('wrong').map((m) => `${split(m.text).core} → ${m.expected}`));
+  add('🔀', 'המילה נמצאת במקום הלא נכון:', of('order').map((m) => split(m.text).core));
+  add('➕', missing.length > 1 ? 'חסרות המילים:' : 'חסרה המילה:', missing);
+  add('➖', 'מילה מיותרת:', of('extra').map((m) => split(m.text).core));
   return notes;
 }
 

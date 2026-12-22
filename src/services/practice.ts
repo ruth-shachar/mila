@@ -278,7 +278,6 @@ export function buildPracticeLesson(level: Level, prefs: PracticePrefs = {}): Le
     orderSentence(ss[3], sentences),
     listenSentence(ss[4], sentences),
     speakSentence(ss[5]),
-    writeSentence(ss[6]),
   ].filter((e): e is Exercise => e !== null);
 
   // לפי מה שרוצים לשפר: 2–3 תרגילים מהסוג הזה תמיד בסבב
@@ -289,7 +288,8 @@ export function buildPracticeLesson(level: Level, prefs: PracticePrefs = {}): Le
   else if (prefs.focus === 'listening') focus = [listenSentence(extra[0], sentences), listenWord(extraWords[0], words)];
   else if (prefs.focus === 'vocabulary') focus = [choiceToEnglish(extraWords[0], words), matchWords(words)];
   else if (prefs.focus === 'grammar' || prefs.goal === 'exams') focus = grammarExercises(level, 3);
-  const focused = focus.filter((e): e is Exercise => !!e);
+  // תרגיל כתיבה אחד תמיד בסבב
+  const focused = [...focus, writeSentence(ss[6])].filter((e): e is Exercise => !!e);
 
   const rest = shuffle(exercises).slice(0, 10 - focused.length);
   const session = shuffle([...focused, ...rest]);
