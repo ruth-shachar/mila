@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// A2 · יחידה 3 · שיעור 4: הפתעה!
+// בסיפור: יום אחרי המסיבה. סאם מספר לסבתא רות מה קרה, וליאו עשה בלגן.
+export const lesson: LessonContent = {
+  id: 'a2-u3-l4',
+  title: 'הפתעה!',
+  subtitle: 'Past simple: was, came, ate',
+  tip: {
+    title: 'מספרים מה קרה אתמול',
+    points: [
+      { text: 'רוב הפעלים בעבר מקבלים ed:', example: 'We played games and danced.' },
+      { text: 'פעלים חריגים צריך לזכור (אפשר לחפש אותם בדפי העזר):', example: 'come → came · eat → ate · give → gave' },
+      { text: 'אחד = was, רבים או you = were:', example: 'The cake was great. The guests were happy.' },
+      { text: 'שאלה ושלילה עם did, והפועל חוזר לצורה הבסיסית:', example: "Did you know? · I didn't know!" },
+    ],
+    examples: [
+      { en: 'Everyone shouted "Surprise!"', he: 'כולם צעקו "הפתעה!"' },
+      { en: "I didn't expect it.", he: 'לא ציפיתי לזה.' },
+      { en: 'Leo ate the cake!', he: 'ליאו אכל את העוגה!' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'a2-u3-l4-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The day after the party',
+      place: '🏡',
+      props: ['🎈', '🎂', '🎁'],
+      lines: [
+        { speaker: 'Sam', text: "Grandma, yesterday was the best day ever! I didn't know about the party!", translation: 'סבתא, אתמול היה היום הכי טוב אי פעם! לא ידעתי על המסיבה!', show: '🥳' },
+        { speaker: 'Grandma Ruth', text: 'Were you surprised when everyone shouted?', translation: 'הופתעת כשכולם צעקו?', show: '📣' },
+        { speaker: 'Sam', text: 'Very! And Noa and Itai gave me a football shirt.', translation: 'מאוד! ונועה ואיתי נתנו לי חולצת כדורגל.', show: '👕' },
+        { speaker: 'Grandma Ruth', text: 'But where did the rest of the cake go?', translation: 'אבל לאן הלכה שארית העוגה?', show: '🎂❓' },
+        { speaker: 'Sam', text: 'Leo ate it in the night. He was very happy too!', translation: 'ליאו אכל אותה בלילה. גם הוא היה מאוד שמח!', show: '🐱😋' },
+      ],
+      questions: [
+        { question: 'האם סאם ידע על המסיבה?', options: ['כן', 'לא'], correctIndex: 1 },
+        { question: 'מה קרה לשארית העוגה?', options: ['סבתא שמרה אותה', 'ליאו אכל אותה', 'סאם לקח אותה לבית הספר'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'a2-u3-l4-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'came', he: 'באו' },
+        { en: 'ate', he: 'אכל' },
+        { en: 'gave', he: 'נתנו' },
+        { en: 'shouted', he: 'צעקו' },
+        { en: 'yesterday', he: 'אתמול' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l4-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Twenty friends ___ to the party.',
+      translation: 'עשרים חברים באו למסיבה.',
+      options: ['come', 'came', 'comed'],
+      correctIndex: 1,
+      explanation: 'come הוא פועל חריג: בעבר came.',
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l4-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The guests ___ very happy.',
+      translation: 'האורחים היו מאוד שמחים.',
+      options: ['was', 'were', 'are'],
+      correctIndex: 1,
+      explanation: 'רבים (the guests) בעבר = were.',
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l4-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "I didn't ___ about the party.",
+      translation: 'לא ידעתי על המסיבה.',
+      options: ['knew', 'know', 'known'],
+      correctIndex: 1,
+      explanation: "אחרי didn't הפועל חוזר לצורה הבסיסית.",
+    },
+    {
+      type: 'write',
+      id: 'a2-u3-l4-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'ליאו אכל את העוגה!',
+      answers: ['Leo ate the cake!', 'Leo ate the cake.'],
+      hint: 'eat בעבר הוא פועל חריג',
+    },
+    {
+      type: 'order',
+      id: 'a2-u3-l4-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'הופתעת?',
+      answer: ['Were', 'you', 'surprised?'],
+      extras: ['Did'],
+    },
+    {
+      type: 'listen',
+      id: 'a2-u3-l4-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'Yesterday was the best day ever!',
+      options: ['Yesterday was the best day ever!', 'Today is the best day ever!', 'Yesterday was a very long day!'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'a2-u3-l4-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Everyone shouted surprise and I was so happy!',
+      translation: 'כולם צעקו הפתעה ואני הייתי כל כך שמח/ה!',
+    },
+  ],
+};

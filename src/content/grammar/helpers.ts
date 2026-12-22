@@ -43,6 +43,15 @@ export const which = (he: string, options: string[], correctIndex: number): Draf
   correctIndex,
 });
 
+// כתיבה: מקלידים את המשפט באנגלית (אפשר כמה תשובות נכונות)
+export const write = (he: string, answers: string | string[], hint?: string): Draft => ({
+  type: 'write',
+  prompt: 'כתבו את המשפט באנגלית',
+  sentence: he,
+  answers: Array.isArray(answers) ? answers : [answers],
+  hint,
+});
+
 // בניית משפט מהמילים
 export const order = (he: string, en: string, extras?: string[]): Draft => ({
   type: 'order',

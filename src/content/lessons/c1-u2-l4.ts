@@ -1,0 +1,116 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 2 · שיעור 4: יום הפרסום
+// בסיפור: הכתבה פורסמה, והספרייה ניצלה. כולם חושבים "מה היה קורה אילו…".
+export const lesson: LessonContent = {
+  id: 'c1-u2-l4',
+  title: 'יום הפרסום',
+  subtitle: 'Mixed conditionals: If I had…, I would…',
+  tip: {
+    title: 'תנאי מעורב: עבר שמשפיע על ההווה',
+    points: [
+      { text: 'אילו משהו היה קורה בעבר, המצב עכשיו היה אחר. קודם If ו-had עם צורה שלישית, ואחר כך would ופועל:', example: "If Noa hadn't written the article, the library would be closed now." },
+      { text: 'ולהפך: תכונה קבועה של עכשיו שהשפיעה על העבר. If ו-were, ואחר כך would have:', example: 'If I were braver, I would have spoken at the meeting.' },
+      { text: 'שימו לב לזמנים: החלק עם If מדבר על זמן אחד, והחלק השני על זמן אחר.', example: "If I'd listened to Martin, I wouldn't be so tired now." },
+    ],
+    examples: [
+      { en: "If we hadn't protested, there would be flats here now.", he: 'אילו לא היינו מוחים, היו פה עכשיו דירות.' },
+      { en: "If she weren't so stubborn, she would have given up.", he: 'אילו היא לא הייתה כל כך עקשנית, היא הייתה מוותרת.' },
+      { en: "If I had studied law, I would be a lawyer now.", he: 'אילו למדתי משפטים, הייתי עכשיו עורכת דין.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u2-l4-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Publication day',
+      place: '🏛️',
+      props: ['📚', '🎉', '🗞️'],
+      lines: [
+        { speaker: 'Martin', text: 'The council has cancelled the deal. The library is staying!', translation: 'המועצה ביטלה את העסקה. הספרייה נשארת!', show: '🎉📚' },
+        { speaker: 'Mr Evans', text: "If you hadn't found those minutes, we would be watching the bulldozers right now.", translation: 'אילו לא היית מוצאת את הפרוטוקולים האלה, היינו צופים בדחפורים ממש עכשיו.', show: '🚜' },
+        { speaker: 'Noa', text: "And if Martin weren't so strict, I would have printed a story I couldn't prove.", translation: 'ואילו מרטין לא היה כל כך קפדן, הייתי מדפיסה כתבה שלא יכולתי להוכיח.', show: '⚖️' },
+        { speaker: 'Martin', text: "If I'd had a reporter like you twenty years ago, I'd have far fewer grey hairs now.", translation: 'אילו היה לי כתבת כמוך לפני עשרים שנה, היו לי היום הרבה פחות שערות לבנות.', show: '👴' },
+        { speaker: 'Grandma Ruth', text: "I'll bake a cake for the whole library!", translation: 'אני אאפה עוגה לכל הספרייה!', show: '🎂' },
+      ],
+      questions: [
+        { question: 'מה החליטה המועצה?', options: ['לבנות דירות', 'לבטל את העסקה', 'לסגור את העיתון'], correctIndex: 1 },
+        { question: 'למה נועה שמחה שמרטין קפדן?', options: ['כי בזכותו לא פרסמה טענה לא מוכחת', 'כי הוא העלה לה את המשכורת', 'כי הוא כתב את הכתבה'], correctIndex: 0 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u2-l4-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'cancel', he: 'לבטל' },
+        { en: 'strict', he: 'קפדן' },
+        { en: 'stubborn', he: 'עקשן' },
+        { en: 'protest', he: 'למחות' },
+        { en: 'deal', he: 'עסקה' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l4-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "If Noa hadn't written the article, the library ___ closed now.",
+      translation: 'אילו נועה לא הייתה כותבת את הכתבה, הספרייה הייתה סגורה עכשיו.',
+      options: ['would be', 'would have been', 'will be'],
+      correctIndex: 0,
+      explanation: 'התוצאה היא עכשיו (now), אז would be.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l4-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'If I were braver, I ___ at the meeting yesterday.',
+      translation: 'אילו הייתי אמיצה יותר, הייתי מדברת בישיבה אתמול.',
+      options: ['would speak', 'would have spoken', 'had spoken'],
+      correctIndex: 1,
+      explanation: 'התוצאה בעבר (yesterday), אז would have spoken.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l4-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "If I ___ to Martin, I wouldn't be so tired now.",
+      translation: 'אילו הייתי מקשיבה למרטין, לא הייתי כל כך עייפה עכשיו.',
+      options: ['listened', 'had listened', 'would listen'],
+      correctIndex: 1,
+      explanation: 'החלק עם If מדבר על העבר, אז had listened.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u2-l4-e6',
+      prompt: 'מה המשמעות?',
+      word: "If she weren't so stubborn, she would have given up.",
+      options: ['היא עקשנית, ולכן לא ויתרה', 'היא לא עקשנית, ולכן ויתרה', 'היא תוותר מחר', 'היא ויתרה כי היא עקשנית'],
+      correctIndex: 0,
+    },
+    {
+      type: 'write',
+      id: 'c1-u2-l4-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'אילו למדתי משפטים, הייתי עכשיו עורך/ת דין.',
+      answers: ['If I had studied law, I would be a lawyer now.', "If I'd studied law, I would be a lawyer now.", "If I had studied law, I'd be a lawyer now.", "If I'd studied law, I'd be a lawyer now."],
+      hint: 'If I had studied…',
+    },
+    {
+      type: 'listen',
+      id: 'c1-u2-l4-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'The council has cancelled the deal.',
+      options: ['The council has cancelled the deal.', 'The council has signed the deal.', 'The council will cancel the meeting.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u2-l4-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "If we hadn't protested, there would be flats here now.",
+      translation: 'אילו לא היינו מוחים, היו פה עכשיו דירות.',
+    },
+  ],
+};

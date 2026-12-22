@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 2 · שיעור 1: הראיון
+// בסיפור: חברה גדולה רוצה להפוך את הספרייה השכונתית לדירות יוקרה. נועה מראיינת את האנשים.
+export const lesson: LessonContent = {
+  id: 'c1-u2-l1',
+  title: 'הראיון',
+  subtitle: 'claim · deny · admit · urge',
+  tip: {
+    title: 'פעלי דיווח: מעבר ל-said',
+    points: [
+      { text: 'עיתונאים לא כותבים רק said. כל פועל מספר גם איך זה נאמר. הפעלים claim ו-insist באים עם that:', example: 'The company claimed that the library was too old.' },
+      { text: 'אחרי deny ו-admit אפשר להוסיף פועל עם ing:', example: 'He denied knowing about the plan.' },
+      { text: 'אחרי urge, warn ו-advise באים אדם, אחריו to ופועל:', example: 'She urged residents to protest.' },
+      { text: 'אחרי suggest בא ing, או that ומשפט. אף פעם לא to!', example: 'Martin suggested interviewing the baker.' },
+    ],
+    examples: [
+      { en: 'The spokesman admitted making a mistake.', he: 'הדובר הודה שעשה טעות.' },
+      { en: 'Residents insisted that the library should stay.', he: 'התושבים התעקשו שהספרייה צריכה להישאר.' },
+      { en: 'She warned us not to trust them.', he: 'היא הזהירה אותנו לא לסמוך עליהם.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u2-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The interview',
+      place: '📚',
+      props: ['🏛️', '🎙️', '📝'],
+      lines: [
+        { speaker: 'Martin', text: 'A developer wants to turn the old library into luxury flats. I suggest starting with the locals.', translation: 'יזם רוצה להפוך את הספרייה הישנה לדירות יוקרה. אני מציע להתחיל עם התושבים.', show: '🏗️' },
+        { speaker: 'Mr Evans', text: 'They claim the building is unsafe, but nobody has seen a report.', translation: 'הם טוענים שהבניין לא בטוח, אבל אף אחד לא ראה דוח.', show: '📄❓' },
+        { speaker: 'Noa', text: 'Has anyone from the company admitted that the plans were made months ago?', translation: 'מישהו מהחברה הודה שהתוכניות נעשו לפני חודשים?', show: '🗓️' },
+        { speaker: 'Mr Evans', text: 'Their spokesman denied knowing anything. But I urge you to look at the council minutes.', translation: 'הדובר שלהם הכחיש שידע משהו. אבל אני מפציר בך לבדוק את הפרוטוקולים של המועצה.', show: '🕵️' },
+        { speaker: 'Noa', text: 'Then that is exactly what I will do.', translation: 'אז זה בדיוק מה שאעשה.', show: '💪' },
+      ],
+      questions: [
+        { question: 'מה החברה טוענת על הבניין?', options: ['שהוא לא בטוח', 'שהוא יקר מדי', 'שאין בו קוראים'], correctIndex: 0 },
+        { question: 'מה מר אוונס מציע לנועה לבדוק?', options: ['את הדוח של החברה', 'את הפרוטוקולים של המועצה', 'את הספרים בספרייה'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u2-l1-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'claim', he: 'לטעון' },
+        { en: 'deny', he: 'להכחיש' },
+        { en: 'admit', he: 'להודות' },
+        { en: 'urge', he: 'להפציר' },
+        { en: 'developer', he: 'יזם' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The spokesman denied ___ about the plan.',
+      translation: 'הדובר הכחיש שידע על התוכנית.',
+      options: ['to know', 'knowing', 'that know'],
+      correctIndex: 1,
+      explanation: 'אחרי deny בא ing.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Mr Evans urged Noa ___ the documents.',
+      translation: 'מר אוונס הפציר בנועה לבדוק את המסמכים.',
+      options: ['checking', 'to check', 'check'],
+      correctIndex: 1,
+      explanation: 'urge + אדם + to + פועל.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l1-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Martin suggested ___ the baker first.',
+      translation: 'מרטין הציע לראיין קודם את האופה.',
+      options: ['to interview', 'interviewing', 'interview'],
+      correctIndex: 1,
+      explanation: 'אחרי suggest לא בא to, אלא ing.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u2-l1-e6',
+      prompt: 'איזה פועל מתאים? "אני לא עשיתי את זה!" אמר המנהל',
+      word: 'The manager ___ doing it.',
+      options: ['admitted', 'denied', 'urged', 'suggested'],
+      correctIndex: 1,
+    },
+    {
+      type: 'write',
+      id: 'c1-u2-l1-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'הוא הודה שעשה טעות.',
+      answers: ['He admitted making a mistake.', 'He admitted that he had made a mistake.', 'He admitted that he made a mistake.', 'He admitted to making a mistake.', 'He admitted having made a mistake.'],
+      hint: 'admit + ing',
+    },
+    {
+      type: 'listen',
+      id: 'c1-u2-l1-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'They claim the building is unsafe.',
+      options: ['They claim the building is unsafe.', 'They claimed the building was safe.', 'They complain the building is unsafe.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u2-l1-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'Their spokesman denied knowing anything about it.',
+      translation: 'הדובר שלהם הכחיש שידע משהו על זה.',
+    },
+  ],
+};

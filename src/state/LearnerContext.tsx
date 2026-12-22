@@ -23,6 +23,7 @@ import {
 } from '../services/progress';
 import { clearSaved, loadSaved, save } from '../services/storage';
 import { setSoundsEnabled } from '../services/sounds';
+import { recordTopicAnswer } from '../services/weakness';
 import { hashPassword } from '../services/auth';
 import { getUnit, storyUnitFor } from '../content';
 import { levelBelow, type Exercise, type Level } from '../content/types';
@@ -137,6 +138,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
       setData((d) => {
         let next = recordExercise(d, correct, exercise.type === 'speak');
         next = recordReviewAnswer(next, exercise.id, correct, fromReview);
+        next = recordTopicAnswer(next, exercise, correct);
         const word = wordOfExercise(exercise);
         if (word) next = correct ? markLearned(next, word) : markDifficult(next, word);
         return next;

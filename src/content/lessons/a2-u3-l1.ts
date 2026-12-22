@@ -1,0 +1,116 @@
+import type { LessonContent } from '../types';
+
+// A2 · יחידה 3 · שיעור 1: תוכנית סודית
+// בסיפור: בעוד שבוע יום ההולדת של סאם. נועה וסבתא רות מתכננות לו מסיבת הפתעה.
+export const lesson: LessonContent = {
+  id: 'a2-u3-l1',
+  title: 'תוכנית סודית',
+  subtitle: "going to · We're going to…",
+  tip: {
+    title: 'מדברים על תוכניות עם going to',
+    points: [
+      { text: 'כשכבר החלטנו לעשות משהו, אומרים am/is/are ואז going to ופועל:', example: "We're going to have a party." },
+      { text: 'שלילה: מוסיפים not אחרי am/is/are:', example: "Sam isn't going to know." },
+      { text: 'שאלה: מתחילים ב-am/is/are:', example: 'Are you going to invite Kate?' },
+      { text: 'בדיבור מהיר, going to נשמע לפעמים כמו gonna. בכתיבה כותבים going to.', example: "I'm going to bake a cake." },
+    ],
+    examples: [
+      { en: "We're going to decorate the garden.", he: 'אנחנו הולכים לקשט את הגינה.' },
+      { en: "Grandma is going to make a cake.", he: 'סבתא הולכת להכין עוגה.' },
+      { en: 'What are you going to buy?', he: 'מה את/ה הולך/ת לקנות?' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'a2-u3-l1-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The secret plan',
+      place: '🏡',
+      props: ['🎈', '📝', '🫖'],
+      lines: [
+        { speaker: 'Noa', text: "Sam's birthday is next Saturday. Let's have a surprise party!", translation: 'יום ההולדת של סאם בשבת הבאה. בואי נעשה מסיבת הפתעה!', show: '🎉' },
+        { speaker: 'Grandma Ruth', text: "Lovely idea! I'm going to bake his favourite chocolate cake.", translation: 'רעיון מקסים! אני הולכת לאפות את עוגת השוקולד האהובה עליו.', show: '🎂' },
+        { speaker: 'Noa', text: "And I'm going to invite his friends from school.", translation: 'ואני הולכת להזמין את החברים שלו מבית הספר.', show: '✉️' },
+        { speaker: 'Grandma Ruth', text: "But shh! Sam isn't going to know anything.", translation: 'אבל ששש! סאם לא הולך לדעת כלום.', show: '🤫' },
+        { speaker: 'Leo', text: 'Meow!', translation: 'מיאו! (ליאו כבר יודע את הסוד)', show: '🐱' },
+      ],
+      questions: [
+        { question: 'מה סבתא רות הולכת להכין?', options: ['עוגת שוקולד', 'פיצה', 'עוגיות'], correctIndex: 0 },
+        { question: 'מה נועה הולכת לעשות?', options: ['לקנות בלונים', 'להזמין את החברים של סאם', 'לאפות עוגה'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'a2-u3-l1-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'birthday', he: 'יום הולדת' },
+        { en: 'surprise', he: 'הפתעה' },
+        { en: 'invite', he: 'להזמין' },
+        { en: 'bake', he: 'לאפות' },
+        { en: 'secret', he: 'סוד' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l1-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: "We ___ going to have a party.",
+      translation: 'אנחנו הולכים לעשות מסיבה.',
+      options: ['is', 'are', 'am'],
+      correctIndex: 1,
+      explanation: 'עם we משתמשים ב-are.',
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l1-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'Grandma is going ___ a cake.',
+      translation: 'סבתא הולכת לאפות עוגה.',
+      options: ['bake', 'to bake', 'baking'],
+      correctIndex: 1,
+      explanation: 'אחרי going תמיד בא to ופועל.',
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l1-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "Sam ___ going to know.",
+      translation: 'סאם לא הולך לדעת.',
+      options: ["isn't", "aren't", "don't"],
+      correctIndex: 0,
+      explanation: 'סאם = he, אז is, ובשלילה isn’t.',
+    },
+    {
+      type: 'order',
+      id: 'a2-u3-l1-e6',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'את/ה הולך/ת להזמין את קייט?',
+      answer: ['Are', 'you', 'going', 'to', 'invite', 'Kate?'],
+      extras: ['Do'],
+    },
+    {
+      type: 'write',
+      id: 'a2-u3-l1-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'אני הולך/ת לקנות בלונים.',
+      answers: ["I'm going to buy balloons.", 'I am going to buy balloons.', "I'm going to buy some balloons.", 'I am going to buy some balloons.'],
+    },
+    {
+      type: 'listen',
+      id: 'a2-u3-l1-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "We're going to decorate the garden.",
+      options: ["We're going to decorate the garden.", 'We decorated the garden.', "We're going to clean the garden."],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'a2-u3-l1-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: "Let's have a surprise party!",
+      translation: 'בואו נעשה מסיבת הפתעה!',
+    },
+  ],
+};

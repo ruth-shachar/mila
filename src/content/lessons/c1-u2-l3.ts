@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 2 · שיעור 3: מכתב רשמי
+// בסיפור: נועה צריכה לכתוב למועצה ולבקש מסמכים. סאם עוזר, אבל הסגנון שלו... לא רשמי בכלל.
+export const lesson: LessonContent = {
+  id: 'c1-u2-l3',
+  title: 'מכתב רשמי',
+  subtitle: 'request · obtain · I would appreciate it if…',
+  tip: {
+    title: 'כתיבה רשמית מול כתיבה יומיומית',
+    points: [
+      { text: 'במכתב רשמי מחליפים מילים יומיומיות במילים רשמיות:', example: 'ask → request · get → obtain · need → require · help → assist' },
+      { text: 'מבקשים בעקיפין, לא בפקודה:', example: 'I would appreciate it if you could send me the documents.' },
+      { text: 'לא משתמשים בקיצורים כמו I’m או don’t:', example: 'I am writing to request… (not I’m)' },
+      { text: 'פותחים וסוגרים בנוסח קבוע:', example: 'Dear Sir or Madam, … Yours faithfully,' },
+    ],
+    examples: [
+      { en: 'I am writing to request further information.', he: 'אני כותבת כדי לבקש מידע נוסף.' },
+      { en: 'Please do not hesitate to contact me.', he: 'אל תהססו לפנות אליי.' },
+      { en: 'I look forward to hearing from you.', he: 'אני מצפה לתשובתכם.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u2-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Dear Sir or Madam',
+      place: '💻',
+      props: ['✉️', '📎', '🍕'],
+      lines: [
+        { speaker: 'Sam', text: 'Just write: "Hey, send us the papers, thanks!"', translation: 'פשוט תכתבי: "היי, תשלחו לנו את הניירות, תודה!"', show: '😎' },
+        { speaker: 'Noa', text: "Sam, it's the council, not your football team!", translation: 'סאם, זו המועצה, לא קבוצת הכדורגל שלך!', show: '😂' },
+        { speaker: 'Noa', text: 'I am writing to request copies of the meeting minutes from March.', translation: 'אני כותבת כדי לבקש עותקים של פרוטוקולי הישיבה ממרץ.', show: '📄' },
+        { speaker: 'Sam', text: 'Wow, you sound like the Queen.', translation: 'וואו, את נשמעת כמו המלכה.', show: '👑' },
+        { speaker: 'Noa', text: 'I would appreciate it if you could reply by Friday. Yours faithfully, Noa.', translation: 'אודה לכם אם תוכלו להשיב עד יום שישי. בכבוד רב, נועה.', show: '✍️' },
+      ],
+      questions: [
+        { question: 'מה נועה מבקשת מהמועצה?', options: ['פגישה עם המנהל', 'עותקים של פרוטוקולים', 'כסף לספרייה'], correctIndex: 1 },
+        { question: 'למה נועה צוחקת על הרעיון של סאם?', options: ['כי הוא לא רשמי בכלל', 'כי הוא ארוך מדי', 'כי הוא בעברית'], correctIndex: 0 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u2-l3-e2',
+      prompt: 'התאימו כל מילה רשמית לתרגום שלה',
+      pairs: [
+        { en: 'request', he: 'לבקש (רשמי)' },
+        { en: 'obtain', he: 'להשיג' },
+        { en: 'require', he: 'לדרוש, להצריך' },
+        { en: 'assist', he: 'לסייע' },
+        { en: 'inform', he: 'ליידע' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I am writing to ___ further information.',
+      translation: 'אני כותב/ת כדי לבקש מידע נוסף.',
+      options: ['ask', 'request', 'want'],
+      correctIndex: 1,
+      explanation: 'במכתב רשמי: request ולא ask.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I would appreciate it ___ you could reply soon.',
+      translation: 'אודה לכם אם תוכלו להשיב בקרוב.',
+      options: ['that', 'if', 'when'],
+      correctIndex: 1,
+      explanation: 'המבנה הקבוע: I would appreciate it if.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l3-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'I look forward to ___ from you.',
+      translation: 'אני מצפה לתשובתכם.',
+      options: ['hear', 'hearing', 'heard'],
+      correctIndex: 1,
+      explanation: 'כאן to היא מילת יחס, ולכן אחריה בא ing.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u2-l3-e6',
+      prompt: 'איזה משפט מתאים למכתב רשמי?',
+      word: 'סליחה על העיכוב.',
+      options: ['Sorry I’m late!', 'I apologise for the delay.', 'My bad, sorry.', 'Oops, late again.'],
+      correctIndex: 1,
+    },
+    {
+      type: 'write',
+      id: 'c1-u2-l3-e7',
+      prompt: 'כתבו את המשפט באנגלית, בסגנון רשמי',
+      sentence: 'אני כותב/ת כדי לבקש מידע נוסף.',
+      answers: ['I am writing to request further information.', 'I am writing to request more information.', 'I am writing to request additional information.'],
+      hint: 'בלי קיצורים, ו-request במקום ask',
+    },
+    {
+      type: 'listen',
+      id: 'c1-u2-l3-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'Please do not hesitate to contact me.',
+      options: ['Please do not hesitate to contact me.', "Please don't wait to call me.", 'Please do not forget to contact me.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u2-l3-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'I would appreciate it if you could reply by Friday.',
+      translation: 'אודה לכם אם תוכלו להשיב עד יום שישי.',
+    },
+  ],
+};

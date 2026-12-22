@@ -6,6 +6,7 @@ import ResponsiveGrid from '../components/ResponsiveGrid';
 import LessonItem from '../components/LessonItem';
 import ProgressBar from '../components/ProgressBar';
 import Screen from '../components/Screen';
+import WeakPointsCard from '../components/WeakPointsCard';
 import { grammarFor } from '../content/grammar';
 import { levelInfo } from '../content/levels';
 import { LEVELS, type Level } from '../content/types';
@@ -31,6 +32,23 @@ export default function GrammarScreen() {
       <AppText variant="caption">
         מהבסיס ועד רמה גבוהה. בכל נושא: הסבר קצר וברור, ואז תרגול. אפשר לקפוץ לכל נושא.
       </AppText>
+
+      {/* דפי עזר: פעלים חריגים, זמנים, מילות קישור ועוד */}
+      <Pressable
+        onPress={() => navigation.navigate('Reference')}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.reference, pressed && styles.pressed]}
+      >
+        <AppText style={styles.referenceEmoji}>📋</AppText>
+        <View style={styles.flexOne}>
+          <AppText variant="subtitle">דפי עזר</AppText>
+          <AppText variant="caption" color={colors.text}>פעלים חריגים, טבלת הזמנים, מילות קישור, מילות יחס וכתיבה נכונה</AppText>
+        </View>
+        <AppText variant="subtitle" color={colors.primary}>←</AppText>
+      </Pressable>
+
+      {/* הנושאים שהכי קשים לי */}
+      <WeakPointsCard />
 
       {/* בחירת רמה */}
       <View style={styles.levels} accessibilityRole="tablist">
@@ -84,6 +102,9 @@ export default function GrammarScreen() {
 }
 
 const styles = StyleSheet.create({
+  reference: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.yellowSoft },
+  referenceEmoji: { fontSize: 32, lineHeight: 42 },
+  flexOne: { flex: 1, gap: 2 },
   levels: { flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' },
   chip: {
     flexGrow: 1,

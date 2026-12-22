@@ -46,6 +46,7 @@ export type LearnerData = {
   streakFreezes: number; // "קרח": הגנות על הרצף ביום שמפספסים (עד 2)
   frozenDates: string[]; // ימים שהרצף ניצל בהם בזכות קרח (ללוח השנה)
   gameBests: Record<string, number>; // שיאים במשחקים
+  topicStats: Record<string, { right: number; wrong: number }>; // תשובות לכל נושא דקדוק (בשביל "הנקודות החלשות")
   tourDone: boolean; // ראו את סיור ההיכרות במסך הבית
   // התאמה חכמה של הרמה: התשובות האחרונות (נכון/לא נכון), כמה תשובות מאז שהרמה נקבעה, ועד מתי לא להציע שוב
   recentResults: boolean[];
@@ -79,6 +80,7 @@ export const newLearner: LearnerData = {
   streakFreezes: 0,
   frozenDates: [],
   gameBests: {},
+  topicStats: {},
   tourDone: false,
   recentResults: [],
   levelAnswerCount: 0,

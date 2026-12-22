@@ -1,0 +1,117 @@
+import type { LessonContent } from '../types';
+
+// C1 · יחידה 2 · שיעור 2: שמועות ועובדות
+// בסיפור: נועה מוצאת מסמכים, אבל לא הכול מוכח. מרטין מלמד אותה לכתוב בזהירות.
+export const lesson: LessonContent = {
+  id: 'c1-u2-l2',
+  title: 'שמועות ועובדות',
+  subtitle: 'It is said that… · He is believed to…',
+  tip: {
+    title: 'כותבים בזהירות: כשמשהו עוד לא מוכח',
+    points: [
+      { text: 'מבנה סביל עם It ו-that, כדי לא לקחת אחריות על הטענה:', example: 'It is said that the deal was signed in secret.' },
+      { text: 'מבנה עם האדם עצמו, ואחריו to ופועל:', example: 'The director is believed to own several companies.' },
+      { text: 'על העבר: to have וצורה שלישית:', example: 'He is reported to have met the council last year.' },
+      { text: 'מילים שמרככות טענה:', example: 'allegedly · apparently · it appears that' },
+    ],
+    examples: [
+      { en: 'It is thought that the plans are illegal.', he: 'סבורים שהתוכניות לא חוקיות.' },
+      { en: 'She is said to be furious.', he: 'אומרים שהיא זועמת.' },
+      { en: 'The money was allegedly paid in cash.', he: 'לכאורה, הכסף שולם במזומן.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'c1-u2-l2-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'Facts first',
+      place: '📰',
+      props: ['💻', '📂', '☕'],
+      lines: [
+        { speaker: 'Noa', text: 'Martin, the director took money from the developer. I’m sure of it!', translation: 'מרטין, המנהל לקח כסף מהיזם. אני בטוחה בזה!', show: '💰' },
+        { speaker: 'Martin', text: 'Can you prove it? If not, we cannot print it like that.', translation: 'את יכולה להוכיח את זה? אם לא, אנחנו לא יכולים להדפיס את זה ככה.', show: '⚖️' },
+        { speaker: 'Noa', text: 'Then we write: the director is alleged to have received payments.', translation: 'אז נכתוב: המנהל נטען כי קיבל תשלומים.', show: '✍️' },
+        { speaker: 'Martin', text: 'Better. And it is understood that the council is now investigating.', translation: 'יותר טוב. וידוע שהמועצה חוקרת עכשיו.', show: '🔎' },
+        { speaker: 'Noa', text: 'Careful words, but a strong story.', translation: 'מילים זהירות, אבל כתבה חזקה.', show: '💪' },
+      ],
+      questions: [
+        { question: 'למה מרטין לא רוצה לכתוב "המנהל לקח כסף"?', options: ['כי זה עוד לא מוכח', 'כי זה משעמם', 'כי המנהל חבר שלו'], correctIndex: 0 },
+        { question: 'מי חוקר עכשיו את העניין?', options: ['המשטרה', 'המועצה', 'העיתון'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'c1-u2-l2-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'allegedly', he: 'לכאורה' },
+        { en: 'prove', he: 'להוכיח' },
+        { en: 'investigate', he: 'לחקור' },
+        { en: 'payment', he: 'תשלום' },
+        { en: 'council', he: 'מועצה' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l2-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'It ___ said that the deal was secret.',
+      translation: 'אומרים שהעסקה הייתה סודית.',
+      options: ['is', 'has', 'does'],
+      correctIndex: 0,
+      explanation: 'המבנה הוא It is said that.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l2-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The director is believed ___ several companies.',
+      translation: 'מאמינים שהמנהל הוא הבעלים של כמה חברות.',
+      options: ['owning', 'to own', 'that owns'],
+      correctIndex: 1,
+      explanation: 'אחרי is believed בא to ופועל.',
+    },
+    {
+      type: 'fill',
+      id: 'c1-u2-l2-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: 'He is reported to ___ the council last year.',
+      translation: 'מדווח שהוא נפגש עם המועצה בשנה שעברה.',
+      options: ['meet', 'have met', 'met'],
+      correctIndex: 1,
+      explanation: 'זה קרה בעבר, אז to have met.',
+    },
+    {
+      type: 'choice',
+      id: 'c1-u2-l2-e6',
+      prompt: 'איזה משפט מתאים לכתבה זהירה?',
+      word: 'עוד לא הוכח שהוא שיקר.',
+      options: ['He lied.', 'He allegedly lied.', 'He is a liar.', 'Everyone knows he lied.'],
+      correctIndex: 1,
+    },
+    {
+      type: 'write',
+      id: 'c1-u2-l2-e7',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'אומרים שהתוכניות לא חוקיות.',
+      answers: ['It is said that the plans are illegal.', 'The plans are said to be illegal.', "It's said that the plans are illegal."],
+      hint: 'התחילו ב-It is said',
+    },
+    {
+      type: 'listen',
+      id: 'c1-u2-l2-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: 'It is understood that the council is investigating.',
+      options: ['It is understood that the council is investigating.', 'It is understandable that the council is waiting.', 'The council understood the investigation.'],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'c1-u2-l2-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'The director is alleged to have received payments.',
+      translation: 'נטען כי המנהל קיבל תשלומים.',
+    },
+  ],
+};

@@ -9,6 +9,7 @@ import OrderExerciseView from './OrderExerciseView';
 import PictureExerciseView from './PictureExerciseView';
 import SpeakExerciseView from './SpeakExerciseView';
 import VideoExerciseView from './VideoExerciseView';
+import WriteExerciseView from './WriteExerciseView';
 import { FactCardView, LearnCardView, WordsCardView } from './TeachingViews';
 
 type Props = {
@@ -67,6 +68,10 @@ export default function ExerciseView({ exercise, checked, onAnswerChange }: Prop
     case 'speak':
       return (
         <SpeakExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+      );
+    case 'write':
+      return (
+        <WriteExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
       );
   }
 }

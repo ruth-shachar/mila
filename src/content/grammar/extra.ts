@@ -1,5 +1,5 @@
 import type { Level, LessonContent } from '../types';
-import { choose, fill, listen, order, speak, tip, topic, which } from './helpers';
+import { choose, fill, listen, order, speak, tip, topic, which, write } from './helpers';
 
 // נושאי דקדוק נוספים לכל רמה: כתיבה נכונה (אותיות גדולות, פיסוק, סדר מילים)
 // ועוד נושאים שימושיים. הם מתווספים אחרי הנושאים הקיימים של כל רמה.
@@ -23,6 +23,8 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('My favourite season is ___.', 'העונה האהובה עליי היא קיץ.', ['summer', 'Summer', 'SUMMER'], 0, 'עונות השנה נכתבות באות קטנה.'),
         which('יום ההולדת שלי ביולי.', ['My birthday is in july.', 'My birthday is in July.', 'my birthday is in July.'], 1),
         fill('My mum is a ___.', 'אמא שלי רופאה.', ['Doctor', 'doctor', 'DOCTOR'], 1, 'מקצועות נכתבים באות קטנה.'),
+        write('אני גר/ה בלונדון.', 'I live in London.', 'אות גדולה: תחילת משפט, I ושם העיר'),
+        write('נתראה ביום שישי!', 'See you on Friday!'),
       ]),
 
     topic('g-a1-punctuation', 'סימני פיסוק', 'Full stop, question mark',
@@ -41,6 +43,8 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill("___ happy today.", 'אני שמח/ה היום.', ["Im", "I'm", "Im'"], 1, 'הגרש בא במקום האות a שנעלמה: I am → I’m.'),
         which('איזה יום מקסים!', ['What a lovely day!', 'What a lovely day?', 'what a lovely day!'], 0),
         which('את/ה אוהב/ת פיצה?', ['Do you like pizza.', 'do you like pizza?', 'Do you like pizza?'], 2),
+        write('מה שלומך?', 'How are you?'),
+        write('אני לא אוהב/ת חלב.', ["I don't like milk.", 'I do not like milk.']),
       ]),
 
     topic('g-a1-word-order', 'סדר המילים במשפט', 'a red car · I eat pizza',
@@ -57,6 +61,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         order('נועה קוראת ספר בגינה.', 'Noa reads a book in the garden.'),
         choose('הוא אף פעם לא אוכל בשר.', ['He eats never meat.', 'Never he eats meat.', 'He never eats meat.'], 2),
         fill('She has a ___.', 'יש לה תיק חדש.', ['bag new', 'new bag', 'news bag'], 1, 'התואר (new) בא לפני שם העצם (bag).'),
+        write('יש לי מכונית אדומה.', 'I have a red car.'),
       ]),
 
     topic('g-a1-there-is', 'there is, there are', 'יש (משהו במקום)',
@@ -75,6 +80,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill("There aren't ___ eggs in the fridge.", 'אין ביצים במקרר.', ['some', 'any', 'a'], 1, 'בשלילה עם רבים אומרים any.'),
         order('יש ספר על השולחן.', 'There is a book on the table.', ['are']),
         listen('There are two shops near the station.', ['There are two shops near the station.', 'There is a shop near the station.', 'There are two shops near the school.'], 0),
+        write('יש חתול בגינה.', 'There is a cat in the garden.'),
       ]),
 
     topic('g-a1-can', 'can, can’t', 'יכול/ה, לא יכול/ה',
@@ -91,6 +97,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('___ I sit here?', 'אפשר לשבת כאן?', ['Do', 'Can', 'Am'], 1, 'בקשה מנומסת מתחילה ב-Can.'),
         order('את/ה יכול/ה לעזור לי?', 'Can you help me?', ['to']),
         speak('Can I have a glass of water, please?', 'אפשר לקבל כוס מים, בבקשה?'),
+        write('אני לא יכול/ה לשחות.', ["I can't swim.", 'I cannot swim.']),
       ]),
 
     topic('g-a1-possessive', "my, your ו-'s", 'של מי זה?',
@@ -107,6 +114,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('We love ___ new flat.', 'אנחנו אוהבים את הדירה החדשה שלנו.', ['our', 'their', 'we'], 0, 'שלנו = our.'),
         which('זה הטלפון של אמא שלי.', ["This is my mums phone.", "This is my mum's phone.", "This is my mum phone's."], 1),
         order('המעיל שלהם על הכיסא.', 'Their coat is on the chair.', ['They']),
+        write('זה הכלב של נועה.', ["This is Noa's dog.", "That is Noa's dog.", "It is Noa's dog."]),
       ]),
   ],
 
@@ -126,6 +134,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('It’s very cold here ___ winter.', 'קר פה מאוד בחורף.', ['in', 'on', 'at'], 0, 'עונה = in.'),
         choose('נתראה בבוקר.', ['See you at the morning.', 'See you in the morning.', 'See you on the morning.'], 1),
         order('המסיבה ביום שבת בשמונה.', 'The party is on Saturday at eight.', ['in']),
+        write('נולדתי ביולי.', 'I was born in July.'),
       ]),
 
     topic('g-a2-adverbs', 'תואר הפועל: quickly, well', 'איך עושים משהו',
@@ -142,6 +151,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('The children played ___.', 'הילדים שיחקו בשמחה.', ['happyly', 'happily', 'happy'], 1, 'המילה happy נגמרת ב-y, אז ily.'),
         fill('He works very ___.', 'הוא עובד קשה מאוד.', ['hard', 'hardly', 'harder'], 0, 'המילה hard לא משתנה. זהירות: hardly פירושה "כמעט לא"!'),
         choose('היא שרה יפה.', ['She sings beautiful.', 'She sings beautifully.', 'She beautifully sings.'], 1),
+        write('דברו לאט, בבקשה.', ['Please speak slowly.', 'Speak slowly, please.']),
       ]),
   ],
 
@@ -161,6 +171,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('Have you finished ___ your homework?', 'סיימת להכין שיעורים?', ['doing', 'to do', 'do'], 0, 'אחרי finish באה צורת ing.'),
         choose('לקרוא זה הדבר האהוב עליי.', ['Read is my favourite thing.', 'Reading is my favourite thing.', 'To reading is my favourite thing.'], 1),
         speak("I'm looking forward to seeing you.", 'אני מחכה לראות אותך.'),
+        write('אני נהנה/ית לקרוא.', ['I enjoy reading.', 'I enjoy reading books.']),
       ]),
 
     topic('g-b1-linking', 'because, so, but, although', 'מילות קישור',
@@ -178,6 +189,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('The food was good, ___ it was expensive.', 'האוכל היה טוב, אבל יקר.', ['but', 'so', 'because'], 0, 'ניגוד בין שני חלקים: but.'),
         which('למרות שהוא עייף, הוא הלך לעבודה.', ['Although he was tired, but he went to work.', 'Although he was tired, he went to work.', 'Although he was tired so he went to work.'], 1),
         order('היה קר, אז לבשתי מעיל.', 'It was cold, so I wore a coat.', ['because']),
+        write('נשארתי בבית כי הייתי חולה.', ['I stayed home because I was ill.', 'I stayed at home because I was ill.', 'I stayed home because I was sick.', 'I stayed at home because I was sick.']),
       ]),
   ],
 
@@ -196,6 +208,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('The roads were icy. ___, the school closed.', 'הכבישים היו קפואים. לכן, בית הספר נסגר.', ['However', 'Therefore', 'Despite'], 1, 'תוצאה בסגנון רשמי: Therefore.'),
         which('למרות הגשם, הם המשיכו.', ['Despite of the rain, they continued.', 'Despite the rain, they continued.', 'Despite it rained, they continued.'], 1),
         order('למרות שהיה עייף, הוא המשיך לעבוד.', 'In spite of being tired, he kept working.', ['was']),
+        write('למרות הגשם, הלכנו לים.', ['Despite the rain, we went to the beach.', 'In spite of the rain, we went to the beach.']),
       ]),
 
     topic('g-b2-articles-plus', 'מתי לא כותבים the', 'Zero article',
@@ -213,6 +226,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         fill('They flew to ___ USA last year.', 'הם טסו לארה"ב בשנה שעברה.', ['the', '-', 'a'], 0, 'USA היא איחוד של מדינות, אז the.'),
         choose('הוא נוסע לעבודה באוטובוס.', ['He goes to the work by the bus.', 'He goes to work by bus.', 'He goes to work by a bus.'], 1),
         which('הכסף לא קונה אושר.', ['The money doesn’t buy the happiness.', 'Money doesn’t buy happiness.', 'A money doesn’t buy happiness.'], 1),
+        write('אני אוהב/ת מוזיקה.', 'I love music.', 'מוזיקה באופן כללי'),
       ]),
   ],
 
@@ -231,6 +245,7 @@ export const extraGrammar: Record<Level, LessonContent[]> = {
         which('כשנכנסתי לחדר, ראיתי את כולם.', ['Entering the room, everyone looked at me.', 'Entering the room, I saw everyone.', 'Entered the room, I saw everyone.'], 1),
         fill('Not ___ what to say, he stayed silent.', 'מכיוון שלא ידע מה לומר, הוא שתק.', ['knowing', 'known', 'to know'], 0, 'שלילה: not לפני צורת ing.'),
         speak('Having said that, I still think you are right.', 'למרות מה שאמרתי, אני עדיין חושב/ת שאת/ה צודק/ת.'),
+        write('אחרי שסיימה את הדוח, היא הלכה הביתה.', ['Having finished the report, she went home.'], 'התחילו ב-Having'),
       ]),
   ],
 };

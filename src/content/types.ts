@@ -173,6 +173,16 @@ export type FactExercise = {
 export const isTeaching = (e: Exercise): e is LearnExercise | WordsExercise | FactExercise =>
   e.type === 'learn' || e.type === 'words' || e.type === 'fact';
 
+// תרגיל כתיבה: משפט בעברית, ומקלידים אותו באנגלית (כולל אותיות גדולות וסימני פיסוק).
+export type WriteExercise = {
+  type: 'write';
+  id: string;
+  prompt: string; // ההוראה, למשל "כתבו באנגלית"
+  sentence: string; // המשפט בעברית
+  answers: string[]; // תשובות נכונות (הראשונה מוצגת במשוב)
+  hint?: string; // רמז קטן (לא חובה)
+};
+
 export type Exercise =
   | LearnExercise
   | WordsExercise
@@ -186,7 +196,8 @@ export type Exercise =
   | StoryExercise
   | SpeakExercise
   | PictureExercise
-  | VideoExercise;
+  | VideoExercise
+  | WriteExercise;
 
 // התשובות הנכונות של הדיאלוג או של שאלות הסיפור, מחוברות בנקודה
 const dialogueAnswers = (exercise: DialogueExercise) =>
@@ -212,6 +223,7 @@ export function getQuestionText(exercise: Exercise): string {
     case 'choice':
       return exercise.word;
     case 'order':
+    case 'write':
       return exercise.sentence;
     case 'listen':
       return exercise.audio;
@@ -288,5 +300,7 @@ export function getAnswerText(exercise: Exercise): string {
       return storyAnswers(exercise);
     case 'speak':
       return exercise.sentence;
+    case 'write':
+      return exercise.answers[0];
   }
 }

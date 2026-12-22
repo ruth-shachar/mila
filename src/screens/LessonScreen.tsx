@@ -14,6 +14,7 @@ import { achievements, isUnlocked, unlockedIds } from '../services/achievements'
 import { pickReaction } from '../content/reactions';
 import { playSound } from '../services/sounds';
 import { buildPracticeLesson, buildWordsPractice } from '../services/practice';
+import { buildWeakPractice } from '../services/weakness';
 import Confetti from '../components/Confetti';
 import { isTestId, TEST_PASS, testIdFor } from '../content/tests';
 import { certificateStatus } from '../services/certificates';
@@ -31,14 +32,16 @@ export default function LessonScreen() {
   // כדי שהרשימה לא תשתנה תוך כדי תשובות.
   const isReview = 'review' in route.params;
   // תרגול חופשי: סבב חדש מבנק המילים, לפי הרמה של היחידה הנוכחית
-  const isPractice = 'practice' in route.params || 'myWords' in route.params;
+  const isPractice = 'practice' in route.params || 'myWords' in route.params || 'weak' in route.params;
+  // תרגול ממוקד בנושאים החלשים
+  const isWeak = 'weak' in route.params;
   // תרגול של "המילים שלי" (קודם המילים הקשות)
   const isMyWords = 'myWords' in route.params;
   const level = learner.level;
   // העדפות מהשאלון: התרגול החופשי מותאם להן
   const prefs = { goal: learner.goal, focus: learner.focus };
   const [sessionLesson, setSessionLesson] = useState(() =>
-    isReview ? buildReviewLesson(learner) : isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
+    isReview ? buildReviewLesson(learner) : isWeak ? buildWeakPractice(learner) : isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
   );
   const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : sessionLesson;
   // סבב (חזרה או תרגול) ולא שיעור מהמסלול
@@ -190,7 +193,7 @@ export default function LessonScreen() {
               title="עוד סבב 💪"
               onPress={() => {
                 setSessionLesson(
-                  isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : buildPracticeLesson(level, prefs),
+                  isWeak ? buildWeakPractice(learner) : isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : buildPracticeLesson(level, prefs),
                 );
                 restart();
               }}

@@ -17,7 +17,7 @@ export type RootStackParamList = {
   Welcome: undefined; // שאלון הפתיחה (רק בפעם הראשונה)
   Tabs: NavigatorScreenParams<TabParamList>;
   // איזה שיעור לפתוח, או review = סבב חזרה, או practice = תרגול חופשי מבנק המילים
-  Lesson: { lessonId: string } | { review: true } | { practice: true } | { myWords: true };
+  Lesson: { lessonId: string } | { review: true } | { practice: true } | { myWords: true } | { weak: true };
   MyWords: undefined; // המילים שלי
   Talk: undefined; // בחירת שיחה עם AI
   Pronunciation: undefined; // מעבדת הגייה
@@ -35,6 +35,7 @@ export type RootStackParamList = {
   HalvesGame: undefined;
   NumbersGame: undefined;
   SortGame: undefined;
+  Reference: undefined;
   Chat: { scenarioId: string }; // שיחה עם AI
   // מבחן המיון. onboarding = מגיעים משאלון הפתיחה (ואז מדלגים על ההקדמה),
   // startLevel = מאיזו רמה להתחיל לבדוק

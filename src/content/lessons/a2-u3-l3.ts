@@ -1,0 +1,116 @@
+import type { LessonContent } from '../types';
+
+// A2 · יחידה 3 · שיעור 3: מתנה בשביל סאם
+// בסיפור: נועה ואיתי בחנות, ומשווים בין מתנות.
+export const lesson: LessonContent = {
+  id: 'a2-u3-l3',
+  title: 'מתנה בשביל סאם',
+  subtitle: 'cheaper · more expensive · the best',
+  tip: {
+    title: 'משווים בין דברים',
+    points: [
+      { text: 'מילה קצרה: מוסיפים er, ואחרי זה than:', example: 'The ball is cheaper than the game.' },
+      { text: 'מילה ארוכה: כותבים more לפניה:', example: 'The game is more expensive.' },
+      { text: '"הכי": the ואז est, או the most למילים ארוכות:', example: 'the cheapest · the most beautiful' },
+      { text: 'יוצאי דופן שחייבים לזכור:', example: 'good → better → the best · bad → worse → the worst' },
+    ],
+    examples: [
+      { en: 'This shirt is nicer than that one.', he: 'החולצה הזאת יפה יותר מההיא.' },
+      { en: "It's the best present ever!", he: 'זו המתנה הכי טובה אי פעם!' },
+      { en: 'Books are more interesting than games.', he: 'ספרים מעניינים יותר ממשחקים.' },
+    ],
+  },
+  exercises: [
+    {
+      type: 'video',
+      id: 'a2-u3-l3-e1',
+      prompt: 'צפו בסרטון וענו על השאלות',
+      title: 'The present',
+      place: '🛍️',
+      props: ['⚽', '🎮', '📚'],
+      lines: [
+        { speaker: 'Itai', text: "Let's buy Sam a video game. It's the best present!", translation: 'בואי נקנה לסאם משחק מחשב. זו המתנה הכי טובה!', show: '🎮' },
+        { speaker: 'Noa', text: "It's too expensive. The football is cheaper.", translation: 'זה יקר מדי. הכדורגל זול יותר.', show: '⚽💷' },
+        { speaker: 'Itai', text: 'But a football is more boring than a game.', translation: 'אבל כדור משעמם יותר ממשחק.', show: '😴' },
+        { speaker: 'Noa', text: 'Look! A football shirt of his favourite team. It\'s perfect!', translation: 'תראה! חולצת כדורגל של הקבוצה האהובה עליו. היא מושלמת!', show: '👕' },
+        { speaker: 'Itai', text: "OK, that's better than both!", translation: 'אוקיי, זה יותר טוב משניהם!', show: '👍' },
+      ],
+      questions: [
+        { question: 'מה זול יותר ממשחק המחשב?', options: ['הכדורגל', 'הספר', 'החולצה'], correctIndex: 0 },
+        { question: 'מה הם קונים בסוף?', options: ['משחק מחשב', 'חולצת כדורגל', 'כדור'], correctIndex: 1 },
+      ],
+    },
+    {
+      type: 'match',
+      id: 'a2-u3-l3-e2',
+      prompt: 'התאימו כל מילה לתרגום שלה',
+      pairs: [
+        { en: 'present', he: 'מתנה' },
+        { en: 'cheap', he: 'זול' },
+        { en: 'expensive', he: 'יקר' },
+        { en: 'shirt', he: 'חולצה' },
+        { en: 'perfect', he: 'מושלם' },
+      ],
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l3-e3',
+      prompt: 'השלימו את המשפט',
+      sentence: 'The ball is ___ than the game.',
+      translation: 'הכדור זול יותר מהמשחק.',
+      options: ['cheap', 'cheaper', 'cheapest'],
+      correctIndex: 1,
+      explanation: 'משווים בין שניים, ו-cheap מילה קצרה: cheaper than.',
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l3-e4',
+      prompt: 'השלימו את המשפט',
+      sentence: 'This game is ___ expensive than that one.',
+      translation: 'המשחק הזה יקר יותר מההוא.',
+      options: ['more', 'most', 'very'],
+      correctIndex: 0,
+      explanation: 'expensive היא מילה ארוכה, אז more.',
+    },
+    {
+      type: 'fill',
+      id: 'a2-u3-l3-e5',
+      prompt: 'השלימו את המשפט',
+      sentence: "It's the ___ present ever!",
+      translation: 'זו המתנה הכי טובה אי פעם!',
+      options: ['good', 'better', 'best'],
+      correctIndex: 2,
+      explanation: 'הכי טוב = the best (יוצא דופן).',
+    },
+    {
+      type: 'write',
+      id: 'a2-u3-l3-e6',
+      prompt: 'כתבו את המשפט באנגלית',
+      sentence: 'החולצה הזאת זולה יותר.',
+      answers: ['This shirt is cheaper.'],
+    },
+    {
+      type: 'order',
+      id: 'a2-u3-l3-e7',
+      prompt: 'בנו את המשפט באנגלית',
+      sentence: 'ספרים מעניינים יותר ממשחקים.',
+      answer: ['Books', 'are', 'more', 'interesting', 'than', 'games.'],
+      extras: ['most'],
+    },
+    {
+      type: 'listen',
+      id: 'a2-u3-l3-e8',
+      prompt: 'הקשיבו ובחרו מה שמעתם',
+      audio: "That's better than both!",
+      options: ["That's better than both!", "That's the best of all!", "That's bigger than both!"],
+      correctIndex: 0,
+    },
+    {
+      type: 'speak',
+      id: 'a2-u3-l3-e9',
+      prompt: 'הקריאו את המשפט בקול',
+      sentence: 'The football is cheaper than the game.',
+      translation: 'הכדור זול יותר מהמשחק.',
+    },
+  ],
+};

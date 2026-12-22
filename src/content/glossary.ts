@@ -76,4 +76,12 @@ export const glossary: [string, string][] = [
   ['useful', 'שימושי'], ["we'll", 'אנחנו... (we will)'], ['whoever', 'מי שלא יהיה'], ['win', 'לנצח'], ['winners', 'מנצחים'],
   ['wish', 'משאלה, הלוואי'], ['worst', 'הכי גרוע'], ["wouldn't", 'לא היה... (would not)'],
   ["you'd", 'את/ה... (you would)'], ["you'll", 'את/ה... (you will)'], ['young', 'צעיר'], ['youth', 'נעורים'],
+  ['favourite', 'אהוב, מועדף'], ['shh', 'ששש (שקט)'], ['video', 'וידאו'], ['boring', 'משעמם'], ['both', 'שניהם'],
+  ['turn', 'להפוך, לסובב'], ['luxury', 'יוקרה'], ['flats', 'דירות'], ['building', 'בניין'], ['unsafe', 'לא בטוח'],
+  ['report', 'דוח, לדווח'], ['company', 'חברה'], ['spokesman', 'דובר'], ['denied', 'הכחיש'], ['director', 'מנהל'],
+  ['cannot', 'לא יכול'], ['print', 'להדפיס'], ['alleged', 'נטען, לכאורה'], ['received', 'קיבל'], ['understood', 'הבין, ידוע'],
+  ['careful', 'זהיר'], ['words', 'מילים'], ['strong', 'חזק'], ['send', 'לשלוח'], ['papers', 'ניירות, מסמכים'],
+  ['march', 'מרץ, לצעוד'], ['wow', 'וואו'], ['sound', 'להישמע, צליל'], ['queen', 'מלכה'], ['appreciate', 'להעריך, להודות על'],
+  ['faithfully', 'בנאמנות (Yours faithfully = בכבוד רב)'], ['cancelled', 'ביטל'], ['staying', 'נשאר/ת'], ['watching', 'צופה, צופים'],
+  ['bulldozers', 'דחפורים'], ["weren't", 'לא היו... (were not)'], ['fewer', 'פחות (במספר)'],
 ];

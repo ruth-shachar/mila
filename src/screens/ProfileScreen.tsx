@@ -16,6 +16,7 @@ import { achievements, isUnlocked } from '../services/achievements';
 import { certificateStatus } from '../services/certificates';
 import ActivityCalendar from '../components/ActivityCalendar';
 import WeekSummary from '../components/WeekSummary';
+import WeakPointsCard from '../components/WeakPointsCard';
 import { LEVELS } from '../content/types';
 import { colors, radius, spacing, WIDE_BREAKPOINT } from '../theme/theme';
 
@@ -85,6 +86,9 @@ export default function ProfileScreen() {
 
         {/* סיכום השבוע */}
         <WeekSummary data={learner} />
+
+        {/* הנושאים שהכי קשים, ותרגול ממוקד בהם */}
+        <WeakPointsCard />
 
         {/* לוח שנה של ימי הלמידה + הקרח שמגן על הרצף */}
         <Card>

@@ -164,6 +164,12 @@ function fillSentence(sentence: Sentence, sentences: Sentence[]): Exercise | nul
   };
 }
 
+// כתיבה: מקלידים את המשפט כולו באנגלית
+function writeSentence(sentence: Sentence | undefined): Exercise | null {
+  if (!sentence) return null;
+  return { type: 'write', id: newId(), prompt: 'כתבו את המשפט באנגלית', sentence: sentence.he, answers: [sentence.en] };
+}
+
 function orderSentence(sentence: Sentence, sentences: Sentence[]): Exercise {
   const answer = sentence.en.split(' ');
   // מילה "מבלבלת" אחת: מילת מפתח ממשפט אחר באותו נושא, שאינה במשפט
@@ -235,8 +241,9 @@ function grammarExercises(level: Level, n: number): Exercise[] {
   const pool = levels
     .flatMap((l) => grammarByLevel[l])
     .flatMap((topic) => topic.exercises)
-    .filter((e) => e.type === 'fill' || e.type === 'choice');
-  return pick(pool, n).map((e) => ({ ...e, id: newId() }));
+    .filter((e) => e.type === 'fill' || e.type === 'choice' || e.type === 'write');
+  // שומרים את המזהה המקורי בתחילת המזהה החדש, כדי לדעת מאיזה נושא דקדוק התרגיל (בשביל "הנקודות החלשות")
+  return pick(pool, n).map((e) => ({ ...e, id: `${e.id}-p${newId()}` }));
 }
 
 export type PracticePrefs = { goal?: Goal | null; focus?: Focus | null };
@@ -256,7 +263,7 @@ export function buildPracticeLesson(level: Level, prefs: PracticePrefs = {}): Le
 
   const ws = [...goalWords, ...pickMixed(words, currentTopics, 4)].slice(0, 4); // מילים לתרגילי מילים
   const ps = pickMixed(words.filter((w) => w.emoji), currentTopics, 2); // מילים עם תמונה
-  const ss = [...goalSentences, ...pickMixed(sentences, currentTopics, 6)].slice(0, 6); // משפטים
+  const ss = [...goalSentences, ...pickMixed(sentences, currentTopics, 7)].slice(0, 7); // משפטים
 
   const exercises = [
     choiceToEnglish(ws[0], words),
@@ -271,6 +278,7 @@ export function buildPracticeLesson(level: Level, prefs: PracticePrefs = {}): Le
     orderSentence(ss[3], sentences),
     listenSentence(ss[4], sentences),
     speakSentence(ss[5]),
+    writeSentence(ss[6]),
   ].filter((e): e is Exercise => e !== null);
 
   // לפי מה שרוצים לשפר: 2–3 תרגילים מהסוג הזה תמיד בסבב
