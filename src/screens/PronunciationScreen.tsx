@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
+import ResponsiveGrid from '../components/ResponsiveGrid';
 import LessonItem from '../components/LessonItem';
 import Screen from '../components/Screen';
 import { pronunciationGroups, pronunciationLessons } from '../content/pronunciation';
@@ -28,7 +29,7 @@ export default function PronunciationScreen() {
           {done} מתוך {pronunciationGroups.length} צלילים תורגלו
         </AppText>
       </View>
-      <View style={styles.list}>
+      <ResponsiveGrid>
         {pronunciationLessons.map((lesson) => (
           <LessonItem
             key={lesson.id}
@@ -37,7 +38,7 @@ export default function PronunciationScreen() {
             onPress={() => navigation.navigate('Lesson', { lessonId: lesson.id })}
           />
         ))}
-      </View>
+      </ResponsiveGrid>
       <AppText variant="caption">💡 טיפ: עם אוזניות שומעים את ההבדלים הרבה יותר טוב.</AppText>
     </Screen>
   );

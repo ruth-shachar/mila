@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
+import ResponsiveGrid from '../components/ResponsiveGrid';
 import Screen from '../components/Screen';
 import { storyList } from '../content/stories';
 import { LEVELS, type Level } from '../content/types';
@@ -40,7 +41,7 @@ export default function StoriesScreen() {
         ))}
       </View>
 
-      <View style={styles.list}>
+      <ResponsiveGrid>
         {stories.map((s) => {
           const read = learner.completedLessonIds.includes(s.id);
           return (
@@ -61,7 +62,7 @@ export default function StoriesScreen() {
             </Pressable>
           );
         })}
-      </View>
+      </ResponsiveGrid>
     </Screen>
   );
 }

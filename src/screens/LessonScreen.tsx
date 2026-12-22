@@ -213,6 +213,16 @@ export default function LessonScreen() {
   if (lesson.tip && showTip) {
     return (
       <Screen>
+        {/* יציאה מהשיעור (עוד לא התחילו, אז אין מה לאבד) */}
+        <Pressable
+          onPress={() => navigation.goBack()}
+          accessibilityRole="button"
+          accessibilityLabel="יציאה מהשיעור"
+          hitSlop={12}
+          style={styles.tipClose}
+        >
+          <AppText variant="subtitle" color={colors.textMuted}>✕ יציאה</AppText>
+        </Pressable>
         <LessonTipView tip={lesson.tip} onStart={() => setShowTip(false)} />
       </Screen>
     );
@@ -387,6 +397,7 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   bar: { flex: 1 },
   flex: { flex: 1 },
+  tipClose: { alignSelf: 'flex-start' },
   exitBox: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.accentSoft },
   exitButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
   feedbackTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

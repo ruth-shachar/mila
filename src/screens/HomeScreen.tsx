@@ -222,7 +222,13 @@ export default function HomeScreen() {
           key={tile.title}
           onPress={tile.onPress}
           accessibilityRole="button"
-          style={({ pressed }) => [styles.tile, wide && styles.tileWide, { backgroundColor: tile.color }, pressed && styles.pressed]}
+          style={(state) => [
+            styles.tile,
+            wide && styles.tileWide,
+            { backgroundColor: tile.color },
+            (state as { hovered?: boolean }).hovered && styles.lift,
+            state.pressed && styles.pressed,
+          ]}
         >
           <AppText style={styles.tileEmoji}>{tile.emoji}</AppText>
           <AppText variant="subtitle">{tile.title}</AppText>
@@ -412,6 +418,8 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tile: { width: '47%', flexGrow: 1, gap: 2, padding: spacing.md, borderRadius: radius.lg },
   tileWide: { width: '31%' },
+  // מעבר עכבר (במחשב): האריח "מתרומם" קצת
+  lift: { transform: [{ translateY: -3 }], boxShadow: '0 10px 22px rgba(15, 23, 42, 0.12)' },
 
   // פריסת מחשב
   wideContent: { paddingVertical: spacing.xl, paddingHorizontal: spacing.xl },

@@ -23,11 +23,12 @@ export default function LessonItem({ lesson, status, onPress }: Props) {
       onPress={onPress}
       disabled={isLocked} // שיעור נעול אי אפשר ללחוץ
       accessibilityRole="button"
-      style={({ pressed }) => [
+      style={(state) => [
+        (state as { hovered?: boolean }).hovered && !isLocked && styles.hover,
         styles.row,
         isCurrent && styles.current,
         isLocked && styles.locked,
-        pressed && styles.pressed,
+        state.pressed && styles.pressed,
       ]}
     >
       <AppText style={styles.icon}>{statusIcon[status]}</AppText>
@@ -56,6 +57,8 @@ const styles = StyleSheet.create({
   current: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   locked: { opacity: 0.5 },
   pressed: { opacity: 0.8 },
+  // מעבר עכבר (במחשב)
+  hover: { borderColor: colors.primarySoft, transform: [{ translateY: -2 }], boxShadow: '0 8px 18px rgba(15, 23, 42, 0.08)' },
   icon: { fontSize: 22, lineHeight: 30 }, // מרווח כדי שהאימוג'י לא ייחתך בטלפון
   texts: { flex: 1, gap: 2 },
 });

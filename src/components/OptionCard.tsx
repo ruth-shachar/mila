@@ -17,7 +17,12 @@ export default function OptionCard({ emoji, label, hint, selected = false, onPre
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected }}
-      style={({ pressed }) => [styles.card, selected && styles.selected, pressed && styles.pressed]}
+      style={(state) => [
+        styles.card,
+        (state as { hovered?: boolean }).hovered && styles.hover,
+        selected && styles.selected,
+        state.pressed && styles.pressed,
+      ]}
     >
       {/* lineHeight גדול מהגופן כדי שהאימוג'י לא ייחתך */}
       <AppText style={styles.emoji}>{emoji}</AppText>
@@ -42,6 +47,7 @@ const styles = StyleSheet.create({
   },
   selected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
   pressed: { opacity: 0.8 },
+  hover: { borderColor: colors.primary },
   emoji: { fontSize: 28, lineHeight: 36 },
   texts: { flex: 1, gap: 2 },
 });

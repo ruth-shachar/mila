@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import Screen from '../components/Screen';
@@ -17,7 +17,7 @@ import { certificateStatus } from '../services/certificates';
 import ActivityCalendar from '../components/ActivityCalendar';
 import WeekSummary from '../components/WeekSummary';
 import { LEVELS } from '../content/types';
-import { colors, radius, spacing } from '../theme/theme';
+import { colors, radius, spacing, WIDE_BREAKPOINT } from '../theme/theme';
 
 // כרטיס קטן של נתון אחד: אייקון, מספר ותיאור
 function Stat({ icon, value, label }: { icon: string; value: number; label: string }) {
@@ -48,12 +48,17 @@ export default function ProfileScreen() {
 
   // איפוס: לחיצה ראשונה שואלת "בטוח/ה?", לחיצה שנייה מאפסת
   const [confirmReset, setConfirmReset] = useState(false);
+  const { width } = useWindowDimensions();
+  const wide = width >= WIDE_BREAKPOINT;
   const navigation = useNavigation();
 
   return (
-    <Screen>
+    <Screen contentStyle={wide ? styles.wideScreen : undefined}>
         <AppText variant="title" color={colors.primary}>{learner.name || 'הפרופיל שלי'}</AppText>
 
+        {/* במחשב: שתי עמודות. בטלפון: עמודה אחת */}
+        <View style={wide ? styles.columns : styles.stack}>
+          <View style={styles.stack}>
         {/* הרמה וההתקדמות לרמה הבאה */}
         <Card>
           <View style={styles.levelRow}>
@@ -77,32 +82,6 @@ export default function ProfileScreen() {
           <Stat icon="🎯" value={learner.totalExercises} label="תרגילים" />
           <Stat icon="⭐" value={learner.xp} label="נקודות" />
         </View>
-
-        {/* הישגים: פתוחים בצבע מלא, נעולים חלשים עם כמה נשאר */}
-        <Card>
-          <AppText variant="subtitle">
-            הישגים · {achievements.filter((a) => isUnlocked(a, learner)).length} מתוך {achievements.length}
-          </AppText>
-          <View style={styles.badges}>
-            {achievements.map((a) => {
-              const unlocked = isUnlocked(a, learner);
-              return (
-                <View
-                  key={a.id}
-                  style={[styles.badge, !unlocked && styles.badgeLocked]}
-                  accessible
-                  accessibilityLabel={`${a.title}: ${a.description}${unlocked ? ', הושג' : ''}`}
-                >
-                  <AppText style={styles.badgeEmoji}>{unlocked ? a.emoji : '🔒'}</AppText>
-                  <AppText variant="caption" color={colors.text} style={styles.center}>{a.title}</AppText>
-                  <AppText variant="caption" style={styles.center}>
-                    {unlocked ? a.description : `${Math.min(a.value(learner), a.goal)}/${a.goal} · ${a.description}`}
-                  </AppText>
-                </View>
-              );
-            })}
-          </View>
-        </Card>
 
         {/* סיכום השבוע */}
         <WeekSummary data={learner} />
@@ -129,6 +108,34 @@ export default function ProfileScreen() {
           <AppText variant="subtitle">הפעילות השבוע</AppText>
           <AppText variant="caption">{weekTotal} דקות למידה השבוע</AppText>
           <WeeklyChart minutes={weeklyMinutes} />
+        </Card>
+
+          </View>
+          <View style={styles.stack}>
+        {/* הישגים: פתוחים בצבע מלא, נעולים חלשים עם כמה נשאר */}
+        <Card>
+          <AppText variant="subtitle">
+            הישגים · {achievements.filter((a) => isUnlocked(a, learner)).length} מתוך {achievements.length}
+          </AppText>
+          <View style={styles.badges}>
+            {achievements.map((a) => {
+              const unlocked = isUnlocked(a, learner);
+              return (
+                <View
+                  key={a.id}
+                  style={[styles.badge, !unlocked && styles.badgeLocked]}
+                  accessible
+                  accessibilityLabel={`${a.title}: ${a.description}${unlocked ? ', הושג' : ''}`}
+                >
+                  <AppText style={styles.badgeEmoji}>{unlocked ? a.emoji : '🔒'}</AppText>
+                  <AppText variant="caption" color={colors.text} style={styles.center}>{a.title}</AppText>
+                  <AppText variant="caption" style={styles.center}>
+                    {unlocked ? a.description : `${Math.min(a.value(learner), a.goal)}/${a.goal} · ${a.description}`}
+                  </AppText>
+                </View>
+              );
+            })}
+          </View>
         </Card>
 
         {/* התעודות */}
@@ -198,11 +205,16 @@ export default function ProfileScreen() {
           variant="secondary"
           onPress={() => (confirmReset ? learner.resetProgress() : setConfirmReset(true))}
         />
+          </View>
+        </View>
       </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  columns: { flexDirection: 'row', gap: spacing.lg, alignItems: 'flex-start' },
+  wideScreen: { maxWidth: 1100 },
+  stack: { flex: 1, gap: spacing.lg, minWidth: 0 },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   levelBadge: {
     width: 52,

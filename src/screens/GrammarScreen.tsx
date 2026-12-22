@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
+import ResponsiveGrid from '../components/ResponsiveGrid';
 import LessonItem from '../components/LessonItem';
 import ProgressBar from '../components/ProgressBar';
 import Screen from '../components/Screen';
@@ -62,7 +63,7 @@ export default function GrammarScreen() {
         </AppText>
       </View>
 
-      <View style={styles.list}>
+      <ResponsiveGrid>
         {topics.map((topic) => (
           <LessonItem
             key={topic.id}
@@ -77,7 +78,7 @@ export default function GrammarScreen() {
             onPress={() => navigation.navigate('Lesson', { lessonId: topic.id })}
           />
         ))}
-      </View>
+      </ResponsiveGrid>
     </Screen>
   );
 }
