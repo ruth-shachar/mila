@@ -6,6 +6,7 @@ import TapText from '../TapText';
 import { getCastMember } from '../../content/cast';
 import type { VideoExercise } from '../../content/types';
 import { speakLine, stopSpeaking } from '../../services/speech';
+import { useLearner } from '../../state/LearnerContext';
 import { colors, englishText, radius, spacing } from '../../theme/theme';
 
 type Props = {
@@ -45,7 +46,9 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
   const [playing, setPlaying] = useState(false);
   const [watched, setWatched] = useState(false); // צפו עד הסוף לפחות פעם אחת
   const [slow, setSlow] = useState(false);
-  const [subtitles, setSubtitles] = useState(true);
+  // תרגום לעברית: דלוק רק למתחילים (A1). מ-A2 ומעלה מתחיל כבוי, כדי להקשיב ולהבין לבד באנגלית
+  const { level } = useLearner();
+  const [subtitles, setSubtitles] = useState(level === 'A1');
   const [answers, setAnswers] = useState<(number | null)[]>(() => exercise.questions.map(() => null));
   // token = מספר "ההפעלה" הנוכחית. עצירה או הפעלה מחדש מחליפות אותו,
   // וכך הודעות מאוחרות מהקראה ישנה לא מקדמות את הסרטון בטעות.
@@ -223,7 +226,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
         </View>
       </View>
 
-      {/* כתוביות בעברית */}
+      {/* תרגום לעברית (אפשר להדליק ולכבות) */}
       {subtitles && current && (
         <AppText style={styles.subtitle}>{current.translation}</AppText>
       )}
@@ -241,7 +244,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
         )}
         <ControlButton label="⟲ מההתחלה" a11y="ניגון מההתחלה" onPress={() => playFrom(0)} />
         <ControlButton label="🐢 איטי" a11y="קצב איטי" active={slow} onPress={toggleSlow} />
-        <ControlButton label="כתוביות" a11y="כתוביות בעברית" active={subtitles} onPress={() => setSubtitles(!subtitles)} />
+        <ControlButton label="תרגום" a11y="תרגום לעברית" active={subtitles} onPress={() => setSubtitles(!subtitles)} />
       </View>
       {started && (
         <AppText variant="caption" style={styles.center}>
