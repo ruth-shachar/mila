@@ -18,7 +18,7 @@ const LRI = '⁦';
 const PDI = '⁩';
 const HEBREW = /[֐-׿]/;
 // קטע באנגלית: מתחיל ונגמר באות או מספר, ויכול לכלול רווחים, גרש ומקף באמצע
-const LATIN_RUN = /[A-Za-z0-9][A-Za-z0-9'’\- ]*[A-Za-z0-9'’]|[A-Za-z0-9]/g;
+const LATIN_RUN = /[A-Za-z0-9\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F'’\- ]*[A-Za-z0-9\u00C0-\u024F'’]|[A-Za-z0-9\u00C0-\u024F]/g;
 
 function isolateLatin(text: string): string {
   if (!HEBREW.test(text)) return text; // טקסט בלי עברית לא צריך תיקון

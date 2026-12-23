@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
 import ChoiceOption from '../ChoiceOption';
 import type { DialogueExercise, DialogueLine } from '../../content/types';
-import { speakEnglish, stopSpeaking } from '../../services/speech';
+import { speakLine, speakLines, stopSpeaking } from '../../services/speech';
 import { colors, englishText, radius, spacing } from '../../theme/theme';
 import TapText from '../TapText';
 
@@ -37,10 +37,11 @@ export default function DialogueExerciseView({ exercise, checked, onAnswerChange
   const spokenUpTo = useRef(0);
   useEffect(() => {
     const newLines = lines.slice(spokenUpTo.current, pos);
-    const text = newLines
-      .map((l) => (l.kind === 'say' ? l.text : l.options[l.correctIndex]))
-      .join(' ');
-    if (text) speakEnglish(text);
+    // כל שורה בקול של הדמות שאומרת אותה. התשובות שלך נאמרות בקול של נועה.
+    const spoken = newLines.map((l) =>
+      l.kind === 'say' ? { speaker: l.speaker, text: l.text } : { speaker: 'Noa', text: l.options[l.correctIndex] },
+    );
+    if (spoken.length > 0) speakLines(spoken);
     spokenUpTo.current = pos;
   }, [pos, lines]);
 
@@ -82,7 +83,7 @@ export default function DialogueExerciseView({ exercise, checked, onAnswerChange
           line.kind === 'say' ? (
             <Pressable
               key={i}
-              onPress={() => speakEnglish(line.text)}
+              onPress={() => speakLine(line.text, { speaker: line.speaker, slow: false, onDone: () => {} })}
               accessibilityRole="button"
               accessibilityLabel={`השמעה: ${line.text}`}
               style={[styles.bubble, styles.them]}

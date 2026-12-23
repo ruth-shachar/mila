@@ -18,7 +18,8 @@ import { buildWeakPractice } from '../services/weakness';
 import Confetti from '../components/Confetti';
 import { isTestId, TEST_PASS, testIdFor } from '../content/tests';
 import { certificateStatus } from '../services/certificates';
-import { getAnswerText, getExplanation, getQuestionText, isTeaching, type Exercise } from '../content/types';
+import { getAnswerLines, getAnswerText, getExplanation, getQuestionText, isTeaching, type Exercise } from '../content/types';
+import AnswerLines from '../components/AnswerLines';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -348,7 +349,12 @@ export default function LessonScreen() {
               {retryResult ? 'יפה! עכשיו זה נכון ✓' : 'עוד לא מדויק. אפשר לנסות שוב'}
             </AppText>
           </View>
-          {!retryResult && <AppText>התשובה הנכונה: {answerText}</AppText>}
+          {!retryResult && (
+            <>
+              <AppText>התשובה הנכונה:</AppText>
+              <AnswerLines lines={getAnswerLines(exercise)} />
+            </>
+          )}
         </View>
       )}
       {retryResult === null ? (
@@ -386,14 +392,17 @@ export default function LessonScreen() {
             </AppText>
             <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
           </View>
-          <AppText>
-            {isCorrect
-              ? // בהאזנה השאלה והתשובה זהות, אז אין טעם לכתוב "three = three"
-                questionText === answerText
-                ? answerText
-                : `${questionText} = ${answerText}`
-              : `התשובה הנכונה: ${answerText}`}
-          </AppText>
+          {isCorrect ? (
+            <AppText>
+              {/* בהאזנה השאלה והתשובה זהות, אז אין טעם לכתוב "three = three" */}
+              {questionText === answerText ? answerText : `${questionText} = ${answerText}`}
+            </AppText>
+          ) : (
+            <>
+              <AppText>התשובה הנכונה:</AppText>
+              <AnswerLines lines={getAnswerLines(exercise)} />
+            </>
+          )}
           {/* הסבר קצר (אם יש לתרגיל), גם בתשובה נכונה וגם בטעות */}
           {explanation && <AppText variant="caption" color={colors.text}>💡 {explanation}</AppText>}
         </View>
@@ -487,7 +496,7 @@ export default function LessonScreen() {
                 <AppText variant="subtitle">{getQuestionText(viewed)}</AppText>
               )}
               <AppText color={colors.text}>✅ התשובה הנכונה:</AppText>
-              <AppText variant="subtitle" color={colors.primary}>{getAnswerText(viewed)}</AppText>
+              <AnswerLines lines={getAnswerLines(viewed)} color={colors.primary} big />
               {getExplanation(viewed) && <AppText variant="caption" color={colors.text}>💡 {getExplanation(viewed)}</AppText>}
             </View>
           ))}

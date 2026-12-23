@@ -228,6 +228,22 @@ export function getExplanation(exercise: Exercise): string | undefined {
 const pairsText = (exercise: MatchExercise) =>
   exercise.pairs.map((p) => `${p.en} = ${p.he}`).join(' · ');
 
+// התשובות הנכונות כרשימה, כל תשובה בשורה משלה (למשוב). בדיאלוג ובסיפור יש כמה תשובות.
+export function getAnswerLines(exercise: Exercise): string[] {
+  switch (exercise.type) {
+    case 'dialogue':
+      return exercise.lines.flatMap((line) => (line.kind === 'choose' ? [line.options[line.correctIndex]] : []));
+    case 'story':
+    case 'video':
+    case 'podcast':
+      return exercise.questions.map((q) => q.options[q.correctIndex]);
+    case 'match':
+      return exercise.pairs.map((p) => `${p.en} = ${p.he}`);
+    default:
+      return [getAnswerText(exercise)].filter(Boolean);
+  }
+}
+
 // מה שואלים בתרגיל (המילה או המשפט), להצגה במשוב.
 export function getQuestionText(exercise: Exercise): string {
   switch (exercise.type) {

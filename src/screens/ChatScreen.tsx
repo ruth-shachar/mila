@@ -75,7 +75,7 @@ export default function ChatScreen() {
       i === next.length - 1 && corrected ? { ...item, corrected, correction } : item,
     );
     setItems([...withCorrection, { role: 'assistant', content: reply, translation }]);
-    speakLine(reply, { pitch: member.pitch, slow: false, onDone: () => {} });
+    speakLine(reply, { speaker: scenario?.partner ?? 'Sam', slow: false, onDone: () => {} });
     learner.earnXp(corrected ? 3 : 5);
   }
 

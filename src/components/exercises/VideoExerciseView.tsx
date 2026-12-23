@@ -110,7 +110,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
     };
     const isSlow = slowRef.current;
     const fallback = setTimeout(advance, maxLineTime(line.text, isSlow));
-    speakLine(line.text, { pitch: getCastMember(line.speaker).pitch, slow: isSlow, onDone: advance });
+    speakLine(line.text, { speaker: line.speaker, slow: isSlow, onDone: advance });
   }
 
   // מחליפים קצב. אם הסרטון מתנגן, השורה הנוכחית מתחילה מחדש בקצב החדש

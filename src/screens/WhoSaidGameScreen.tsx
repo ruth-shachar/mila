@@ -72,7 +72,7 @@ export default function WhoSaidGameScreen() {
     playSound(right ? 'correct' : 'wrong');
     if (right) setScore(score + 1);
     // שומעים את המשפט בקול של הדמות האמיתית
-    speakLine(round.text, { pitch: getCastMember(round.speaker).pitch, slow: false, onDone: () => {} });
+    speakLine(round.text, { speaker: round.speaker, slow: false, onDone: () => {} });
   }
 
   function next() {
