@@ -1,3 +1,4 @@
+import { shuffleExercise } from './shuffleAnswers';
 import { LEVELS, type ChoiceExercise, type FillExercise, type Level } from './types';
 
 // שאלה במבחן המיון: תרגיל רגיל (בחירה או השלמה) + לאיזו רמה הוא שייך
@@ -164,8 +165,11 @@ export const placementQuestions: PlacementQuestion[] = [
 // ואם נכשלים מאוד (1 או פחות) ברמה הראשונה, יורדים לבדוק את הרמה שמתחת.
 export const PASS_SCORE = 3;
 
+// התשובות מעורבבות, כדי שהתשובה הנכונה לא תהיה תמיד באותו מקום
 export function questionsFor(level: Level): PlacementQuestion[] {
-  return placementQuestions.filter((q) => q.level === level);
+  return placementQuestions
+    .filter((q) => q.level === level)
+    .map((q) => ({ ...q, exercise: shuffleExercise(q.exercise) as ChoiceExercise | FillExercise }));
 }
 
 // scores = כמה נכונות בכל רמה שנבדקה. current = הרמה שסיימו עכשיו.

@@ -11,6 +11,7 @@ import TapText from '../components/TapText';
 import { units } from '../content';
 import { castIntro, getCastMember, storySummary } from '../content/cast';
 import ResponsiveGrid from '../components/ResponsiveGrid';
+import { freshPool, remember } from '../services/freshness';
 import { playSound } from '../services/sounds';
 import { speakLine } from '../services/speech';
 import { useLearner } from '../state/LearnerContext';
@@ -40,8 +41,10 @@ function newRounds(completed: string[]): Round[] {
       .filter((l) => completed.includes(l.id) === done)
       .flatMap((l) => l.exercises.flatMap((e) => (e.type === 'video' ? e.lines : [])))
       .filter((l) => MAIN_CAST.includes(l.speaker) && l.text.split(' ').length >= 4);
-  return [...shuffle(linesOf(true)), ...shuffle(linesOf(false))]
-    .slice(0, ROUNDS)
+  // קודם משפטים מסרטונים שכבר ראו, ומתוכם קודם כאלה שעוד לא היו במשחק לאחרונה
+  const lines = freshPool('whosaid', [...shuffle(linesOf(true)), ...shuffle(linesOf(false))], (l) => l.text, ROUNDS).slice(0, ROUNDS);
+  remember('whosaid', lines.map((l) => l.text));
+  return lines
     .map((l) => ({
       text: l.text,
       translation: l.translation,

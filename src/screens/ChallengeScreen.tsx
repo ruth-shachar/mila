@@ -151,7 +151,6 @@ export default function ChallengeScreen() {
       {question && (
         <>
           <View style={styles.wordCard}>
-            {question.emoji && <AppText style={styles.wordEmoji}>{question.emoji}</AppText>}
             <AppText variant="title" style={[englishText, styles.textCenter]}>{question.word}</AppText>
           </View>
           <View style={styles.options}>

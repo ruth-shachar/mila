@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import AppText from '../AppText';
 import SpeakButton from '../SpeakButton';
 import type { WriteExercise } from '../../content/types';
@@ -16,6 +16,8 @@ type Props = {
 // תרגיל כתיבה: מקלידים את המשפט באנגלית. אחרי הבדיקה רואים בדיוק איפה הטעות.
 export default function WriteExerciseView({ exercise, checked, onAnswerChange }: Props) {
   const [text, setText] = useState('');
+  // הרמז מוסתר עד שמבקשים אותו, כדי לנסות קודם לבד
+  const [showHint, setShowHint] = useState(false);
   const result = checked && text.trim() ? checkWriting(text, exercise.answers) : null;
 
   function change(value: string) {
@@ -28,7 +30,14 @@ export default function WriteExerciseView({ exercise, checked, onAnswerChange }:
       <AppText variant="caption">{exercise.prompt}</AppText>
       <View style={styles.card}>
         <AppText variant="title">{exercise.sentence}</AppText>
-        {exercise.hint && <AppText variant="caption">💡 {exercise.hint}</AppText>}
+        {exercise.hint &&
+          (showHint || checked ? (
+            <AppText variant="caption">💡 רמז: {exercise.hint}</AppText>
+          ) : (
+            <Pressable onPress={() => setShowHint(true)} accessibilityRole="button" hitSlop={8} style={styles.hint}>
+              <AppText variant="caption" color={colors.primary}>💡 צריך רמז?</AppText>
+            </Pressable>
+          ))}
       </View>
 
       <TextInput
@@ -62,6 +71,7 @@ export default function WriteExerciseView({ exercise, checked, onAnswerChange }:
 }
 
 const styles = StyleSheet.create({
+  hint: { alignSelf: 'flex-start' },
   card: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface },
   input: {
     minHeight: 90,

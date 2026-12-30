@@ -21,7 +21,7 @@ export default function WriteRaceGameScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
   const [stage, setStage] = useState<'ready' | 'playing' | 'done'>('ready');
-  const [sentences, setSentences] = useState(() => gameSentences(learner.level, 30, 3, 7));
+  const [sentences, setSentences] = useState(() => gameSentences(learner.level, 30, 3, 7, 'writerace'));
   const [index, setIndex] = useState(0);
   const [text, setText] = useState('');
   const [result, setResult] = useState<WriteResult | null>(null);
@@ -51,7 +51,7 @@ export default function WriteRaceGameScreen() {
   }, [stage]);
 
   function start() {
-    setSentences(gameSentences(learner.level, 30, 3, 7));
+    setSentences(gameSentences(learner.level, 30, 3, 7, 'writerace'));
     setIndex(0);
     setText('');
     setResult(null);

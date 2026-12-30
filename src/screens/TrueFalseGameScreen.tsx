@@ -18,7 +18,7 @@ type Card = { en: string; he: string; emoji?: string; correct: boolean };
 
 // קלף: חצי מהפעמים התרגום הנכון, וחצי תרגום של מילה אחרת
 function newCards(level: Parameters<typeof gameWords>[0]): Card[] {
-  const words = gameWords(level, 40, 'memory');
+  const words = gameWords(level, 40, 'memory', 'truefalse');
   return words.map((w, i) => {
     const correct = Math.random() < 0.5 || words.length < 2;
     const other = words[(i + 1 + Math.floor(Math.random() * (words.length - 1))) % words.length];
@@ -119,7 +119,6 @@ export default function TrueFalseGameScreen() {
       <AppText variant="subtitle">⭐ {score}</AppText>
 
       <View style={[styles.card, flash === 'right' && styles.right, flash === 'wrong' && styles.wrong]}>
-        {card.emoji && <AppText style={styles.emoji}>{card.emoji}</AppText>}
         <AppText variant="title" style={[englishText, styles.text]}>{card.en}</AppText>
         <AppText style={styles.equals}>=</AppText>
         <AppText variant="title" style={styles.text}>{card.he}</AppText>

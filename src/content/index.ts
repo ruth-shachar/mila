@@ -1,3 +1,4 @@
+import { shuffleExercise, shuffleLesson } from './shuffleAnswers';
 import { levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
 import { allGrammar } from './grammar';
 import { pronunciationLessons } from './pronunciation';
@@ -91,20 +92,22 @@ export function storyUnitFor(level: Level): UnitContent {
 }
 
 // מחזיר שיעור לפי המזהה שלו, מכל היחידות, או undefined אם עוד לא כתבנו אותו.
+// התשובות בכל תרגיל מעורבבות (shuffleAnswers.ts), כדי שהתשובה הנכונה לא תהיה תמיד באותו מקום.
 export function getLesson(id: string): LessonContent | undefined {
   for (const unit of units) {
     const lesson = unit.lessons.find((l) => l.id === id);
-    if (lesson) return lesson;
+    if (lesson) return shuffleLesson(lesson);
   }
   // גם נושאי הדקדוק, הסיפורים, ההגייה ומבחני היחידות הם שיעורים
-  return [...allGrammar, ...extraLessons()].find((l) => l.id === id);
+  const other = [...allGrammar, ...extraLessons()].find((l) => l.id === id);
+  return other && shuffleLesson(other);
 }
 
 // מחזיר תרגיל לפי המזהה שלו, מכל השיעורים (משמש את מסך החזרה)
 export function getExercise(id: string): Exercise | undefined {
   for (const lesson of [...units.flatMap((u) => u.lessons), ...allGrammar, ...pronunciationLessons]) {
     const exercise = lesson.exercises.find((e) => e.id === id);
-    if (exercise) return exercise;
+    if (exercise) return shuffleExercise(exercise);
   }
   return undefined;
 }

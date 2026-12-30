@@ -22,7 +22,7 @@ const secondsSince = (start: number) => Math.round((Date.now() - start) / 1000);
 export default function IceCreamGameScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
-  const [words, setWords] = useState(() => gameWords(learner.level, ROUNDS, 'scramble'));
+  const [words, setWords] = useState(() => gameWords(learner.level, ROUNDS, 'scramble', 'icecream'));
   const [index, setIndex] = useState(0);
   const [guessed, setGuessed] = useState<string[]>([]);
   const [score, setScore] = useState(0);
@@ -65,7 +65,7 @@ export default function IceCreamGameScreen() {
   }
 
   function restart() {
-    setWords(gameWords(learner.level, ROUNDS, 'scramble'));
+    setWords(gameWords(learner.level, ROUNDS, 'scramble', 'icecream'));
     setIndex(0);
     setGuessed([]);
     setScore(0);

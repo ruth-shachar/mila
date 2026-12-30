@@ -126,7 +126,6 @@ export default function MemoryGameScreen() {
             >
               {visible ? (
                 <>
-                  {card.emoji && <AppText style={styles.cardEmoji}>{card.emoji}</AppText>}
                   <AppText variant="caption" color={colors.text} style={styles.center} numberOfLines={3}>
                     {isMatched ? '✓ ' : ''}
                     {card.text}

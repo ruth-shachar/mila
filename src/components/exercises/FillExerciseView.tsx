@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
 import ChoiceOption, { ChoiceState } from '../ChoiceOption';
 import SpeakButton from '../SpeakButton';
@@ -16,6 +16,8 @@ type Props = {
 // המילה שבוחרים נכנסת למקום הריק, כך שרואים את המשפט המלא.
 export default function FillExerciseView({ exercise, checked, onAnswerChange }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
+  // התרגום לעברית מסתתר עד שמבקשים אותו (או עד הבדיקה), כי הוא מגלה את המילה החסרה
+  const [showHint, setShowHint] = useState(false);
 
   // מחלקים את המשפט לשני חלקים: לפני המקום הריק ואחריו
   const [before, after = ''] = exercise.sentence.split(BLANK);
@@ -56,7 +58,14 @@ export default function FillExerciseView({ exercise, checked, onAnswerChange }: 
           {/* אחרי הבדיקה אפשר לשמוע את המשפט המלא */}
           {checked && <SpeakButton text={exercise.sentence.replace(BLANK, correctWord)} size={40} />}
         </View>
-        {exercise.translation && <AppText variant="caption">{exercise.translation}</AppText>}
+        {exercise.translation &&
+          (checked || showHint ? (
+            <AppText variant="caption">{exercise.translation}</AppText>
+          ) : (
+            <Pressable onPress={() => setShowHint(true)} accessibilityRole="button" hitSlop={8} style={styles.hint}>
+              <AppText variant="caption" color={colors.primary}>💡 צריך רמז? להצגת התרגום</AppText>
+            </Pressable>
+          ))}
       </View>
 
       <View style={styles.options}>
@@ -84,5 +93,6 @@ const styles = StyleSheet.create({
   sentenceRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   sentence: { flex: 1 },
   blank: { textDecorationLine: 'underline' },
+  hint: { alignSelf: 'flex-start' },
   options: { gap: spacing.sm },
 });

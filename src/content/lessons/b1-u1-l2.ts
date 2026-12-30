@@ -43,7 +43,7 @@ export const lesson: LessonContent = {
       type: 'choice',
       id: 'b1-u1-l2-e1',
       prompt: 'איזו בקשה הכי מנומסת?',
-      word: 'בבית קפה ☕',
+      word: 'בבית קפה',
       options: ['Give me a coffee.', 'I want coffee now.', 'Could I have a coffee, please?', 'Coffee!'],
       correctIndex: 2,
     },

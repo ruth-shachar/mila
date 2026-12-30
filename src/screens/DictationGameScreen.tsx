@@ -27,7 +27,7 @@ function shuffle<T>(items: T[]): T[] {
 
 type Round = { en: string; he: string; tiles: string[] };
 const newRounds = (level: Parameters<typeof gameSentences>[0]): Round[] =>
-  gameSentences(level, ROUNDS, 4, 8).map((s) => ({ ...s, tiles: shuffle(s.en.split(' ')) }));
+  gameSentences(level, ROUNDS, 4, 8, 'dictation').map((s) => ({ ...s, tiles: shuffle(s.en.split(' ')) }));
 
 // הכתבה: שומעים משפט (בלי תרגום!) ובונים אותו מכרטיסי מילים.
 export default function DictationGameScreen() {

@@ -20,7 +20,7 @@ const secondsSince = (start: number) => Math.round((Date.now() - start) / 1000);
 export default function SpellingGameScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
-  const [words, setWords] = useState(() => gameWords(learner.level, ROUNDS, 'scramble'));
+  const [words, setWords] = useState(() => gameWords(learner.level, ROUNDS, 'scramble', 'spelling'));
   const [index, setIndex] = useState(0);
   const [text, setText] = useState('');
   const [hint, setHint] = useState(false);
@@ -55,7 +55,7 @@ export default function SpellingGameScreen() {
   }
 
   function restart() {
-    const fresh = gameWords(learner.level, ROUNDS, 'scramble');
+    const fresh = gameWords(learner.level, ROUNDS, 'scramble', 'spelling');
     setWords(fresh);
     setIndex(0);
     setText('');

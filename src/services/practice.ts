@@ -1,3 +1,4 @@
+import { freshPool, remember } from './freshness';
 import { BankTopic, topicsUpTo } from '../content/bank';
 import { BLANK, Exercise, LessonContent, LEVELS, Level } from '../content/types';
 import { grammarByLevel } from '../content/grammar';
@@ -332,8 +333,10 @@ export function challengeQuestion(level: Level, recent: string[] = []): Challeng
   const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
   // באתגר המהיר רק מילים רגילות: ביטויים צריכים זמן לחשוב
   const plain = words.filter((w) => !isIdiom(w));
-  const pool = plain.filter((w) => !recent.includes(w.en));
+  const fresh = freshPool('challenge', plain, (w) => w.en, 20);
+  const pool = fresh.filter((w) => !recent.includes(w.en));
   const [word] = pickMixed(pool.length ? pool : plain, currentTopics, 1);
+  remember('challenge', [word.en]);
   const distractors = wordDistractors(word, plain, 3).map((w) => w.he);
   return { word: word.en, emoji: word.emoji, ...withAnswer(word.he, distractors) };
 }
@@ -363,7 +366,8 @@ export function wordOfTheDay(level: Level, dateKey: string) {
 
 // ---------- מילים למשחקים ----------
 // n מילים מהרמה (רוב מהרמה עצמה), בלי ביטויים. kind = 'memory' (מילים קצרות) או 'scramble' (מילה אחת, רק אותיות)
-export function gameWords(level: Level, n: number, kind: 'memory' | 'scramble') {
+// game = שם המשחק, כדי שכל משחק יזכור אילו מילים כבר היו בו ויביא מילים חדשות
+export function gameWords(level: Level, n: number, kind: 'memory' | 'scramble', game: string = kind) {
   const topics = topicsUpTo(level);
   const { words } = flatten(topics);
   const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
@@ -374,16 +378,18 @@ export function gameWords(level: Level, n: number, kind: 'memory' | 'scramble') 
   );
   // בלי תרגום כפול (כדי שבמשחק הזיכרון יהיה רק זוג אחד נכון)
   const chosen: Word[] = [];
-  for (const w of pickMixed(fit, currentTopics, n * 3)) {
+  const fresh = freshPool(game, fit, (w) => w.en, n * 2);
+  for (const w of pickMixed(fresh, currentTopics, n * 3)) {
     if (!chosen.some((c) => c.he === w.he || c.en === w.en)) chosen.push(w);
     if (chosen.length === n) break;
   }
+  remember(game, chosen.map((w) => w.en));
   return chosen.map(({ en, he, emoji }) => ({ en, he, emoji }));
 }
 
 // ---------- משפטים וקטגוריות למשחקים ----------
 // n משפטים מהרמה (רוב מהרמה עצמה), עד maxWords מילים, בלי ביטויים
-export function gameSentences(level: Level, n: number, minWords: number, maxWords: number) {
+export function gameSentences(level: Level, n: number, minWords: number, maxWords: number, game = 'sentences') {
   const topics = topicsUpTo(level);
   const { sentences } = flatten(topics);
   const currentTopics = new Set(topics.filter((t) => t.level === level).map((t) => t.id));
@@ -391,15 +397,18 @@ export function gameSentences(level: Level, n: number, minWords: number, maxWord
     const count = s.en.split(' ').length;
     return count >= minWords && count <= maxWords && !IDIOM_TOPICS.includes(s.topic);
   });
-  return pickMixed(fit, currentTopics, n).map(({ en, he }) => ({ en, he }));
+  const chosen = pickMixed(freshPool(game, fit, (x) => x.en, n * 2), currentTopics, n);
+  remember(game, chosen.map((x) => x.en));
+  return chosen.map(({ en, he }) => ({ en, he }));
 }
 
 // שתי קטגוריות (נושאים מהבנק) עם המילים שלהן, למשחק המיון
 export function categoryPair(level: Level) {
   const topics = topicsUpTo(level).filter((t) => !IDIOM_TOPICS.includes(t.id) && t.words.length >= 6);
   const current = topics.filter((t) => t.level === level);
-  const pool = current.length >= 2 ? current : topics;
+  const pool = freshPool('sort', current.length >= 2 ? current : topics, (t) => t.id, 2);
   const [a, b] = pick(pool, 2);
+  remember('sort', [a.id, b.id]);
   const words = (t: BankTopic) => t.words.map(([en, , emoji]) => ({ en, emoji }));
   return {
     categories: [a.title, b.title],

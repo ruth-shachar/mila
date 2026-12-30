@@ -9,6 +9,7 @@ import ProgressBar from '../components/ProgressBar';
 import Screen from '../components/Screen';
 import { wordFamilies, type FamilyWord } from '../content/wordFamilies';
 import { LEVELS, type Level } from '../content/types';
+import { freshPool, remember } from '../services/freshness';
 import { playSound } from '../services/sounds';
 import { speakEnglish } from '../services/speech';
 import { useLearner } from '../state/LearnerContext';
@@ -33,7 +34,10 @@ function newRounds(level: Level): Round[] {
   const pool = wordFamilies.filter((f) => LEVELS.indexOf(f.level) <= max && LEVELS.indexOf(f.level) >= max - 1);
   const families = shuffle(pool.length >= ROUNDS ? pool : wordFamilies.filter((f) => LEVELS.indexOf(f.level) <= Math.max(max, 1)));
   return families.slice(0, ROUNDS).map((f) => {
-    const [sentence, answer, he] = f.examples[Math.floor(Math.random() * f.examples.length)];
+    // משפט שעוד לא היה במשחק לאחרונה (אם יש)
+    const examples = freshPool('families', f.examples, (e) => e[0], 1);
+    const [sentence, answer, he] = examples[Math.floor(Math.random() * examples.length)];
+    remember('families', [sentence]);
     const right = f.words.find((w) => w.en === answer)!;
     const others = shuffle(f.words.filter((w) => w.en !== answer)).slice(0, 3);
     return { sentence, answer, he, options: shuffle([right, ...others]) };

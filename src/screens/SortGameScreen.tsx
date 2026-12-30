@@ -106,7 +106,6 @@ export default function SortGameScreen() {
       <AppText variant="subtitle">⭐ {score}</AppText>
 
       <View style={[styles.word, flash === 'right' && styles.right, flash === 'wrong' && styles.wrong]}>
-        {item.emoji && <AppText style={styles.emoji}>{item.emoji}</AppText>}
         <AppText variant="title" style={[englishText, styles.center]}>{item.en}</AppText>
       </View>
 

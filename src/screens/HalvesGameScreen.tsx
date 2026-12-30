@@ -27,7 +27,7 @@ function split(sentence: string): [string, string] {
 }
 
 function newRounds(level: Parameters<typeof gameSentences>[0]): MatchExercise[] {
-  const sentences = gameSentences(level, ROUNDS * PAIRS, 5, 12);
+  const sentences = gameSentences(level, ROUNDS * PAIRS, 5, 12, 'halves');
   const rounds = Math.max(1, Math.floor(sentences.length / PAIRS));
   return Array.from({ length: Math.min(ROUNDS, rounds) }, (_, r) => ({
     type: 'match',
