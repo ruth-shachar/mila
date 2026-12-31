@@ -18,6 +18,7 @@ import { todayKey } from '../services/dates';
 import { wordOfTheDay } from '../services/practice';
 import { currentStreak, doneToday, getLessonStatuses, todayPlan, xpToday } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
+import { AI_CHAT_ENABLED } from '../config/features';
 import { colors, englishText, radius, spacing, WIDE_BREAKPOINT } from '../theme/theme';
 
 // ברכה לפי השעה ביום
@@ -91,7 +92,7 @@ export default function HomeScreen() {
 
   // אריחי גישה מהירה
   const tiles = [
-    { emoji: '💬', title: 'שיחה עם AI', detail: 'מדברים עם הדמויות', color: colors.blueSoft, onPress: () => navigation.navigate('Talk') },
+    { emoji: '💬', title: 'שיחה עם AI', detail: AI_CHAT_ENABLED ? 'מדברים עם הדמויות' : '🔜 בקרוב', color: colors.blueSoft, onPress: () => navigation.navigate('Talk') },
     { emoji: '🎮', title: 'משחקים', detail: '13 משחקים: מילים, כתיבה והקשבה', color: colors.yellowSoft, onPress: () => navigation.navigate('Games') },
     { emoji: '📇', title: 'שיחון', detail: 'משפטים לכל מצב בחיים', color: colors.pinkSoft, onPress: () => navigation.navigate('Phrasebook') },
     { emoji: '🗣️', title: 'מעבדת הגייה', detail: 'th, v/w, ship/sheep', color: colors.primarySoft, onPress: () => navigation.navigate('Pronunciation') },

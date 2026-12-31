@@ -7,7 +7,7 @@ import ListenExerciseView from './ListenExerciseView';
 import MatchExerciseView from './MatchExerciseView';
 import OrderExerciseView from './OrderExerciseView';
 import PictureExerciseView from './PictureExerciseView';
-import SpeakExerciseView from './SpeakExerciseView';
+import SpeakExerciseView, { type SpeakMode } from './SpeakExerciseView';
 import VideoExerciseView from './VideoExerciseView';
 import WriteExerciseView from './WriteExerciseView';
 import PodcastExerciseView from './PodcastExerciseView';
@@ -17,11 +17,12 @@ type Props = {
   exercise: Exercise;
   checked: boolean;
   onAnswerChange: (isCorrect: boolean | null) => void;
+  onSpeakModeChange?: (mode: SpeakMode) => void; // רק בתרגיל דיבור
 };
 
 // "מרכזייה": מקבלת תרגיל מכל סוג ומציגה את הרכיב המתאים לו.
 // סוג תרגיל חדש = עוד case כאן.
-export default function ExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function ExerciseView({ exercise, checked, onAnswerChange, onSpeakModeChange }: Props) {
   switch (exercise.type) {
     case 'choice':
       return (
@@ -68,7 +69,12 @@ export default function ExerciseView({ exercise, checked, onAnswerChange }: Prop
       );
     case 'speak':
       return (
-        <SpeakExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+        <SpeakExerciseView
+          exercise={exercise}
+          checked={checked}
+          onAnswerChange={onAnswerChange}
+          onModeChange={onSpeakModeChange}
+        />
       );
     case 'podcast':
       return (

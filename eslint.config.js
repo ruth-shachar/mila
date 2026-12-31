@@ -8,4 +8,13 @@ module.exports = defineConfig([
     // supabase = קוד שרת (Deno), נבדק בנפרד
     ignores: ['dist/*', 'supabase/*'],
   },
+  {
+    // scripts רצים ב-Node, ושם __dirname מוגדר
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      globals: {
+        __dirname: 'readonly',
+      },
+    },
+  },
 ]);

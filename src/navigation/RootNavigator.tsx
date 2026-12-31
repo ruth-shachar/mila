@@ -67,6 +67,8 @@ function Tabs() {
   const wide = width >= WIDE_BREAKPOINT;
   return (
     <Tab.Navigator
+      // "חזרה" (גם בדפדפן) חוזרת ללשונית הקודמת שהייתה פתוחה, ולא ישר לבית
+      backBehavior="history"
       tabBar={(props) => (wide ? <SideBar {...props} /> : <BottomTabBar {...props} />)}
       screenOptions={{
         tabBarPosition: wide ? 'right' : 'bottom',

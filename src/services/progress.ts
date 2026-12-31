@@ -60,6 +60,9 @@ export type LearnerData = {
   myWords: Record<string, MyWord>; // "המילים שלי", לפי המילה באנגלית (באותיות קטנות)
   signedIn: boolean; // עבר/ה את מסך ההתחברות (עם חשבון או בלי)
   account: Account | null; // החשבון (null = בלי חשבון)
+  // כמה נקודות כבר קיבלו על כל שלב בשיעור (מפתח: "שיעור|תרגיל"). כך חזרה על שלב לא נותנת שוב נקודות,
+  // ורק שיפור (טעות ← נכון) מוסיף את ההפרש
+  stageXp: Record<string, number>;
 };
 
 // תוצאה של מבחן מיון: מתי, איזו רמה יצאה, וכמה תשובות נכונות
@@ -99,6 +102,7 @@ export const newLearner: LearnerData = {
   myWords: {},
   signedIn: false,
   account: null,
+  stageXp: {},
 };
 
 // ---------- חישובים (פונקציות "טהורות": מקבלות מצב ומחזירות מצב חדש) ----------

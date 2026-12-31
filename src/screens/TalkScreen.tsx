@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
@@ -7,12 +8,16 @@ import { scenarios } from '../content/scenarios';
 import { levelBelow } from '../content/types';
 import { isTutorConfigured } from '../services/tutor';
 import { useLearner } from '../state/LearnerContext';
+import { AI_CHAT_ENABLED } from '../config/features';
 import { colors, radius, spacing } from '../theme/theme';
 
 // בחירת שיחה עם AI: כל תרחיש = דמות ומצב. הדמות מדברת ברמה שלך ומתקנת טעויות בעדינות.
 export default function TalkScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
+  // השיחה נפתחת רק כשהפיצ'ר מופעל וגם השרת מחובר. אחרת: לחיצה מראה הודעה, בלי לפתוח צ'אט ריק
+  const chatOpen = AI_CHAT_ENABLED && isTutorConfigured();
+  const [soonNote, setSoonNote] = useState(false);
 
   return (
     <Screen>
@@ -25,11 +30,11 @@ export default function TalkScreen() {
         ובעברית.
       </AppText>
 
-      {!isTutorConfigured() && (
-        <View style={styles.notice}>
-          <AppText variant="subtitle">🔌 עוד לא מחובר</AppText>
+      {!chatOpen && (
+        <View style={[styles.notice, soonNote && styles.noticeStrong]}>
+          <AppText variant="subtitle">🔜 השיחה עם AI תיפתח בקרוב</AppText>
           <AppText variant="caption" color={colors.text}>
-            השיחה עם AI צריכה שרת קטן שמחזיק את המפתח הסודי. ברגע שנחבר אותו, כל התרחישים כאן יעבדו.
+            אנחנו עוד מחברים את השיחה החכמה. בינתיים אפשר להכיר את הדמויות ואת התרחישים שיחכו לכם כאן.
           </AppText>
         </View>
       )}
@@ -41,9 +46,11 @@ export default function TalkScreen() {
           return (
             <Pressable
               key={s.id}
-              onPress={() => navigation.navigate('Chat', { scenarioId: s.id })}
+              onPress={() => (chatOpen ? navigation.navigate('Chat', { scenarioId: s.id }) : setSoonNote(true))}
               accessibilityRole="button"
-              style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+              accessibilityState={{ disabled: !chatOpen }}
+              accessibilityHint={chatOpen ? undefined : 'השיחה עם AI תיפתח בקרוב'}
+              style={({ pressed }) => [styles.card, !chatOpen && styles.cardDisabled, pressed && chatOpen && styles.pressed]}
             >
               <View style={styles.avatar}>
                 <AppText style={styles.avatarEmoji}>{member.emoji}</AppText>
@@ -57,7 +64,7 @@ export default function TalkScreen() {
                 </AppText>
                 {hard && <AppText variant="caption" color={colors.primary}>מומלץ מרמה {s.minLevel} (אפשר לנסות!)</AppText>}
               </View>
-              <AppText variant="subtitle" color={colors.primary}>←</AppText>
+              <AppText variant="subtitle" color={chatOpen ? colors.primary : colors.textMuted}>{chatOpen ? '←' : '🔒'}</AppText>
             </Pressable>
           );
         })}
@@ -69,6 +76,9 @@ export default function TalkScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
   notice: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.yellowSoft },
+  // לחצו על תרחיש סגור: ההודעה מודגשת, כדי שיראו למה לא נפתח
+  noticeStrong: { borderWidth: 2, borderColor: colors.accent },
+  cardDisabled: { opacity: 0.55 },
   list: { gap: spacing.sm },
   card: {
     flexDirection: 'row',

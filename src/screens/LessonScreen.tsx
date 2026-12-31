@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import AppText from '../components/AppText';
@@ -20,6 +20,8 @@ import { isTestId, TEST_PASS, testIdFor } from '../content/tests';
 import { certificateStatus } from '../services/certificates';
 import { getAnswerLines, getAnswerText, getExplanation, getQuestionText, isTeaching, type Exercise } from '../content/types';
 import AnswerLines from '../components/AnswerLines';
+import type { SpeakMode } from '../components/exercises/SpeakExerciseView';
+import { clearActiveLesson, loadActiveLesson, saveActiveLesson, type StageAnswer } from '../services/activeLesson';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -47,7 +49,21 @@ export default function LessonScreen() {
   const [sessionLesson, setSessionLesson] = useState(() =>
     isReview ? buildReviewLesson(learner) : isWeak ? buildWeakPractice(learner) : isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
   );
-  const lesson = 'lessonId' in route.params ? getLesson(route.params.lessonId) : sessionLesson;
+  const lessonId = 'lessonId' in route.params ? route.params.lessonId : undefined;
+  const lesson = lessonId ? getLesson(lessonId) : sessionLesson;
+  // שיעור שעצרו באמצעו (רענון, יציאה): ממשיכים מאותו שלב. רק בשיעורים מהמסלול, לא בסבבים
+  const [resume] = useState(() => {
+    if (!lessonId || !lesson) return undefined;
+    const saved = loadActiveLesson(lessonId);
+    if (!saved) return undefined;
+    const repeatIds = saved.repeatIds.filter((id) => lesson.exercises.some((e) => e.id === id));
+    // השלב שבו עצרו כבר נענה? ממשיכים לשלב שאחריו
+    const stageIndex = saved.answers[saved.stageIndex] ? saved.stageIndex + 1 : saved.stageIndex;
+    if (stageIndex <= 0 || stageIndex >= lesson.exercises.length + repeatIds.length) return undefined;
+    // הזמן שנספר: עד השמירה האחרונה (לא כל הזמן שהדף היה סגור)
+    const startedAt = Date.now() - Math.max(0, saved.savedAt - saved.startedAt);
+    return { ...saved, repeatIds, stageIndex, startedAt };
+  });
   // סבב (חזרה או תרגול) ולא שיעור מהמסלול
   const isSession = isReview || isPractice;
   const isTest = !!lesson && isTestId(lesson.id);
@@ -58,12 +74,18 @@ export default function LessonScreen() {
   // answer = מה התרגיל דיווח: true = נכון, false = לא נכון, null = עוד לא ענו
   // checked = האם כבר לחצו "בדיקה" בתרגיל הנוכחי
   // correctCount = כמה תשובות נכונות היו עד עכשיו
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(resume?.stageIndex ?? 0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [correctCount, setCorrectCount] = useState(resume?.correctCount ?? 0);
+  // מה ענו בכל שלב (נשמר, כדי להמשיך אחרי רענון)
+  const [answers, setAnswers] = useState<Record<number, StageAnswer>>(resume?.answers ?? {});
+  // הודעה "ממשיכים מהשלב שבו עצרת" (נעלמת אחרי השלב הראשון)
+  const [resumed, setResumed] = useState(!!resume);
+  // תרגיל דיבור: דיברו, הקלידו במקום, או דילגו
+  const [speakMode, setSpeakMode] = useState<SpeakMode>('spoken');
   // showTip = האם להציג את כרטיס הטיפ (רק אם לשיעור יש טיפ, ורק בהתחלה)
-  const [showTip, setShowTip] = useState(true);
+  const [showTip, setShowTip] = useState(!resume);
   // unitFinished = השיעור הזה סגר את היחידה (מציגים על זה הודעה במסך הסיום)
   const [unitFinished, setUnitFinished] = useState(false);
   // מבחן סוף יחידה: האם עברו (80% ומעלה)
@@ -73,23 +95,45 @@ export default function LessonScreen() {
   // nextLevel = אם השיעור סגר את הרמה כולה, הרמה החדשה (למשל A2)
   const [nextLevel, setNextLevel] = useState<string | null>(null);
   // מתי התחיל השיעור, כדי לחשב כמה זמן למדו
-  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [startedAt, setStartedAt] = useState(() => resume?.startedAt ?? Date.now());
   // combo = כמה תשובות נכונות ברצף, earned = נקודות בשיעור הזה, lastGain = נקודות בתרגיל האחרון
-  const [combo, setCombo] = useState(0);
+  const [combo, setCombo] = useState(resume?.combo ?? 0);
   // ניסיון נוסף אחרי טעות בתרגיל כתיבה: לא משנה את הניקוד, רק עוזר לזכור
   const [retrying, setRetrying] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [retryResult, setRetryResult] = useState<boolean | null>(null);
   // תיקון טעויות: תרגילים שטעו בהם חוזרים פעם אחת בסוף השיעור
-  const [repeats, setRepeats] = useState<Exercise[]>([]);
+  const [repeats, setRepeats] = useState<Exercise[]>(() =>
+    (resume?.repeatIds ?? []).flatMap((id) => {
+      const original = lesson?.exercises.find((e) => e.id === id);
+      return original ? [{ ...original, id: `${original.id}-again` }] : [];
+    }),
+  );
   // צפייה בשלב קודם (רק לקריאה, בלי לשנות תשובות). null = לא צופים
   const [viewIndex, setViewIndex] = useState<number | null>(null);
-  const [earned, setEarned] = useState(0);
+  const [earned, setEarned] = useState(resume?.earned ?? 0);
   const [lastGain, setLastGain] = useState(0);
   // reaction = המשפט במשוב (נבחר באקראי בזמן הבדיקה)
   const [reaction, setReaction] = useState('');
   // ההישגים שכבר היו פתוחים בהתחלה, כדי להראות בסוף מה חדש
   const [unlockedAtStart, setUnlockedAtStart] = useState(() => unlockedIds(learner));
+
+  // שומרים איפה עומדים בשיעור בכל שינוי שלב או תשובה (רק אחרי שהתחילו, ועד הסיום)
+  const stepCount = lesson ? lesson.exercises.length + repeats.length : 0;
+  useEffect(() => {
+    if (!lessonId || !lesson || index >= stepCount) return;
+    if (index === 0 && Object.keys(answers).length === 0) return;
+    saveActiveLesson({
+      lessonId,
+      stageIndex: index,
+      answers,
+      startedAt,
+      correctCount,
+      combo,
+      earned,
+      repeatIds: repeats.map((e) => e.id.replace(/-again$/, '')),
+    });
+  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, repeats]);
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -132,6 +176,10 @@ export default function LessonScreen() {
 
   // מתחילים את השיעור מההתחלה
   function restart() {
+    if (lessonId) clearActiveLesson(lessonId);
+    setAnswers({});
+    setResumed(false);
+    setSpeakMode('spoken');
     setRepeats([]);
     setViewIndex(null);
     setRetrying(false);
@@ -261,8 +309,21 @@ export default function LessonScreen() {
   const questionText = getQuestionText(exercise);
   const explanation = getExplanation(exercise);
 
+  // מפתח השלב (תרגיל חוזר = אותו שלב כמו המקורי)
+  const stageKey = `${lesson.id}|${exercise.id.replace(/-again$/, '')}`;
+
+  // דילוג על תרגיל דיבור: לא נכון ולא טעות. בלי נקודות, בלי רצף, ובלי קידום משימות או סטטיסטיקה
+  function skipStage() {
+    setSpeakMode('skipped');
+    setAnswer(null);
+    setChecked(true);
+    setLastGain(0);
+    setAnswers({ ...answers, [index]: 'skip' });
+  }
+
   function check() {
     setChecked(true);
+    setAnswers({ ...answers, [index]: isCorrect ? 'right' : 'wrong' });
     if (isCorrect && !isRepeat) setCorrectCount(correctCount + 1);
     // טעות: התרגיל יחזור פעם אחת בסוף השיעור (לא במבחנים)
     if (!isCorrect && !isRepeat && !isTest && REPEATABLE.includes(exercise.type)) {
@@ -270,16 +331,23 @@ export default function LessonScreen() {
     }
     // נקודות: על תשובה נכונה, ובונוס מהשלישית ברצף
     const streak = isCorrect ? combo + 1 : 0;
-    const gain = isCorrect ? XP.correct + (streak >= 3 ? XP.comboBonus : 0) : XP.tried;
+    const base = isCorrect ? XP.correct : XP.tried;
+    // בשיעור מהמסלול: כל שלב נותן נקודות פעם אחת. חזרה על שלב נותנת רק את השיפור (טעות ← נכון),
+    // ובונוס הרצף רק כשהשלב נותן נקודות בפעם הראשונה. (בסבבי חזרה ותרגול: כמו תמיד)
+    const already = isSession ? 0 : (learner.stageXp[stageKey] ?? 0);
+    const baseGain = Math.max(0, base - already);
+    const gain = baseGain + (isCorrect && streak >= 3 && already === 0 ? XP.comboBonus : 0);
+    if (!isSession && baseGain > 0) learner.stageAwarded(stageKey, base);
     setCombo(streak);
     setLastGain(gain);
     setEarned(earned + gain);
     setReaction(pickReaction(isCorrect, streak));
-    learner.earnXp(gain);
+    if (gain > 0) learner.earnXp(gain);
     playSound(isCorrect ? 'correct' : 'wrong');
     // נספר ליעד היומי ולרצף, ומעדכן את כרטיס החזרה של התרגיל
     // תרגיל חוזר לא משנה את החזרה החכמה ואת הסטטיסטיקה (נספר רק הניסיון הראשון)
-    if (!isRepeat) learner.exerciseChecked(exercise, isCorrect, isReview);
+    // הקלדה במקום דיבור נספרת כתרגול רגיל, לא כ"תרגיל דיבור מוצלח"
+    if (!isRepeat) learner.exerciseChecked(exercise, isCorrect, isReview, exercise.type === 'speak' && speakMode === 'spoken');
   }
 
   // עוברים לתרגיל הבא ומנקים את התשובה. אחרי התרגיל האחרון: שומרים שהשיעור הושלם.
@@ -287,10 +355,13 @@ export default function LessonScreen() {
     // בונוס סיום: סבב, או שיעור (ועוד בונוס אם לא היו טעויות)
     if (index + 1 === total) {
       const perfect = !isSession && correctCount === questionCount;
-      const bonus = isSession ? XP.session : XP.lesson + (perfect ? XP.perfect : 0);
+      // בונוס סיום שיעור: רק בפעם הראשונה שמסיימים אותו (סבבים: תמיד)
+      const firstTime = !learner.completedLessonIds.includes(lesson?.id ?? '');
+      const bonus = isSession ? XP.session : firstTime ? XP.lesson + (perfect ? XP.perfect : 0) : 0;
       setEarned(earned + bonus);
       learner.earnXp(bonus, perfect);
       playSound('finish');
+      if (lessonId) clearActiveLesson(lessonId);
     }
     if (isTest && lesson && index + 1 === total) {
       // מבחן: נחשב כעובר רק עם 80% ומעלה
@@ -316,6 +387,8 @@ export default function LessonScreen() {
     setIndex(index + 1);
     setAnswer(null);
     setChecked(false);
+    setSpeakMode('spoken');
+    setResumed(false);
     setRetrying(false);
     setRetryResult(null);
     setViewIndex(null);
@@ -383,14 +456,27 @@ export default function LessonScreen() {
 
   const footer = viewed ? viewFooter : retrying ? retryFooter : (
     <>
-      {checked && (
+      {checked && speakMode === 'skipped' && (
+        <View style={styles.feedback}>
+          <View style={styles.feedbackTitle}>
+            <AppText style={styles.feedbackEmoji}>⏭️</AppText>
+            <AppText variant="subtitle" style={styles.flex}>דילגתם על התרגיל</AppText>
+          </View>
+          <AppText variant="caption" color={colors.text}>הוא לא נספר, ואפשר לתרגל דיבור בפעם אחרת.</AppText>
+        </View>
+      )}
+      {checked && speakMode !== 'skipped' && (
         <View style={styles.feedback}>
           <View style={styles.feedbackTitle}>
             <AppText style={styles.feedbackEmoji}>{isCorrect ? '✅' : '💪'}</AppText>
             <AppText variant="subtitle" color={isCorrect ? colors.successDark : colors.accentDark} style={styles.flex}>
               {reaction}
             </AppText>
-            <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
+            {lastGain > 0 ? (
+              <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
+            ) : (
+              <AppText variant="caption" color={colors.textMuted}>⭐ כבר נספר</AppText>
+            )}
           </View>
           {isCorrect ? (
             <AppText>
@@ -431,7 +517,7 @@ export default function LessonScreen() {
           ? undefined
           : retrying
           ? retryResult === null ? undefined : retryResult ? styles.footerCorrect : styles.footerWrong
-          : checked ? (isCorrect ? styles.footerCorrect : styles.footerWrong) : undefined
+          : checked && speakMode !== 'skipped' ? (isCorrect ? styles.footerCorrect : styles.footerWrong) : undefined
       }
     >
         {/* כפתור יציאה, פס התקדמות ומספר התרגיל */}
@@ -478,7 +564,14 @@ export default function LessonScreen() {
                 <Button title="להישאר" onPress={() => setConfirmExit(false)} />
               </View>
               <View style={styles.flex}>
-                <Button title="לצאת" variant="secondary" onPress={() => navigation.goBack()} />
+                <Button
+                  title="לצאת"
+                  variant="secondary"
+                  onPress={() => {
+                    if (lessonId) clearActiveLesson(lessonId);
+                    navigation.goBack();
+                  }}
+                />
               </View>
             </View>
           </View>
@@ -503,6 +596,11 @@ export default function LessonScreen() {
 
         {/* התרגיל הנוכחי נשאר "חי" גם בזמן צפייה (רק מוסתר), כדי שלא תאבד התשובה */}
         <View style={viewed ? styles.hidden : styles.current}>
+          {resumed && (
+            <View style={styles.repeatBanner}>
+              <AppText variant="subtitle">↩️ ממשיכים מהשלב שבו עצרת</AppText>
+            </View>
+          )}
           {isRepeat && (
             <View style={styles.repeatBanner}>
               <AppText variant="subtitle">🔁 תיקון טעויות</AppText>
@@ -514,6 +612,7 @@ export default function LessonScreen() {
             exercise={exercise}
             checked={retrying ? retryResult !== null : checked}
             onAnswerChange={setAnswer}
+            onSpeakModeChange={(mode) => (mode === 'skipped' ? skipStage() : setSpeakMode(mode))}
           />
         </View>
 

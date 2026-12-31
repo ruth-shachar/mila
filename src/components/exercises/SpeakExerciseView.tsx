@@ -1,18 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import AppText from '../AppText';
 import SpeakButton from '../SpeakButton';
 import type { SpeakExercise } from '../../content/types';
 import { checkSpeech, SpeechResult } from '../../services/pronunciation';
 import { isRecognitionSupported, listenEnglish } from '../../services/recognition';
 import { stopSpeaking } from '../../services/speech';
-import { colors, englishText, ltrRow, radius, spacing } from '../../theme/theme';
+import { expand } from '../../services/writing';
+import { colors, englishText, fonts, ltrRow, radius, spacing } from '../../theme/theme';
+
+// איך עונים על התרגיל: בדיבור, בהקלדה (כשאין מיקרופון), או דילוג
+export type SpeakMode = 'spoken' | 'typed' | 'skipped';
 
 type Props = {
   exercise: SpeakExercise;
   checked: boolean; // האם כבר לחצו "בדיקה"
   onAnswerChange: (isCorrect: boolean | null) => void;
+  // דיווח למסך השיעור: דילוג לא נספר בכלל, והקלדה נספרת כתרגול כתיבה ולא כדיבור
+  onModeChange?: (mode: SpeakMode) => void;
 };
+
+// תקלות שבגללן אי אפשר לתרגל דיבור (אין הרשאה, אין מיקרופון, הדפדפן לא תומך)
+const MIC_BLOCKED = ['not-allowed', 'service-not-allowed', 'audio-capture', 'not-supported'];
+
+// השוואה סלחנית להקלדה: בלי אותיות גדולות, סימני פיסוק וקיצורים (I'm = I am)
+const normalize = (t: string) =>
+  expand(t)
+    .toLowerCase()
+    .replace(/[^a-z0-9' ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 // אחרי כמה ניסיונות לא מוצלחים מאפשרים להמשיך
 const MAX_TRIES = 3;
@@ -36,12 +53,16 @@ function errorText(code: string): string {
 
 // תרגיל דיבור: שומעים את המשפט, לוחצים על המיקרופון ואומרים אותו.
 // כל מילה שנשמעה נצבעת בירוק, ומילה שלא נשמעה באלמוג. אפשר לנסות כמה פעמים.
-export default function SpeakExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function SpeakExerciseView({ exercise, checked, onAnswerChange, onModeChange }: Props) {
   const supported = isRecognitionSupported();
   const [listening, setListening] = useState(false);
   const [result, setResult] = useState<SpeechResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(false);
+  // אין מיקרופון / אין הרשאה: מציגים הסבר עם "נסו שוב" ואפשרות להקליד
+  const [micBlocked, setMicBlocked] = useState(!supported);
+  const [typing, setTyping] = useState(false);
+  const [typed, setTyped] = useState('');
   // כמה ניסיונות היו, והאם כבר הצליחו פעם אחת
   const [attempts, setAttempts] = useState(0);
   const [passedOnce, setPassedOnce] = useState(false);
@@ -68,7 +89,10 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
           onAnswerChange(tries >= MAX_TRIES ? false : null);
         }
       },
-      onError: (code) => setError(errorText(code)),
+      onError: (code) => {
+        if (MIC_BLOCKED.includes(code)) setMicBlocked(true);
+        else setError(errorText(code));
+      },
       onEnd: () => setListening(false),
     });
   }
@@ -78,11 +102,30 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
     setListening(false);
   }
 
-  // "אי אפשר לדבר עכשיו": ממשיכים בלי לספור טעות
+  // דילוג: התרגיל לא נספר (לא נכון, לא טעות, בלי נקודות ובלי קידום משימות דיבור)
   function skip() {
     stopListening();
     setSkipped(true);
-    onAnswerChange(true);
+    onModeChange?.('skipped');
+  }
+
+  // מנסים שוב את המיקרופון (למשל אחרי שאישרו הרשאה)
+  function retryMic() {
+    setMicBlocked(false);
+    startListening();
+  }
+
+  // במקום לדבר: מקלידים את המשפט (נספר כתרגול כתיבה)
+  function startTyping() {
+    stopListening();
+    setTyping(true);
+    onModeChange?.('typed');
+    onAnswerChange(null);
+  }
+
+  function changeTyped(value: string) {
+    setTyped(value);
+    onAnswerChange(value.trim() ? normalize(value) === normalize(exercise.sentence) : null);
   }
 
   const locked = checked || skipped;
@@ -114,7 +157,44 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
         <AppText variant="caption">הקשיבו קודם, ואז נסו בעצמכם</AppText>
       </View>
 
-      {supported ? (
+      {typing ? (
+        <View style={styles.typeArea}>
+          <AppText variant="caption">הקלידו את המשפט באנגלית (זה נספר כתרגול כתיבה, לא דיבור)</AppText>
+          <TextInput
+            value={typed}
+            onChangeText={changeTyped}
+            editable={!checked}
+            placeholder="Type the sentence…"
+            placeholderTextColor={colors.textMuted}
+            autoCapitalize="none"
+            autoCorrect={false}
+            spellCheck={false}
+            style={[styles.input, englishText]}
+            accessibilityLabel="הקלדת המשפט באנגלית"
+          />
+        </View>
+      ) : micBlocked ? (
+        <View style={[styles.note, styles.noteMissed]}>
+          <AppText variant="subtitle">🎤 כדי לתרגל דיבור צריך לאפשר מיקרופון</AppText>
+          <AppText variant="caption" color={colors.text}>
+            {supported
+              ? 'אשרו לדפדפן גישה למיקרופון (בחלון שקופץ, או ליד שורת הכתובת), ואז לחצו "נסו שוב".'
+              : 'הדפדפן הזה לא תומך בזיהוי דיבור (זה עובד ב-Chrome וב-Edge).'}
+          </AppText>
+          {!locked && (
+            <View style={styles.choices}>
+              {supported && (
+                <Pressable onPress={retryMic} accessibilityRole="button" style={({ pressed }) => [styles.choice, pressed && styles.pressed]}>
+                  <AppText variant="subtitle" color={colors.primary}>🔄 נסו שוב</AppText>
+                </Pressable>
+              )}
+              <Pressable onPress={startTyping} accessibilityRole="button" style={({ pressed }) => [styles.choice, pressed && styles.pressed]}>
+                <AppText variant="subtitle" color={colors.primary}>⌨️ להקליד את המשפט במקום</AppText>
+              </Pressable>
+            </View>
+          )}
+        </View>
+      ) : (
         <View style={styles.micArea}>
           <Pressable
             onPress={listening ? stopListening : startListening}
@@ -133,13 +213,6 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
           </Pressable>
           <AppText variant="subtitle" style={styles.center}>
             {listening ? 'מקשיבים… דברו עכשיו' : result ? 'אפשר לנסות שוב' : 'לחצו ודברו'}
-          </AppText>
-        </View>
-      ) : (
-        <View style={styles.note}>
-          <AppText>
-            הדפדפן הזה לא תומך בזיהוי דיבור (זה עובד ב-Chrome וב-Edge). אפשר להקשיב, להגיד את המשפט בקול
-            ולהמשיך.
           </AppText>
         </View>
       )}
@@ -166,10 +239,10 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange }:
       )}
 
       {/* דילוג, למשל כשנמצאים במקום ציבורי */}
-      {!locked && (
+      {!locked && !typing && (
         <Pressable onPress={skip} accessibilityRole="button" hitSlop={8}>
           <AppText variant="caption" color={colors.primary} style={styles.center}>
-            {supported ? 'אי אפשר לדבר עכשיו? דלגו' : 'אמרתי את המשפט, להמשיך'}
+            אי אפשר לדבר עכשיו? דלגו (התרגיל לא ייספר)
           </AppText>
         </Pressable>
       )}
@@ -201,4 +274,18 @@ const styles = StyleSheet.create({
   note: { padding: spacing.md, borderRadius: radius.md, gap: spacing.xs, backgroundColor: colors.primarySoft },
   noteOk: { backgroundColor: colors.successSoft },
   noteMissed: { backgroundColor: colors.accentSoft },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
+  choice: { paddingVertical: spacing.xs, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: colors.surface },
+  typeArea: { gap: spacing.xs },
+  input: {
+    minHeight: 52,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    color: colors.text,
+    fontFamily: fonts.regular,
+    fontSize: 18,
+  },
 });

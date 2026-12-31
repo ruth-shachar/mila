@@ -53,7 +53,8 @@ type Learner = LearnerData & {
     tourDone?: boolean;
   }) => void;
   // fromReview = התרגיל נבדק בסבב חזרה (ולא בשיעור)
-  exerciseChecked: (exercise: Exercise, correct: boolean, fromReview: boolean) => void;
+  // spoke = נספר כתרגיל דיבור מוצלח (ברירת מחדל: תרגיל מסוג speak). הקלדה במקום דיבור: false
+  exerciseChecked: (exercise: Exercise, correct: boolean, fromReview: boolean, spoke?: boolean) => void;
   // המילים שלי: הוספה, מחיקה, ותוצאה על מילה (טעות = מילה קשה)
   addWord: (entry: DictEntry) => void;
   removeWord: (en: string) => void;
@@ -68,6 +69,8 @@ type Learner = LearnerData & {
   sessionCompleted: (kind: SessionKind, seconds: number) => void;
   // נקודות. perfectLesson = השיעור הושלם בלי טעויות (נספר להישגים)
   earnXp: (amount: number, perfectLesson?: boolean) => void;
+  // שלב בשיעור הושלם: שומרים כמה נקודות הוא כבר נתן (הכי הרבה שהיה)
+  stageAwarded: (key: string, value: number) => void;
   challengeFinished: (score: number) => void;
   gameFinished: (game: string, score: number, lowerIsBetter: boolean, xp: number, seconds: number) => void;
   resetProgress: () => void;
@@ -153,9 +156,9 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
         placementHistory: [...d.placementHistory, { date: todayKey(), level, correct, total }].slice(-24),
       })),
     setPreferences: (prefs) => setData((d) => ({ ...d, ...prefs })),
-    exerciseChecked: (exercise, correct, fromReview) =>
+    exerciseChecked: (exercise, correct, fromReview, spoke = exercise.type === 'speak') =>
       setData((d) => {
-        let next = recordExercise(d, correct, exercise.type === 'speak');
+        let next = recordExercise(d, correct, spoke);
         next = recordReviewAnswer(next, exercise.id, correct, fromReview);
         next = recordTopicAnswer(next, exercise, correct);
         const word = wordOfExercise(exercise);
@@ -188,6 +191,8 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     lessonCompleted: (lessonId, seconds) => setData((d) => recordLessonComplete(d, lessonId, seconds)),
     sessionCompleted: (kind, seconds) => setData((d) => recordSessionComplete(d, kind, seconds)),
     earnXp: (amount, perfectLesson) => setData((d) => addXp(d, amount, perfectLesson)),
+    stageAwarded: (key, value) =>
+      setData((d) => ((d.stageXp[key] ?? 0) >= value ? d : { ...d, stageXp: { ...d.stageXp, [key]: value } })),
     challengeFinished: (score) => setData((d) => recordChallenge(d, score)),
     gameFinished: (game, score, lowerIsBetter, xp, seconds) =>
       setData((d) => recordGame(d, game, score, lowerIsBetter, xp, seconds)),
