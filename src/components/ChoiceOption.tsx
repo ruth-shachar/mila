@@ -65,6 +65,6 @@ const styles = StyleSheet.create({
   },
   // לחוץ: השפה התחתונה נעלמת והאריח יורד קצת
   sunk: { borderBottomWidth: 2, transform: [{ translateY: 3 }] },
-  faded: { opacity: 0.45 },
+  faded: { opacity: 0.7 }, // עדיין קריא (ניגודיות AA), רק פחות בולט
   label: { textAlign: 'center' },
 });

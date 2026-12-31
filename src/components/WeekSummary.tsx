@@ -19,7 +19,7 @@ function Trend({ now, before }: { now: number; before: number }) {
   if (now === before) return <AppText variant="caption">כמו בשבוע שעבר</AppText>;
   const up = now > before;
   return (
-    <AppText variant="caption" color={up ? colors.success : colors.textMuted}>
+    <AppText variant="caption" color={up ? colors.successText : colors.textMuted}>
       {up ? '▲' : '▼'} {Math.abs(now - before)} מהשבוע שעבר
     </AppText>
   );

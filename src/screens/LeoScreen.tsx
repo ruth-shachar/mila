@@ -59,7 +59,7 @@ export default function LeoScreen() {
                     accessibilityLabel={open ? item.title : `${item.title}, נעול: ${item.description}`}
                     style={({ pressed }) => [styles.item, worn && styles.itemWorn, !open && styles.itemLocked, pressed && styles.pressed]}
                   >
-                    {isNew && <AppText variant="caption" color={colors.accent}>✨ חדש!</AppText>}
+                    {isNew && <AppText variant="caption" color={colors.accentText}>✨ חדש!</AppText>}
                     <AppText style={[styles.emoji, !open && styles.dim]}>{open ? item.emoji : '🔒'}</AppText>
                     <AppText variant="caption" style={styles.center}>{item.title}</AppText>
                     {open ? (
@@ -101,7 +101,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   itemWorn: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
-  itemLocked: { opacity: 0.75 },
+  // נעול: רקע אחר ומסגרת מקווקוות (בלי שקיפות, כדי שהטקסט יישאר קריא)
+  itemLocked: { backgroundColor: colors.background, borderStyle: 'dashed', borderColor: colors.border },
   pressed: { opacity: 0.8 },
   emoji: { fontSize: 34, lineHeight: 44 },
   dim: { opacity: 0.6 },

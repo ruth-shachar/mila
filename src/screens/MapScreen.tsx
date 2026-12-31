@@ -8,7 +8,7 @@ import Screen from '../components/Screen';
 import { units, unitTests } from '../content';
 import { testIdFor } from '../content/tests';
 import { levelInfo } from '../content/levels';
-import { LEVELS, type Level, type UnitContent } from '../content/types';
+import { LEVELS, levelBelow, type Level, type UnitContent } from '../content/types';
 import { getUnitLessonStatuses, getUnitStatus, UnitStatus } from '../services/progress';
 import { useLearner } from '../state/LearnerContext';
 import { colors, radius, spacing } from '../theme/theme';
@@ -36,6 +36,12 @@ export default function MapScreen() {
     const done = unit.lessons.filter((l) => statuses[l.id] === 'done').length;
     const isOpen = openUnitId === unit.id;
     const test = unitTests.find((t) => t.id === testIdFor(unit.id));
+    // יחידה נעולה: היחידות נפתחות לפי הסדר, אז מה שפותח אותה הוא סיום היחידה שלפניה
+    const prev = units[units.indexOf(unit) - 1];
+    const unlockText = prev ? `נפתחת אחרי שמסיימים את יחידה ${prev.number} (${prev.title}) ברמה ${prev.level}` : undefined;
+    // יחידה מתחת לרמה של הלומדים (למשל אחרי מבחן מיון): זו חזרה, לא טעות
+    const isReview = status !== 'current' && levelBelow(unit.level, learner.level);
+    const lessonLock = status === 'locked' ? 'נפתח יחד עם היחידה' : 'נפתח אחרי שמסיימים את השיעור הקודם';
 
     return (
       <View key={unit.id} style={styles.unitRow}>
@@ -76,6 +82,14 @@ export default function MapScreen() {
               {status === 'current' ? ' · אתם כאן 📍' : ''}
             </AppText>
             <AppText variant="subtitle">{unit.title}</AppText>
+            {isReview && (
+              <View style={styles.reviewTag}>
+                <AppText variant="caption" color={colors.text}>🔁 חזרה: רמה {unit.level} מתחת לרמה שלכם ({learner.level}). אפשר להיכנס לרענון</AppText>
+              </View>
+            )}
+            {status === 'locked' && unlockText && (
+              <AppText variant="caption" color={colors.text}>🔒 {unlockText}</AppText>
+            )}
             <AppText variant="caption">🎯 {unit.goal}</AppText>
             <ProgressBar progress={done / unit.lessons.length} />
             <AppText variant="caption">
@@ -90,6 +104,7 @@ export default function MapScreen() {
                   key={lesson.id}
                   lesson={lesson}
                   status={statuses[lesson.id]}
+                  lockedReason={lessonLock}
                   onPress={() => navigation.navigate('Lesson', { lessonId: lesson.id })}
                 />
               ))}
@@ -104,6 +119,7 @@ export default function MapScreen() {
                         ? 'current'
                         : 'locked'
                   }
+                  lockedReason="נפתח אחרי שמסיימים את כל השיעורים ביחידה"
                   onPress={() => navigation.navigate('Lesson', { lessonId: test.id })}
                 />
               )}
@@ -153,6 +169,7 @@ export default function MapScreen() {
                 <View style={[styles.unitBody, styles.upcoming]}>
                   <AppText variant="caption">יחידה {levelUnits.length + i + 1} · בקרוב</AppText>
                   <AppText variant="subtitle" color={colors.textMuted}>{title}</AppText>
+                  <AppText variant="caption">🔜 היחידה הזו עוד בהכנה, ואי אפשר להיכנס אליה כרגע. היא תתווסף בעדכון הבא.</AppText>
                 </View>
               </View>
             ))}
@@ -191,7 +208,7 @@ const styles = StyleSheet.create({
   },
   circleDone: { backgroundColor: colors.successSoft, borderColor: colors.success },
   circleCurrent: { backgroundColor: colors.primary },
-  circleLocked: { borderColor: colors.textMuted, opacity: 0.6 },
+  circleLocked: { borderColor: colors.border, backgroundColor: colors.background },
   line: { flex: 1, width: 3, minHeight: spacing.md, backgroundColor: colors.primarySoft },
   lineDone: { backgroundColor: colors.success },
   unitBody: { flex: 1, gap: spacing.sm, paddingBottom: spacing.md },
@@ -204,8 +221,10 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   unitCardCurrent: { borderColor: colors.primary },
-  locked: { opacity: 0.55 },
+  // נעול: רקע קרם ומסגרת מקווקוות במקום שקיפות (הטקסט נשאר קריא)
+  locked: { backgroundColor: colors.background, borderColor: colors.border, borderStyle: 'dashed' },
   pressed: { opacity: 0.8 },
+  reviewTag: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.yellowSoft },
   lessons: { gap: spacing.sm },
-  upcoming: { paddingTop: spacing.xs, opacity: 0.7 },
+  upcoming: { paddingTop: spacing.xs },
 });

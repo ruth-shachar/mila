@@ -7,7 +7,7 @@ import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
 import LessonTipView from '../components/LessonTipView';
-import { getLesson, getUnit, nextLessonAfter, units } from '../content';
+import { buildTestLesson, getLesson, getUnit, nextLessonAfter, units } from '../content';
 import { useLearner } from '../state/LearnerContext';
 import { buildReviewLesson, XP } from '../services/progress';
 import { achievements, isUnlocked, unlockedIds } from '../services/achievements';
@@ -16,9 +16,9 @@ import { playSound } from '../services/sounds';
 import { buildPracticeLesson, buildWordsPractice } from '../services/practice';
 import { buildWeakPractice } from '../services/weakness';
 import Confetti from '../components/Confetti';
-import { isTestId, TEST_PASS, testIdFor } from '../content/tests';
+import { isTestId, newTestSeed, TEST_PASS, testIdFor } from '../content/tests';
 import { certificateStatus } from '../services/certificates';
-import { getAnswerLines, getAnswerText, getExplanation, getQuestionText, isTeaching, type Exercise } from '../content/types';
+import { getAnswerLines, getAnswerText, getExplanation, getQuestionText, isTeaching, levelBelow, type Exercise } from '../content/types';
 import AnswerLines from '../components/AnswerLines';
 import type { SpeakMode } from '../components/exercises/SpeakExerciseView';
 import { clearActiveLesson, loadActiveLesson, saveActiveLesson, type StageAnswer } from '../services/activeLesson';
@@ -66,7 +66,13 @@ export default function LessonScreen() {
     isReview ? buildReviewLesson(learner) : isWeak ? buildWeakPractice(learner) : isMyWords ? buildWordsPractice(Object.values(learner.myWords), level) : isPractice ? buildPracticeLesson(level, prefs) : undefined,
   );
   const lessonId = 'lessonId' in route.params ? route.params.lessonId : undefined;
-  const lesson = lessonId ? getLesson(lessonId) : sessionLesson;
+  // מבחן סוף יחידה: השאלות נבחרות באקראי לכל ניסיון, וה-seed נשמר עם השיעור הפעיל.
+  // ככה רענון או יציאה וחזרה מראים בדיוק את אותן שאלות באותו סדר
+  const [testSeed] = useState(() =>
+    lessonId && isTestId(lessonId) ? (loadActiveLesson(lessonId)?.seed ?? newTestSeed()) : undefined,
+  );
+  const [testLesson] = useState(() => (lessonId && testSeed ? buildTestLesson(lessonId, testSeed) : undefined));
+  const lesson = lessonId ? (testLesson ?? getLesson(lessonId)) : sessionLesson;
   // שיעור שעצרו באמצעו (רענון, יציאה): ממשיכים מאותו שלב. רק בשיעורים מהמסלול, לא בסבבים
   const [resume] = useState(() => {
     if (!lessonId || !lesson) return undefined;
@@ -85,6 +91,9 @@ export default function LessonScreen() {
   const isTest = !!lesson && isTestId(lesson.id);
   // הרמה של היחידה שהמבחן שלה (בשביל התעודה)
   const testLevel = isTest && lesson ? units.find((u) => testIdFor(u.id) === lesson.id)?.level : undefined;
+  // שיעור ביחידה מתחת לרמה של הלומדים: מסמנים אותו כחזרה (כדי שלא ייראה כמו טעות)
+  const lessonUnit = lesson ? units.find((u) => u.lessons.some((l) => l.id === lesson.id) || testIdFor(u.id) === lesson.id) : undefined;
+  const belowLevel = !!lessonUnit && levelBelow(lessonUnit.level, learner.level);
 
   // index = באיזה תרגיל אנחנו (מתחיל מ-0)
   // answer = מה התרגיל דיווח: true = נכון, false = לא נכון, null = עוד לא ענו
@@ -145,7 +154,7 @@ export default function LessonScreen() {
   useEffect(() => {
     if (!lessonId || !lesson || index >= stepCount) return;
     // בשלב הראשון: שומרים רק אחרי שהתחילו באמת (עברו את מסך ההסבר או התחילו לענות)
-    const begun = touched || (!!lesson.tip && !showTip);
+    const begun = touched || answer !== null || (!!lesson.tip && !showTip);
     if (index === 0 && Object.keys(answers).length === 0 && !begun) return;
     saveActiveLesson({
       lessonId,
@@ -157,8 +166,9 @@ export default function LessonScreen() {
       earned,
       comboEarned,
       repeatIds: repeats.map((e) => e.id.replace(/-again$/, '')),
+      seed: testSeed,
     });
-  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, comboEarned, repeats, touched, showTip]);
+  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, comboEarned, repeats, touched, answer, showTip, testSeed]);
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -681,6 +691,14 @@ export default function LessonScreen() {
 
         {/* התרגיל הנוכחי נשאר "חי" גם בזמן צפייה (רק מוסתר), כדי שלא תאבד התשובה */}
         <View style={viewed ? styles.hidden : styles.current}>
+          {belowLevel && index === 0 && lessonUnit && (
+            <View style={styles.repeatBanner}>
+              <AppText variant="subtitle">🔁 חזרה על רמה {lessonUnit.level}</AppText>
+              <AppText variant="caption" color={colors.text}>
+                השיעור הזה מתחת לרמה שלכם ({learner.level}), אז הוא אמור להיות קל יותר. מעולה לרענון!
+              </AppText>
+            </View>
+          )}
           {resumed && (
             <View style={styles.repeatBanner}>
               <AppText variant="subtitle">↩️ ממשיכים מהשלב שבו עצרתם</AppText>

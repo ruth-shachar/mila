@@ -32,7 +32,7 @@ function FloatingCharacter({ emoji, delay }: { emoji: string; delay: number }) {
   );
 }
 
-// מסך ההתחברות: מופיע לפני הכול. הרשמה, התחברות, או המשך בלי חשבון.
+// מסך ההתחברות: מופיע לפני הכול. הרשמה, התחברות, או המשיכו בלי חשבון.
 // אחרי הרשמה עוברים לשאלון הפתיחה (שמתאים את הרמה), ואחרי התחברות ישר לאפליקציה.
 export default function AuthScreen() {
   const learner = useLearner();
@@ -51,6 +51,14 @@ export default function AuthScreen() {
     password: passwordError(password),
   };
   const valid = !errors.name && !errors.email && !errors.password;
+  // מה חסר כדי שהכפתור ייפתח (רמז קצר מתחת לכפתור הכבוי)
+  const missing = [
+    errors.name && 'שם',
+    errors.email && 'מייל תקין',
+    errors.password && 'סיסמה של 6 תווים לפחות',
+  ].filter(Boolean) as string[];
+  const missingText =
+    missing.length > 1 ? `${missing.slice(0, -1).join(', ')} ו${missing[missing.length - 1]}` : missing[0];
 
   function submit() {
     setSubmitted(true);
@@ -155,7 +163,13 @@ export default function AuthScreen() {
             </View>
           )}
 
-          <Button title={mode === 'signup' ? 'יצירת חשבון' : 'התחברות'} onPress={submit} />
+          {/* הכפתור כבוי (אפור) עד שהטופס תקין, כמו בשאר האפליקציה */}
+          <Button title={mode === 'signup' ? 'יצירת חשבון' : 'התחברות'} disabled={!valid} onPress={submit} />
+          {!valid && (
+            <AppText variant="caption" style={styles.center}>
+              כדי להמשיך מלאו {missingText}
+            </AppText>
+          )}
 
           <View style={styles.divider}>
             <View style={styles.line} />
@@ -163,7 +177,7 @@ export default function AuthScreen() {
             <View style={styles.line} />
           </View>
 
-          <Button title="המשך בלי חשבון" variant="secondary" onPress={learner.continueAsGuest} />
+          <Button title="המשיכו בלי חשבון" variant="secondary" onPress={learner.continueAsGuest} />
           <AppText variant="caption" style={styles.center}>
             בלי חשבון, ההתקדמות נשמרת רק במכשיר הזה.
           </AppText>

@@ -1,4 +1,5 @@
 import type { Exercise, LessonContent, UnitContent } from './types';
+import { seededRandom, shuffleWith } from './shuffleAnswers';
 
 // מבחן סוף יחידה: 10 שאלות מכל השיעורים ביחידה, בלי הסברים באמצע.
 // עוברים עם 80% ומעלה. כשעוברים את כל המבחנים ברמה, מקבלים תעודה.
@@ -9,17 +10,14 @@ const TEST_TYPES = ['choice', 'fill', 'listen', 'order', 'picture', 'match'];
 export const testIdFor = (unitId: string) => `test-${unitId}`;
 export const isTestId = (id: string) => id.startsWith('test-');
 
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
+// מספר אקראי לניסיון חדש במבחן (נשמר עם השיעור הפעיל, כדי שרענון יראה בדיוק את אותן שאלות)
+export const newTestSeed = () => Math.floor(Math.random() * 2 ** 31) + 1;
 
-export function buildUnitTest(unit: UnitContent): LessonContent {
+// seed = איזה "ערבוב" של שאלות. אותו seed = אותו מבחן בדיוק
+export function buildUnitTest(unit: UnitContent, seed = 1): LessonContent {
   const id = testIdFor(unit.id);
+  const random = seededRandom(seed);
+  const shuffle = <T,>(items: T[]) => shuffleWith(items, random);
   // שאלות מכל השיעורים, מפוזרות: קודם לוקחים מכל שיעור, אחר כך משלימים
   const perLesson = unit.lessons.map((l) => shuffle(l.exercises.filter((e) => TEST_TYPES.includes(e.type))));
   const picked: Exercise[] = [];

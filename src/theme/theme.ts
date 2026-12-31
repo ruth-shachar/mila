@@ -32,7 +32,7 @@ export const lightColors = {
   background: '#FAF7F2', // קרם: רקע כללי
   surface: '#FFFFFF', // לבן: כרטיסים
   text: '#1F2937', // טקסט ראשי
-  textMuted: '#6B7280', // טקסט משני
+  textMuted: '#5F6673', // טקסט משני (כהה מספיק לניגודיות AA גם על הרקעים הרכים)
   success: '#10B981', // תשובה נכונה
   successSoft: '#D1FAE5', // רקע ירוק רך לתשובה נכונה
   accentSoft: '#FFE4DE', // רקע אלמוג רך לתשובה שגויה
@@ -57,6 +57,10 @@ export const lightColors = {
   sceneWall: '#DDF1EC', // קיר בסרטונים
   sceneFloor: '#E8D3B0', // רצפה בסרטונים
   errorText: '#C2410C', // טקסט של שגיאה
+  // צבעי טקסט עם ניגודיות מספיקה (AA) על לבן ועל הרקעים הרכים
+  successText: '#047857', // טקסט ירוק (נכון, עלייה)
+  accentText: '#B4412A', // טקסט אלמוג (אזהרה, "חדש!", רצף)
+  primaryText: '#0D6B63', // טקסט טורקיז על רקעים צבעוניים
   calendarMid: '#5EB8AE', // ימים עם למידה בינונית בלוח השנה
 };
 
@@ -68,7 +72,7 @@ export const darkColors: typeof lightColors = {
   background: '#0F1720',
   surface: '#1B2430',
   text: '#F1F5F9',
-  textMuted: '#94A3B8',
+  textMuted: '#B8C4D3',
   success: '#34D399',
   successSoft: '#0B3B2E',
   accentSoft: '#45211D',
@@ -91,6 +95,9 @@ export const darkColors: typeof lightColors = {
   sceneWall: '#1E3B3A',
   sceneFloor: '#3D3122',
   errorText: '#FDBA74',
+  successText: '#34D399',
+  accentText: '#FB8A7A',
+  primaryText: '#2DD4BF',
   calendarMid: '#0F766E',
 };
 

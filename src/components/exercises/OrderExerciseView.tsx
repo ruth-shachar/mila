@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
 import type { OrderExercise } from '../../content/types';
 import { colors, ltrRow, radius, spacing } from '../../theme/theme';
+import { hash, seededRandom, shuffleWith } from '../../content/shuffleAnswers';
 
 type Props = {
   exercise: OrderExercise;
@@ -13,18 +14,11 @@ type Props = {
 // מילה אחת במאגר. id שונה לכל מילה, גם אם אותה מילה מופיעה פעמיים.
 type Word = { id: number; text: string };
 
-// מערבב רשימה (אלגוריתם Fisher-Yates): עוברים מהסוף להתחלה ומחליפים כל פריט עם פריט אקראי.
-function shuffle<T>(items: T[]): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
 // בונה את מאגר המילים המעורבב, ומוודא שהוא לא יצא במקרה בסדר הנכון.
+// הערבוב קבוע לכל תרגיל (לפי המזהה שלו), כדי שרענון באמצע שיעור לא יחליף את סדר המילים
 function makeBank(exercise: OrderExercise): Word[] {
+  const random = seededRandom(hash(exercise.id));
+  const shuffle = <T,>(items: T[]) => shuffleWith(items, random);
   const words = [...exercise.answer, ...(exercise.extras ?? [])];
   const correct = exercise.answer.join(' ');
   let mixed = shuffle(words);

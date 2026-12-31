@@ -29,7 +29,7 @@ export default function QuestsCard() {
             <ProgressBar progress={q.progress / q.goal} />
           </View>
           {q.claimed ? (
-            <AppText variant="caption" color={colors.success}>✓</AppText>
+            <AppText variant="caption" color={colors.successText}>✓</AppText>
           ) : q.done ? (
             <Pressable
               onPress={() => {

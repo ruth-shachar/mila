@@ -19,11 +19,12 @@ type Props = {
 // כמה זמן לחכות לכל היותר לשורה, למקרה שהדפדפן לא מודיע שההקראה הסתיימה
 const maxLineTime = (text: string, slow: boolean) => (1500 + text.length * 110) * (slow ? 3 : 1);
 
-function Control({ label, active, onPress }: { label: string; active?: boolean; onPress: () => void }) {
+function Control({ label, a11y, active, onPress }: { label: string; a11y?: string; active?: boolean; onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel={a11y}
       style={({ pressed }) => [styles.control, active && styles.controlActive, pressed && styles.pressed]}
     >
       <AppText variant="caption" color={active ? colors.onPrimary : colors.text}>{label}</AppText>
@@ -133,7 +134,7 @@ export default function PodcastExerciseView({ exercise, checked, onAnswerChange,
             const talking = playing && current?.speaker === speaker;
             return (
               <View key={speaker} style={[styles.host, talking && styles.hostTalking]}>
-                <AppText style={styles.hostEmoji}>{member.emoji}</AppText>
+                <AppText style={[styles.hostEmoji, !talking && styles.hostQuiet]}>{member.emoji}</AppText>
                 <AppText variant="caption" color={colors.onPrimary}>{member.name}</AppText>
                 {talking && <AppText variant="caption" color={colors.onPrimary}>🔊</AppText>}
               </View>
@@ -165,7 +166,7 @@ export default function PodcastExerciseView({ exercise, checked, onAnswerChange,
           />
         )}
         {started && <Control label="↺ משפט אחורה" onPress={back} />}
-        <Control label="🐢 איטי" active={slow} onPress={toggleSlow} />
+        <Control label="🐢 איטי" a11y="השמעה איטית" active={slow} onPress={toggleSlow} />
         <Control label="📜 תמליל" active={transcript} onPress={() => setTranscript(!transcript)} />
       </View>
       {!transcript && !listened && (
@@ -213,7 +214,9 @@ export default function PodcastExerciseView({ exercise, checked, onAnswerChange,
 const styles = StyleSheet.create({
   studio: { gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.primaryDark },
   hosts: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.md },
-  host: { alignItems: 'center', padding: spacing.sm, borderRadius: radius.md, opacity: 0.6 },
+  host: { alignItems: 'center', padding: spacing.sm, borderRadius: radius.md },
+  // מי שלא מדבר עכשיו: רק האימוג'י חיוור, השם נשאר קריא
+  hostQuiet: { opacity: 0.6 },
   hostTalking: { opacity: 1, backgroundColor: 'rgba(255,255,255,0.15)' },
   hostEmoji: { fontSize: 40, lineHeight: 52 },
   bigPlay: { alignSelf: 'center', alignItems: 'center', gap: spacing.xs },

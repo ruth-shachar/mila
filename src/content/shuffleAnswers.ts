@@ -4,13 +4,32 @@ import type { Exercise, LessonContent } from './types';
 // ואפשר "לנחש" בלי לדעת. כאן מערבבים את סדר התשובות לכל תרגיל.
 // הערבוב קבוע לכל תרגיל (לפי המזהה שלו), כך שהסדר לא קופץ באמצע שיעור או בין חזרות.
 
-function hash(text: string): number {
+export function hash(text: string): number {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
   return h >>> 0;
+}
+
+// מחולל מספרים אקראיים "קבוע": אותו seed נותן תמיד את אותה סדרה (כדי שרענון לא ישנה את התרגילים)
+export function seededRandom(seed: number): () => number {
+  let s = seed >>> 0 || 1;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+// ערבוב לפי מחולל נתון
+export function shuffleWith<T>(items: T[], random: () => number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 // מחזיר את התשובות בסדר חדש, ואת המקום החדש של התשובה הנכונה

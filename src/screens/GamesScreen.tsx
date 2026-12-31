@@ -75,7 +75,7 @@ export default function GamesScreen() {
                 <View style={styles.flex}>
                   <AppText variant="subtitle">{g.title}</AppText>
                   <AppText variant="caption" color={colors.text}>{g.description}</AppText>
-                  <AppText variant="caption" color={colors.primary}>🏆 {g.best}</AppText>
+                  <AppText variant="caption" color={colors.primaryText}>🏆 {g.best}</AppText>
                 </View>
               </Pressable>
             ))}

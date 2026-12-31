@@ -215,11 +215,10 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange, o
                   key={speaker}
                   style={[
                     styles.character,
-                    !isTalking && started && styles.characterQuiet,
                     isTalking && { transform: [{ scale: bounce }] },
                   ]}
                 >
-                  <AppText style={styles.characterEmoji}>{member.emoji}</AppText>
+                  <AppText style={[styles.characterEmoji, !isTalking && started && styles.characterQuiet]}>{member.emoji}</AppText>
                   <AppText variant="caption" color={colors.text}>{member.name}</AppText>
                 </Animated.View>
               );
@@ -245,7 +244,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange, o
           />
         )}
         <ControlButton label="⟲ מההתחלה" a11y="ניגון מההתחלה" onPress={() => playFrom(0)} />
-        <ControlButton label="🐢 איטי" a11y="קצב איטי" active={slow} onPress={toggleSlow} />
+        <ControlButton label="🐢 איטי" a11y="השמעה איטית" active={slow} onPress={toggleSlow} />
         <ControlButton label="תרגום" a11y="תרגום לעברית" active={subtitles} onPress={() => setSubtitles(!subtitles)} />
       </View>
       {started && (

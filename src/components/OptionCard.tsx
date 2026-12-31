@@ -16,7 +16,8 @@ export default function OptionCard({ emoji, label, hint, selected = false, onPre
     <Pressable
       onPress={onPress}
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      // aria-checked: כך הדפדפן וקורא המסך יודעים מה נבחר (accessibilityState לא מגיע לדף ב-web)
+      aria-checked={selected}
       style={(state) => [
         styles.card,
         (state as { hovered?: boolean }).hovered && styles.hover,

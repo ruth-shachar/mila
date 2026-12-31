@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   cardOpen: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.primary },
   cardWrong: { backgroundColor: colors.accentSoft, borderColor: colors.accent },
-  cardMatched: { backgroundColor: colors.successSoft, borderColor: colors.success, opacity: 0.55 },
+  cardMatched: { backgroundColor: colors.successSoft, borderColor: colors.success },
   cardEmoji: { fontSize: 22, lineHeight: 30 },
   back: { fontSize: 22, lineHeight: 30 },
   result: { gap: spacing.sm },

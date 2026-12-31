@@ -145,7 +145,7 @@ export default function ChallengeScreen() {
       </View>
       <View style={styles.statsRow}>
         <AppText variant="subtitle">⭐ {score}</AppText>
-        {combo >= 3 && <AppText variant="subtitle" color={colors.accent}>🔥 {combo} ברצף</AppText>}
+        {combo >= 3 && <AppText variant="subtitle" color={colors.accentText}>🔥 {combo} ברצף</AppText>}
       </View>
 
       {question && (

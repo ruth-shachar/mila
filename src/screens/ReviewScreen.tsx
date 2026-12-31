@@ -82,7 +82,7 @@ export default function ReviewScreen() {
             <AppText variant="caption" style={styles.center}>תרגילים בזיכרון</AppText>
           </Card>
           <Card style={styles.stat}>
-            <AppText variant="title" color={colors.success} style={styles.center}>{strong}</AppText>
+            <AppText variant="title" color={colors.successText} style={styles.center}>{strong}</AppText>
             <AppText variant="caption" style={styles.center}>כבר יודעים טוב 💪</AppText>
           </Card>
         </View>

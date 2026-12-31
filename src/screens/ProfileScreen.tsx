@@ -196,7 +196,7 @@ export default function ProfileScreen() {
 
         {/* אזור מסוכן: איפוס כל ההתקדמות, מופרד מהכפתורים הרגילים ודורש אישור בחלון נפרד */}
         <View style={styles.danger}>
-          <AppText variant="subtitle" color={colors.accentDark}>⚠️ אזור מסוכן</AppText>
+          <AppText variant="subtitle" color={colors.accentText}>⚠️ אזור מסוכן</AppText>
           <AppText variant="caption" color={colors.text}>
             איפוס מוחק את כל ההתקדמות במכשיר הזה ומחזיר למסך הפתיחה.
           </AppText>
@@ -205,14 +205,14 @@ export default function ProfileScreen() {
             accessibilityRole="button"
             style={({ pressed }) => [styles.dangerButton, pressed && styles.pressed]}
           >
-            <AppText variant="subtitle" color={colors.accentDark}>איפוס ההתקדמות</AppText>
+            <AppText variant="subtitle" color={colors.accentText}>איפוס ההתקדמות</AppText>
           </Pressable>
         </View>
 
         <Modal visible={confirmReset} transparent animationType="fade" onRequestClose={() => setConfirmReset(false)}>
           <View style={styles.modalBackdrop}>
             <View style={styles.modalCard} accessibilityViewIsModal>
-              <AppText variant="title" color={colors.accentDark}>למחוק את כל ההתקדמות?</AppText>
+              <AppText variant="title" color={colors.accentText}>למחוק את כל ההתקדמות?</AppText>
               <AppText>זה יימחק מהמכשיר הזה, ואי אפשר לבטל:</AppText>
               <AppText variant="caption" color={colors.text}>
                 • השיעורים שסיימתם והרמה{'\n'}• הכוכבים, הרצף והקרח{'\n'}• המילים שלי וכרטיסי החזרה{'\n'}• ההישגים, התעודות והשיאים במשחקים{'\n'}• ההעדפות מהשאלון
@@ -289,6 +289,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.primarySoft,
   },
-  badgeLocked: { backgroundColor: colors.background, opacity: 0.6 },
+  badgeLocked: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' },
   badgeEmoji: { fontSize: 30, lineHeight: 40 },
 });

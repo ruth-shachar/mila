@@ -26,17 +26,19 @@ export default function WelcomeScreen() {
   const learner = useLearner();
   const { finishOnboarding } = learner;
   const [step, setStep] = useState(0);
-  const [profile, setProfile] = useState<OnboardingProfile>({
+  // אין בחירה מראש: כל שאלה מתחילה בלי תשובה מסומנת (dailyGoal = null עד שבוחרים)
+  const [draft, setDraft] = useState<Omit<OnboardingProfile, 'dailyGoal'> & { dailyGoal: number | null }>({
     name: learner.name, // אם נרשמו עם שם, הוא כבר כאן
     goal: null,
     focus: null,
-    dailyGoal: 10,
+    dailyGoal: null,
   });
+  // הפרופיל שנשלח הלאה. עד השאלה האחרונה dailyGoal כבר נבחר; 10 רק כדי שהטיפוס יהיה מספר
+  const profile: OnboardingProfile = { ...draft, dailyGoal: draft.dailyGoal ?? 10 };
 
-  // שומרים תשובה ועוברים לשאלה הבאה
-  function answer(update: Partial<OnboardingProfile>) {
-    setProfile({ ...profile, ...update });
-    setStep(step + 1);
+  // בחירה מסמנת את התשובה. עוברים הלאה רק בלחיצה על "המשך"
+  function answer(update: Partial<typeof draft>) {
+    setDraft({ ...draft, ...update });
   }
 
   // השאלה האחרונה: מתחילים מאפס, או ממשיכים למבחן מיון מהרמה שנבחרה
@@ -77,7 +79,7 @@ export default function WelcomeScreen() {
           <AppText variant="subtitle">מה השם שלכם?</AppText>
           <TextInput
             value={profile.name}
-            onChangeText={(name) => setProfile({ ...profile, name })}
+            onChangeText={(name) => setDraft({ ...draft, name })}
             placeholder="השם שלכם"
             placeholderTextColor={colors.textMuted}
             style={styles.input}
@@ -92,7 +94,7 @@ export default function WelcomeScreen() {
         )}
         <Pressable
           onPress={() => {
-            setProfile({ ...profile, name: '' });
+            setDraft({ ...draft, name: '' });
             setStep(1);
           }}
           accessibilityRole="button"
@@ -109,6 +111,8 @@ export default function WelcomeScreen() {
   // ---------- שלבים 2–5: שאלות בחירה ----------
   let title = '';
   let options: ReactNode = null;
+  // האם כבר בחרו תשובה בשאלה הנוכחית (רק בשאלות 2–4, שיש בהן "המשך")
+  const chosen = step === 1 ? draft.goal !== null : step === 2 ? draft.focus !== null : step === 3 ? draft.dailyGoal !== null : true;
 
   if (step === 1) {
     title = 'למה אתם לומדים אנגלית?';
@@ -128,7 +132,7 @@ export default function WelcomeScreen() {
         emoji={o.emoji}
         label={o.label}
         hint={`${o.goal} תרגילים ביום`}
-        selected={profile.dailyGoal === o.goal}
+        selected={draft.dailyGoal === o.goal}
         onPress={() => answer({ dailyGoal: o.goal })}
       />
     ));
@@ -149,6 +153,17 @@ export default function WelcomeScreen() {
         </AppText>
       )}
       <View style={styles.options}>{options}</View>
+      {step < 4 && (
+        <>
+          {/* כבוי (אפור) עד שבוחרים תשובה, כמו בשאר האפליקציה */}
+          <Button title="המשך" disabled={!chosen} onPress={() => setStep(step + 1)} />
+          {!chosen && (
+            <AppText variant="caption" style={styles.center}>
+              בחרו אפשרות כדי להמשיך
+            </AppText>
+          )}
+        </>
+      )}
     </Screen>
   );
 }

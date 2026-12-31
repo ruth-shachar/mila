@@ -42,6 +42,7 @@ export default function WriteExerciseView({ exercise, checked, onAnswerChange }:
 
       <TextInput
         value={text}
+        maxLength={200}
         onChangeText={change}
         editable={!checked}
         placeholder="Type in English…"

@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type TextStyle } from 'react-native';
 import AppText from './AppText';
 import type { MarkStatus, WriteResult } from '../services/writing';
 import { colors, englishText, ltrRow, radius, spacing } from '../theme/theme';
@@ -16,7 +16,7 @@ export default function WriteFeedback({ result }: { result: WriteResult }) {
       <View style={[styles.wrap, { flexDirection: ltrRow }]}>
         {result.marks.map((m, i) => (
           <View key={i} style={[styles.tag, { backgroundColor: markColor(m.status) }]}>
-            <AppText style={englishText}>{m.text}</AppText>
+            <AppText style={[englishText, styles.breakAnywhere]}>{m.text}</AppText>
           </View>
         ))}
       </View>
@@ -28,7 +28,7 @@ export default function WriteFeedback({ result }: { result: WriteResult }) {
           <View style={[styles.wrap, { flexDirection: ltrRow }]}>
             {note.words.map((w, i) => (
               <View key={i} style={styles.wordTag}>
-                <AppText variant="subtitle" style={englishText}>{w}</AppText>
+                <AppText variant="subtitle" style={[englishText, styles.breakAnywhere]}>{w}</AppText>
               </View>
             ))}
           </View>
@@ -41,7 +41,9 @@ export default function WriteFeedback({ result }: { result: WriteResult }) {
 const styles = StyleSheet.create({
   box: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface },
   wrap: { flexWrap: 'wrap', gap: spacing.xs },
-  tag: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm },
+  tag: { maxWidth: '100%', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm },
+  // מילה ארוכה מאוד (בלי רווחים) נשברת בתוך התגית ולא בורחת מהכרטיס
+  breakAnywhere: { overflowWrap: 'anywhere', wordBreak: 'break-word' } as TextStyle,
   note: { gap: 4, paddingTop: spacing.xs, borderTopWidth: 1, borderTopColor: colors.border },
-  wordTag: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border },
+  wordTag: { maxWidth: '100%', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border },
 });

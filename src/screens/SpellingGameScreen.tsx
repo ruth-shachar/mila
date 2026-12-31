@@ -119,7 +119,7 @@ export default function SpellingGameScreen() {
           כמעט! הכתיב הנכון: <AppText variant="subtitle">{word.en}</AppText>
         </AppText>
       )}
-      {result === 'right' && <AppText variant="subtitle" color={colors.success} style={styles.center}>מעולה! ✓</AppText>}
+      {result === 'right' && <AppText variant="subtitle" color={colors.successText} style={styles.center}>מעולה! ✓</AppText>}
 
       {result ? (
         <Button title={index + 1 === words.length ? 'לתוצאה' : 'המילה הבאה'} onPress={next} />

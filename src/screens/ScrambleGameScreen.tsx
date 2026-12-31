@@ -144,7 +144,7 @@ export default function ScrambleGameScreen() {
           כמעט! המילה היא <AppText variant="subtitle">{round.en}</AppText>
         </AppText>
       )}
-      {result === 'right' && <AppText variant="subtitle" color={colors.success} style={styles.center}>מצוין! ✓</AppText>}
+      {result === 'right' && <AppText variant="subtitle" color={colors.successText} style={styles.center}>מצוין! ✓</AppText>}
 
       {/* האותיות לבחירה */}
       {!result && (

@@ -78,7 +78,8 @@ const styles = StyleSheet.create({
   notice: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.yellowSoft },
   // לחצו על תרחיש סגור: ההודעה מודגשת, כדי שיראו למה לא נפתח
   noticeStrong: { borderWidth: 2, borderColor: colors.accent },
-  cardDisabled: { opacity: 0.55 },
+  // סגור: רקע קרם ומסגרת מקווקוות במקום שקיפות (הטקסט נשאר קריא)
+  cardDisabled: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' },
   list: { gap: spacing.sm },
   card: {
     flexDirection: 'row',

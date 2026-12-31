@@ -83,17 +83,21 @@ export default function DialogueExerciseView({ exercise, checked, onAnswerChange
       <View style={styles.chat}>
         {lines.slice(0, pos).map((line, i) =>
           line.kind === 'say' ? (
-            <Pressable
-              key={i}
-              onPress={() => speakLine(line.text, { speaker: line.speaker, slow: false, onDone: () => {} })}
-              accessibilityRole="button"
-              accessibilityLabel={`השמעה: ${line.text}`}
-              style={[styles.bubble, styles.them]}
-            >
-              <AppText variant="caption" color={colors.primary}>{line.speaker} 🔊</AppText>
+            // הבועה עצמה לא כפתור (כדי שלא יהיו כפתורים בתוך כפתור): השם עם 🔊 משמיע את המשפט,
+            // וכל מילה במשפט היא כפתור נפרד שמציג תרגום
+            <View key={i} style={[styles.bubble, styles.them]}>
+              <Pressable
+                onPress={() => speakLine(line.text, { speaker: line.speaker, slow: false, onDone: () => {} })}
+                accessibilityRole="button"
+                accessibilityLabel={`השמעה: ${line.text}`}
+                hitSlop={8}
+                style={styles.speaker}
+              >
+                <AppText variant="caption" color={colors.primary}>{line.speaker} 🔊</AppText>
+              </Pressable>
               <TapText text={line.text} />
               {line.translation && <AppText variant="caption">{line.translation}</AppText>}
-            </Pressable>
+            </View>
           ) : (
             <View key={i} style={[styles.bubble, styles.you]}>
               <AppText variant="caption" color={colors.onPrimary}>אתם</AppText>
@@ -135,4 +139,5 @@ const styles = StyleSheet.create({
   them: { alignSelf: 'flex-end', backgroundColor: colors.surface, borderBottomLeftRadius: radius.sm },
   you: { alignSelf: 'flex-start', backgroundColor: colors.primary, borderBottomRightRadius: radius.sm },
   options: { gap: spacing.sm },
+  speaker: { alignSelf: 'flex-start' },
 });

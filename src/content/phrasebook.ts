@@ -1,3 +1,4 @@
+import { hash, seededRandom, shuffleWith } from './shuffleAnswers';
 import type { Exercise, LessonContent, Level } from './types';
 
 // שיחון: משפטים מוכנים לפי מצבים מהחיים. כל מצב אפשר גם לתרגל (נבנה ממנו שיעור קצר).
@@ -164,17 +165,11 @@ export const situations: Situation[] = [
   },
 ];
 
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-// בחירה מבין 3: התשובה הנכונה ועוד שתיים מאותו מצב
+// בחירה מבין 3: התשובה הנכונה ועוד שתיים מאותו מצב.
+// הערבוב קבוע לכל משפט (לפי המשפט עצמו), כדי שרענון באמצע תרגול לא יחליף את האפשרויות
 function withOptions(answer: string, others: string[]) {
+  const random = seededRandom(hash(answer));
+  const shuffle = <T,>(items: T[]) => shuffleWith(items, random);
   const options = shuffle([answer, ...shuffle(others.filter((o) => o !== answer)).slice(0, 2)]);
   return { options, correctIndex: options.indexOf(answer) };
 }

@@ -143,7 +143,7 @@ export default function NumbersGameScreen() {
           התשובה: <AppText variant="subtitle">{round.answer}</AppText>
         </AppText>
       )}
-      {result === 'right' && <AppText variant="subtitle" color={colors.success} style={styles.center}>מדויק! ✓</AppText>}
+      {result === 'right' && <AppText variant="subtitle" color={colors.successText} style={styles.center}>מדויק! ✓</AppText>}
 
       {result ? (
         <Button title={index + 1 === rounds.length ? 'לתוצאה' : 'הבא'} onPress={next} />

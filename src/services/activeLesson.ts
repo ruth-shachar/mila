@@ -19,6 +19,7 @@ export type ActiveLesson = {
   earned: number; // נקודות שנצברו בשיעור הזה עד עכשיו
   comboEarned?: number; // מתוכן: בונוס רצף (בשביל הפירוק במסך הסיום)
   repeatIds: string[]; // תרגילים שטעו בהם ויחזרו בסוף השיעור
+  seed?: number; // מבחן: איזה ערבוב של שאלות (כדי שרענון יראה בדיוק את אותן שאלות)
 };
 
 function storage(): Storage | undefined {

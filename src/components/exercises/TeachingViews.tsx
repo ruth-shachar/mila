@@ -89,7 +89,9 @@ export function WordsCardView({ exercise }: { exercise: WordsExercise }) {
               key={w.en}
               onPress={() => tap(w.en)}
               accessibilityRole="button"
-              accessibilityLabel={`${w.en}, ${w.he}`}
+              // לפני ההיפוך: רק המילה באנגלית והוראה (בלי לגלות את התרגום). אחרי ההיפוך: גם התרגום
+              accessibilityLabel={isFlipped ? `${w.en}: ${w.he}` : `${w.en}. כרטיס מילה, לחצו כדי לשמוע ולהפוך לתרגום`}
+              accessibilityState={{ expanded: isFlipped }}
               style={({ pressed }) => [styles.wordCard, isFlipped && styles.wordCardFlipped, pressed && styles.pressed]}
             >
               {w.emoji && <AppText style={styles.wordEmoji}>{w.emoji}</AppText>}

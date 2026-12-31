@@ -135,7 +135,7 @@ export default function HomeScreen() {
           <LeoAvatar size={30} worn={wornItems(learner)} />
           {newItems > 0 && (
             <View style={styles.leoBadge}>
-              <AppText variant="caption" color={colors.onPrimary}>✨{newItems}</AppText>
+              <AppText variant="caption" color={colors.onAccent}>✨{newItems}</AppText>
             </View>
           )}
         </Pressable>
@@ -370,7 +370,8 @@ const styles = StyleSheet.create({
   },
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   chip: {
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    // שכבה כהה (ולא בהירה) מתחת לטקסט הלבן, כדי שהניגודיות תספיק
+    backgroundColor: 'rgba(0,0,0,0.2)',
     borderRadius: radius.pill,
     paddingVertical: spacing.xs,
     paddingHorizontal: spacing.md,

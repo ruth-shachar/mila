@@ -170,6 +170,7 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange, o
             onChangeText={changeTyped}
             editable={!checked}
             placeholder="Type the sentence…"
+            maxLength={200}
             placeholderTextColor={colors.textMuted}
             autoCapitalize="none"
             autoCorrect={false}
@@ -241,6 +242,15 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange, o
         <View style={[styles.note, styles.noteMissed]}>
           <AppText>{error}</AppText>
         </View>
+      )}
+
+      {/* הקלדה במקום דיבור: גלוי מההתחלה, לא רק אחרי שהמיקרופון נחסם */}
+      {!locked && !typing && !micBlocked && (
+        <Pressable onPress={startTyping} accessibilityRole="button" hitSlop={8}>
+          <AppText variant="caption" color={colors.primary} style={styles.center}>
+            ⌨️ אין מיקרופון? אפשר להקליד
+          </AppText>
+        </Pressable>
       )}
 
       {/* דילוג, למשל כשנמצאים במקום ציבורי */}

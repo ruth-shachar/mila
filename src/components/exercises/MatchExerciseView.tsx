@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
 import type { MatchExercise } from '../../content/types';
+import { hash, seededRandom } from '../../content/shuffleAnswers';
 import { speakEnglish } from '../../services/speech';
 import { colors, ltrRow, radius, spacing } from '../../theme/theme';
 
@@ -19,11 +20,11 @@ type TileState = 'idle' | 'selected' | 'matched' | 'wrong';
 // כמה זמן (באלפיות שנייה) הטעות נשארת צבועה לפני שהיא מתאפסת
 const WRONG_FLASH_MS = 600;
 
-// מחזיר את המספרים 0..n-1 בסדר מעורבב
-function shuffledIndexes(n: number): number[] {
+// מחזיר את המספרים 0..n-1 בסדר מעורבב (לפי מחולל נתון)
+function shuffledIndexes(n: number, random: () => number): number[] {
   const result = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
@@ -33,12 +34,14 @@ function shuffledIndexes(n: number): number[] {
 export default function MatchExerciseView({ exercise, checked, onAnswerChange, onInput, silent = false }: Props) {
   const total = exercise.pairs.length;
   // הסדר של כל עמודה, מעורבב פעם אחת כשהתרגיל עולה
-  const [enOrder] = useState(() => shuffledIndexes(total));
+  // הערבוב קבוע לכל תרגיל (לפי המזהה שלו), כדי שרענון באמצע שיעור לא יחליף את הסדר
+  const [random] = useState(() => seededRandom(hash(exercise.id)));
+  const [enOrder] = useState(() => shuffledIndexes(total, random));
   // העמודה העברית: מערבבים עד שאף תרגום לא עומד בדיוק מול המילה שלו (אחרת התשובה גלויה)
   const [heOrder] = useState(() => {
-    let order = shuffledIndexes(total);
+    let order = shuffledIndexes(total, random);
     for (let tries = 0; tries < 50 && total > 1 && order.some((p, i) => p === enOrder[i]); tries++) {
-      order = shuffledIndexes(total);
+      order = shuffledIndexes(total, random);
     }
     return order;
   });
@@ -175,7 +178,8 @@ const styles = StyleSheet.create({
   },
   idle: {},
   selected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
-  matched: { borderColor: colors.success, backgroundColor: colors.successSoft, opacity: 0.6 },
+  // זוג שהותאם: ירוק רך, בלי שקיפות (כדי שהטקסט יישאר קריא)
+  matched: { borderColor: colors.success, backgroundColor: colors.successSoft },
   wrong: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   pressed: { opacity: 0.7 },
   tileText: { textAlign: 'center' },

@@ -5,7 +5,7 @@ import { pronunciationLessons } from './pronunciation';
 import { phrasebookLesson, situations } from './phrasebook';
 import { storyLessons } from './stories';
 import { podcastLessons } from './podcasts';
-import { buildUnitTest } from './tests';
+import { buildUnitTest, testIdFor } from './tests';
 import { bankTopics } from './bank';
 import { lessonFacts } from './facts';
 import { unit as a1u1 } from './units/a1-u1';
@@ -137,7 +137,14 @@ export function getExercise(id: string): Exercise | undefined {
 const phrasebookLessons: LessonContent[] = situations.map((s) => phrasebookLesson(s.id) as LessonContent);
 
 // מבחן סוף יחידה לכל יחידה (השאלות נבחרות כשהאפליקציה עולה)
-export const unitTests: LessonContent[] = units.map(buildUnitTest);
+// (לרשימה במפה. כשנכנסים למבחן בונים אותו עם seed משלו, ראו buildTestLesson)
+export const unitTests: LessonContent[] = units.map((u) => buildUnitTest(u));
+
+// מבחן עם seed מסוים: אותו seed = אותן שאלות באותו סדר (רענון באמצע המבחן לא משנה כלום)
+export function buildTestLesson(testId: string, seed: number): LessonContent | undefined {
+  const unit = units.find((u) => testIdFor(u.id) === testId);
+  return unit && shuffleLesson(buildUnitTest(unit, seed));
+}
 
 // שיעורים שלא שייכים ליחידות: סיפורים, הגייה ומבחנים
 function extraLessons(): LessonContent[] {

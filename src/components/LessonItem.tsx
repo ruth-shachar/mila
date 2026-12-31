@@ -11,10 +11,11 @@ type Props = {
   lesson: LessonContent;
   status: LessonStatus;
   onPress?: () => void;
+  lockedReason?: string; // נעול: מה פותח אותו (מוצג במקום רק מנעול)
 };
 
 // שורה אחת ברשימת השיעורים.
-export default function LessonItem({ lesson, status, onPress }: Props) {
+export default function LessonItem({ lesson, status, onPress, lockedReason }: Props) {
   const isCurrent = status === 'current';
   const isLocked = status === 'locked';
 
@@ -37,6 +38,7 @@ export default function LessonItem({ lesson, status, onPress }: Props) {
           {lesson.title}
         </AppText>
         <AppText variant="caption">{lesson.subtitle}</AppText>
+        {isLocked && lockedReason && <AppText variant="caption" color={colors.text}>🔒 {lockedReason}</AppText>}
       </View>
     </Pressable>
   );
@@ -55,7 +57,8 @@ const styles = StyleSheet.create({
   },
   // השיעור הנוכחי: רקע טורקיז רך ומסגרת טורקיז
   current: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
-  locked: { opacity: 0.5 },
+  // נעול: רקע קרם ומסגרת מקווקוות במקום שקיפות (הטקסט נשאר קריא)
+  locked: { backgroundColor: colors.background, borderColor: colors.border, borderStyle: 'dashed' },
   pressed: { opacity: 0.8 },
   // מעבר עכבר (במחשב)
   hover: { borderColor: colors.primarySoft, transform: [{ translateY: -2 }], boxShadow: '0 8px 18px rgba(15, 23, 42, 0.08)' },

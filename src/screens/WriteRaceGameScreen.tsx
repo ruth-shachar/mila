@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View, type TextStyle } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
@@ -148,6 +148,7 @@ export default function WriteRaceGameScreen() {
         autoCorrect={false}
         spellCheck={false}
         placeholder="Type in English…"
+        maxLength={200}
         placeholderTextColor={colors.textMuted}
         onSubmitEditing={check}
         submitBehavior="submit"
@@ -159,7 +160,7 @@ export default function WriteRaceGameScreen() {
       {result && (
         <View style={styles.feedback}>
           <WriteFeedback result={result} />
-          <AppText variant="subtitle" color={colors.primary} style={englishText}>{result.answer}</AppText>
+          <AppText variant="subtitle" color={colors.primary} style={[englishText, styles.breakAnywhere]}>{result.answer}</AppText>
         </View>
       )}
 
@@ -193,4 +194,6 @@ const styles = StyleSheet.create({
   },
   inputWrong: { borderColor: colors.accent },
   feedback: { gap: spacing.sm },
+  // טקסט ארוך בלי רווחים נשבר בתוך הכרטיס
+  breakAnywhere: { overflowWrap: 'anywhere', wordBreak: 'break-word' } as TextStyle,
 });
