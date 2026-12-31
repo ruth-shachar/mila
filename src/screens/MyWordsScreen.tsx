@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../components/AppText';
@@ -6,7 +6,11 @@ import Button from '../components/Button';
 import Screen from '../components/Screen';
 import SpeakButton from '../components/SpeakButton';
 import { useLearner } from '../state/LearnerContext';
+import type { MyWord } from '../services/progress';
 import { colors, englishText, radius, spacing } from '../theme/theme';
+
+// כמה זמן מוצג "בטלו" אחרי מחיקה
+const UNDO_MS = 6000;
 
 // המילים שלי: מחברת מילים שמתמלאת לבד מהשיעורים, ומהמילים שמוסיפים בלחיצה.
 // מילה שטעו בה מסומנת "קשה", ואפשר לתרגל את המילים, קודם את הקשות.
@@ -14,13 +18,43 @@ export default function MyWordsScreen() {
   const navigation = useNavigation();
   const learner = useLearner();
   const [onlyHard, setOnlyHard] = useState(false);
+  // המילה האחרונה שנמחקה: מוצגת הודעה עם "בטלו" לכמה שניות
+  const [removed, setRemoved] = useState<MyWord | null>(null);
+
+  // ההודעה נעלמת אחרי 6 שניות
+  useEffect(() => {
+    if (!removed) return undefined;
+    const timer = setTimeout(() => setRemoved(null), UNDO_MS);
+    return () => clearTimeout(timer);
+  }, [removed]);
+
+  function remove(word: MyWord) {
+    learner.removeWord(word.en);
+    setRemoved(word);
+  }
+
+  function undo() {
+    if (removed) learner.restoreWord(removed);
+    setRemoved(null);
+  }
 
   const all = Object.values(learner.myWords).sort((a, b) => b.wrong - a.wrong || a.en.localeCompare(b.en));
   const hard = all.filter((w) => w.wrong > 0);
   const shown = onlyHard ? hard : all;
 
+  const undoBar = removed ? (
+    <View style={styles.undoBar} accessibilityLiveRegion="polite">
+      <AppText style={styles.flex} color={colors.onPrimary}>
+        המילה {removed.en} נמחקה
+      </AppText>
+      <Pressable onPress={undo} accessibilityRole="button" hitSlop={8} style={styles.undoButton}>
+        <AppText variant="subtitle" color={colors.primary}>בטלו</AppText>
+      </Pressable>
+    </View>
+  ) : undefined;
+
   return (
-    <Screen>
+    <Screen footer={undoBar}>
       <Pressable onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="סגירה" hitSlop={12}>
         <AppText variant="subtitle" color={colors.textMuted}>✕</AppText>
       </Pressable>
@@ -71,7 +105,7 @@ export default function MyWordsScreen() {
             </View>
           )}
           <SpeakButton text={w.en} size={36} />
-          <Pressable onPress={() => learner.removeWord(w.en)} accessibilityRole="button" accessibilityLabel={`מחיקת ${w.en}`} hitSlop={8}>
+          <Pressable onPress={() => remove(w)} accessibilityRole="button" accessibilityLabel={`מחיקת ${w.en}`} hitSlop={8}>
             <AppText variant="caption" color={colors.textMuted}>✕</AppText>
           </Pressable>
         </View>
@@ -102,5 +136,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   emoji: { fontSize: 26, lineHeight: 34 },
+  undoBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.primaryDark,
+  },
+  undoButton: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, backgroundColor: colors.surface },
   hardBadge: { backgroundColor: colors.accentSoft, borderRadius: radius.pill, paddingHorizontal: spacing.sm },
 });

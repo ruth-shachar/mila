@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { RouteProp, StackActions, useNavigation, useRoute } from '@react-navigation/native';
 import AppText from '../components/AppText';
 import Screen from '../components/Screen';
 import Button from '../components/Button';
 import ProgressBar from '../components/ProgressBar';
 import ExerciseView from '../components/exercises/ExerciseView';
 import LessonTipView from '../components/LessonTipView';
-import { getLesson, getUnit, units } from '../content';
+import { getLesson, getUnit, nextLessonAfter, units } from '../content';
 import { useLearner } from '../state/LearnerContext';
 import { buildReviewLesson, XP } from '../services/progress';
 import { achievements, isUnlocked, unlockedIds } from '../services/achievements';
@@ -129,6 +129,10 @@ export default function LessonScreen() {
   const [viewIndex, setViewIndex] = useState<number | null>(null);
   const [earned, setEarned] = useState(resume?.earned ?? 0);
   const [lastGain, setLastGain] = useState(0);
+  // פירוק הנקודות (בשביל ההסבר במסך הסיום): כמה מבונוס רצף, כמה מבונוס הסיום, וכמה רצף בתרגיל האחרון
+  const [comboEarned, setComboEarned] = useState(resume?.comboEarned ?? 0);
+  const [finishBonus, setFinishBonus] = useState(0);
+  const [lastCombo, setLastCombo] = useState(0);
   // reaction = המשפט במשוב (נבחר באקראי בזמן הבדיקה)
   const [reaction, setReaction] = useState('');
   // ההישגים שכבר היו פתוחים בהתחלה, כדי להראות בסוף מה חדש
@@ -147,9 +151,10 @@ export default function LessonScreen() {
       correctCount,
       combo,
       earned,
+      comboEarned,
       repeatIds: repeats.map((e) => e.id.replace(/-again$/, '')),
     });
-  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, repeats]);
+  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, comboEarned, repeats]);
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -208,11 +213,15 @@ export default function LessonScreen() {
     setStartedAt(Date.now());
     setCombo(0);
     setEarned(0);
+    setComboEarned(0);
+    setFinishBonus(0);
     setUnlockedAtStart(unlockedIds(learner));
   }
 
   // ---------- מסך סיום ----------
   if (finished) {
+    // השיעור הבא במסלול (אם יש)
+    const nextLesson = !isSession ? nextLessonAfter(lesson.id) : undefined;
     // הישגים שנפתחו עכשיו
     const newAchievements = achievements.filter(
       (a) => isUnlocked(a, learner) && !unlockedAtStart.includes(a.id),
@@ -239,6 +248,29 @@ export default function LessonScreen() {
         </AppText>
         <View style={styles.xpBadge}>
           <AppText variant="subtitle" color={colors.onAccent}>⭐ {earned} נקודות</AppText>
+        </View>
+        {/* מאיפה הגיעו הנקודות, ואיך מרוויחים אותן */}
+        <View style={styles.scoreCard}>
+          <AppText variant="subtitle">איך צברתם את הנקודות</AppText>
+          <View style={styles.scoreRow}>
+            <AppText style={styles.flex}>✏️ תשובות</AppText>
+            <AppText>+{earned - comboEarned - finishBonus}</AppText>
+          </View>
+          {comboEarned > 0 && (
+            <View style={styles.scoreRow}>
+              <AppText style={styles.flex}>🔥 בונוס רצף</AppText>
+              <AppText>+{comboEarned}</AppText>
+            </View>
+          )}
+          {finishBonus > 0 && (
+            <View style={styles.scoreRow}>
+              <AppText style={styles.flex}>{isSession ? '🏁 סיום הסבב' : correctCount === questionCount ? '🏁 סיום שיעור + בונוס בלי טעויות' : '🏁 סיום השיעור'}</AppText>
+              <AppText>+{finishBonus}</AppText>
+            </View>
+          )}
+          <AppText variant="caption">
+            {`תשובה נכונה: ${XP.correct} · ניסיון: ${XP.tried} · מהתשובה הנכונה השלישית ברצף: עוד ${XP.comboBonus} · סיום שיעור בפעם הראשונה: ${XP.lesson}, ובלי טעויות עוד ${XP.perfect}. שלב שכבר קיבלתם עליו נקודות לא נותן אותן שוב.`}
+          </AppText>
         </View>
         {newAchievements.map((a) => (
           <View key={a.id} style={styles.achievement}>
@@ -281,9 +313,20 @@ export default function LessonScreen() {
               }}
             />
           )}
+          {/* שיעור מהמסלול: הכפתור הראשי ממשיך לשיעור הבא, ובסוף יחידה חוזרים למסלול */}
+          {!isSession && !(isTest && !testPassed) && (
+            nextLesson ? (
+              <Button
+                title={`השיעור הבא: ${nextLesson.title} ←`}
+                onPress={() => navigation.dispatch(StackActions.replace('Lesson', { lessonId: nextLesson.id }))}
+              />
+            ) : (
+              <Button title="🗺️ למסלול" onPress={() => navigation.navigate('Tabs', { screen: 'Map' })} />
+            )
+          )}
           <Button
             title={isSession ? 'סגירה' : 'לחזרה לבית'}
-            variant={isPractice ? 'secondary' : 'primary'}
+            variant={isPractice || (!isSession && !(isTest && !testPassed)) ? 'secondary' : 'primary'}
             onPress={() => navigation.goBack()}
           />
           {!isSession && <Button title="לתרגל שוב" variant="secondary" onPress={restart} />}
@@ -315,6 +358,8 @@ export default function LessonScreen() {
 
   // ---------- תרגיל ----------
   const exercise = steps[index];
+  // האם יציאה עכשיו מאבדת משהו (ואז שואלים קודם)
+  const exitLoses = isSession ? index > 0 || answer !== null : answer !== null && !checked;
   // האם זה תרגיל שחוזר לתיקון טעות (לא נספר בציון)
   const isRepeat = index >= lesson.exercises.length;
   const viewed = viewIndex !== null ? steps[viewIndex] : undefined;
@@ -352,7 +397,10 @@ export default function LessonScreen() {
     // ובונוס הרצף רק כשהשלב נותן נקודות בפעם הראשונה. (בסבבי חזרה ותרגול: כמו תמיד)
     const already = isSession ? 0 : (learner.stageXp[stageKey] ?? 0);
     const baseGain = Math.max(0, base - already);
-    const gain = baseGain + (isCorrect && streak >= 3 && already === 0 ? XP.comboBonus : 0);
+    const comboPart = isCorrect && streak >= 3 && already === 0 ? XP.comboBonus : 0;
+    const gain = baseGain + comboPart;
+    setLastCombo(comboPart);
+    setComboEarned(comboEarned + comboPart);
     if (!isSession && baseGain > 0) learner.stageAwarded(stageKey, base);
     setCombo(streak);
     setLastGain(gain);
@@ -375,6 +423,7 @@ export default function LessonScreen() {
       const firstTime = !learner.completedLessonIds.includes(lesson?.id ?? '');
       const bonus = isSession ? XP.session : firstTime ? XP.lesson + (perfect ? XP.perfect : 0) : 0;
       setEarned(earned + bonus);
+      setFinishBonus(bonus);
       learner.earnXp(bonus, perfect);
       playSound('finish');
       if (lessonId) clearActiveLesson(lessonId);
@@ -489,7 +538,9 @@ export default function LessonScreen() {
               {reaction}
             </AppText>
             {lastGain > 0 ? (
-              <AppText variant="caption" color={colors.text}>+{lastGain} ⭐</AppText>
+              <AppText variant="caption" color={colors.text}>
+                +{lastGain} ⭐{lastCombo > 0 ? ` (כולל ${lastCombo} בונוס רצף)` : ''}
+              </AppText>
             ) : (
               <AppText variant="caption" color={colors.textMuted}>⭐ כבר נספר</AppText>
             )}
@@ -548,8 +599,9 @@ export default function LessonScreen() {
         <View style={styles.top}>
           <View style={styles.topRow}>
             <Pressable
-              // באמצע שיעור: שואלים קודם, כדי לא לאבד התקדמות בטעות
-              onPress={() => (index > 0 ? setConfirmExit(true) : navigation.goBack())}
+              // שואלים רק כשיש מה לאבד: בשיעור, תשובה שנבחרה ועוד לא נבדקה (המיקום עצמו נשמר).
+              // בסבב חזרה/תרגול (שלא נשמר): כשכבר התחילו
+              onPress={() => (exitLoses ? setConfirmExit(true) : navigation.goBack())}
               accessibilityRole="button"
               accessibilityLabel="יציאה מהשיעור"
               hitSlop={12}
@@ -581,8 +633,12 @@ export default function LessonScreen() {
 
         {confirmExit && (
           <View style={styles.exitBox}>
-            <AppText variant="subtitle">לצאת מהשיעור?</AppText>
-            <AppText variant="caption" color={colors.text}>ההתקדמות בשיעור הזה לא תישמר.</AppText>
+            <AppText variant="subtitle">{isSession ? (isReview ? 'לצאת מהחזרה?' : 'לצאת מהתרגול?') : 'לצאת מהשיעור?'}</AppText>
+            <AppText variant="caption" color={colors.text}>
+              {isSession
+                ? 'הכוכבים שצברתם נשמרו, אבל הסבב הזה לא יישמר ובפעם הבאה יתחיל סבב חדש.'
+                : 'ההתקדמות נשמרה ותמשיכו מאותו שלב. רק התשובה שבחרתם ועוד לא בדקתם לא תישמר.'}
+            </AppText>
             <View style={styles.exitButtons}>
               <View style={styles.flex}>
                 <Button title="להישאר" onPress={() => setConfirmExit(false)} />
@@ -591,10 +647,8 @@ export default function LessonScreen() {
                 <Button
                   title="לצאת"
                   variant="secondary"
-                  onPress={() => {
-                    if (lessonId) clearActiveLesson(lessonId);
-                    navigation.goBack();
-                  }}
+                  // לא מוחקים את המיקום השמור: חוזרים לשיעור וממשיכים מאותו שלב
+                  onPress={() => navigation.goBack()}
                 />
               </View>
             </View>
@@ -669,6 +723,8 @@ const styles = StyleSheet.create({
   exitBox: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.accentSoft },
   exitButtons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
   feedbackTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  scoreCard: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface },
+  scoreRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   xpBadge: {
     alignSelf: 'center',
     backgroundColor: colors.accent,

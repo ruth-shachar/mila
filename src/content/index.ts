@@ -1,6 +1,6 @@
 import { shuffleExercise, shuffleLesson } from './shuffleAnswers';
-import { levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
-import { allGrammar } from './grammar';
+import { LEVELS, levelBelow, type Exercise, type Level, type LessonContent, type UnitContent } from './types';
+import { allGrammar, grammarFor } from './grammar';
 import { pronunciationLessons } from './pronunciation';
 import { phrasebookLesson, situations } from './phrasebook';
 import { storyLessons } from './stories';
@@ -73,6 +73,27 @@ export const units: UnitContent[] = [a1u1, a1u2, a1u3, a1u4, a2u1, a2u2, a2u3, b
 }));
 
 // מחזיר יחידה לפי המזהה שלה
+// השיעור הבא במסלול אחרי שיעור מסוים: הבא באותה יחידה, או נושא הדקדוק הבא באותה רמה.
+// בסוף יחידה (או בסוף נושאי הדקדוק של הרמה) אין "הבא", וחוזרים למסלול.
+export function nextLessonAfter(lessonId: string): { id: string; title: string } | undefined {
+  for (const unit of units) {
+    const i = unit.lessons.findIndex((l) => l.id === lessonId);
+    if (i >= 0) {
+      const next = unit.lessons[i + 1];
+      return next && getLesson(next.id) ? { id: next.id, title: next.title } : undefined;
+    }
+  }
+  for (const level of LEVELS) {
+    const topics = grammarFor(level);
+    const i = topics.findIndex((t) => t.id === lessonId);
+    if (i >= 0) {
+      const next = topics[i + 1];
+      return next ? { id: next.id, title: next.title } : undefined;
+    }
+  }
+  return undefined;
+}
+
 export function getUnit(id: string): UnitContent | undefined {
   return units.find((u) => u.id === id);
 }

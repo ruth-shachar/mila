@@ -85,7 +85,23 @@ export default function WelcomeScreen() {
             accessibilityLabel="השם שלכם"
           />
         </View>
-        <Button title="בואו נתחיל" onPress={() => setStep(1)} />
+        {/* צריך שם כדי להמשיך, או לבחור במפורש להמשיך בלי שם */}
+        <Button title="בואו נתחיל" disabled={!profile.name.trim()} onPress={() => setStep(1)} />
+        {!profile.name.trim() && (
+          <AppText variant="caption" style={styles.center}>כתבו את השם שלכם כדי להמשיך</AppText>
+        )}
+        <Pressable
+          onPress={() => {
+            setProfile({ ...profile, name: '' });
+            setStep(1);
+          }}
+          accessibilityRole="button"
+          hitSlop={8}
+        >
+          <AppText variant="caption" color={colors.primary} style={styles.center}>
+            המשיכו בלי שם
+          </AppText>
+        </Pressable>
       </Screen>
     );
   }

@@ -165,7 +165,7 @@ export default function ChatScreen() {
             <View style={styles.themRow}>
               <AppText style={styles.smallAvatar}>{member.emoji}</AppText>
               <View style={[styles.bubble, styles.them]}>
-                <AppText color={colors.textMuted}>{member.name} כותב/ת…</AppText>
+                <AppText color={colors.textMuted}>{member.name} {member.voice === 'f' ? 'כותבת' : 'כותב'}…</AppText>
               </View>
             </View>
           )}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
 import Screen from '../components/Screen';
@@ -102,7 +102,7 @@ export default function ProfileScreen() {
                 {learner.streakFreezes} מתוך {MAX_FREEZES} הגנות רצף
               </AppText>
               <AppText variant="caption" color={colors.text}>
-                פספסת יום? הקרח שומר על הרצף. כל {FREEZE_EVERY} ימים ברצף מקבלים קרח חדש.
+                פספסתם יום? הקרח שומר על הרצף. כל {FREEZE_EVERY} ימים ברצף מקבלים קרח חדש.
               </AppText>
             </View>
           </View>
@@ -194,12 +194,43 @@ export default function ProfileScreen() {
           )}
         </Card>
 
-        {/* איפוס כל ההתקדמות (חוזרים למסך הפתיחה) */}
-        <Button
-          title={confirmReset ? 'בטוחים? לחצו שוב כדי למחוק הכול' : 'איפוס ההתקדמות'}
-          variant="secondary"
-          onPress={() => (confirmReset ? learner.resetProgress() : setConfirmReset(true))}
-        />
+        {/* אזור מסוכן: איפוס כל ההתקדמות, מופרד מהכפתורים הרגילים ודורש אישור בחלון נפרד */}
+        <View style={styles.danger}>
+          <AppText variant="subtitle" color={colors.accentDark}>⚠️ אזור מסוכן</AppText>
+          <AppText variant="caption" color={colors.text}>
+            איפוס מוחק את כל ההתקדמות במכשיר הזה ומחזיר למסך הפתיחה.
+          </AppText>
+          <Pressable
+            onPress={() => setConfirmReset(true)}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.dangerButton, pressed && styles.pressed]}
+          >
+            <AppText variant="subtitle" color={colors.accentDark}>איפוס ההתקדמות</AppText>
+          </Pressable>
+        </View>
+
+        <Modal visible={confirmReset} transparent animationType="fade" onRequestClose={() => setConfirmReset(false)}>
+          <View style={styles.modalBackdrop}>
+            <View style={styles.modalCard} accessibilityViewIsModal>
+              <AppText variant="title" color={colors.accentDark}>למחוק את כל ההתקדמות?</AppText>
+              <AppText>זה יימחק מהמכשיר הזה, ואי אפשר לבטל:</AppText>
+              <AppText variant="caption" color={colors.text}>
+                • השיעורים שסיימתם והרמה{'\n'}• הכוכבים, הרצף והקרח{'\n'}• המילים שלי וכרטיסי החזרה{'\n'}• ההישגים, התעודות והשיאים במשחקים{'\n'}• ההעדפות מהשאלון
+              </AppText>
+              <Button title="ביטול, להשאיר הכול" onPress={() => setConfirmReset(false)} />
+              <Pressable
+                onPress={() => {
+                  setConfirmReset(false);
+                  learner.resetProgress();
+                }}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.dangerButton, styles.dangerSolid, pressed && styles.pressed]}
+              >
+                <AppText variant="subtitle" color={colors.onAccent}>כן, למחוק הכול</AppText>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
           </View>
         </View>
       </Screen>
@@ -228,6 +259,26 @@ const styles = StyleSheet.create({
   freezeEmoji: { fontSize: 30, lineHeight: 40 },
   certRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs },
   certEmoji: { fontSize: 24, lineHeight: 32 },
+  danger: {
+    gap: spacing.xs,
+    marginTop: spacing.lg,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.accent,
+    borderStyle: 'dashed',
+  },
+  dangerButton: {
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.accentDark,
+  },
+  dangerSolid: { backgroundColor: colors.accentDark },
+  pressed: { opacity: 0.8 },
+  modalBackdrop: { flex: 1, backgroundColor: 'rgba(15, 23, 42, 0.55)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+  modalCard: { width: '100%', maxWidth: 420, gap: spacing.sm, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   badge: {
     width: '31%',

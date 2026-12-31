@@ -9,11 +9,11 @@ import ProgressBar from '../components/ProgressBar';
 import Screen from '../components/Screen';
 import ExerciseView from '../components/exercises/ExerciseView';
 import { levelInfo } from '../content/levels';
-import { nextStep, questionsFor } from '../content/placement';
+import { nextStep, PASS_SCORE, questionsFor } from '../content/placement';
 import { focusOptions, goalOptions } from '../content/preferences';
 import { LEVELS, type Level } from '../content/types';
 import { useLearner } from '../state/LearnerContext';
-import { colors, spacing } from '../theme/theme';
+import { colors, radius, spacing } from '../theme/theme';
 
 // מבחן מיון מסתגל: בודקים רמה אחת בכל פעם (4 שאלות),
 // עולים כל עוד מצליחים ויורדים אם קשה מדי. ככה המבחן קצר, ומי שמתקדם/ת לא עונה על שאלות קלות.
@@ -32,6 +32,8 @@ export default function PlacementScreen() {
   const [blockScore, setBlockScore] = useState(0); // נכונות ברמה הנוכחית
   const [scores, setScores] = useState<Partial<Record<Level, number>>>({}); // תוצאות של רמות שנבדקו
   const [result, setResult] = useState<Level>('A1');
+  // הרמה שבחרו להתחיל בה (ברירת מחדל: המומלצת). אפשר לבחור כל רמה
+  const [chosen, setChosen] = useState<Level>('A1');
   const [answered, setAnswered] = useState(0); // כמה שאלות נענו בסך הכול
 
   const questions = questionsFor(level);
@@ -66,6 +68,7 @@ export default function PlacementScreen() {
       setBlockScore(0);
     } else {
       setResult(step.result);
+      setChosen(step.result);
       const correct = Object.values(newScores).reduce((sum, s) => sum + (s ?? 0), 0);
       learner.recordPlacement(step.result, correct, answered + 1);
       setStage('result');
@@ -105,7 +108,6 @@ export default function PlacementScreen() {
   // ---------- תוצאה ----------
   if (stage === 'result') {
     const info = levelInfo[result];
-    const lower = LEVELS[LEVELS.indexOf(result) - 1];
     const goal = goalOptions.find((g) => g.id === onboarding?.goal);
     const focus = focusOptions.find((f) => f.id === onboarding?.focus);
     return (
@@ -115,20 +117,47 @@ export default function PlacementScreen() {
         <AppText variant="title" color={colors.primary}>
           {result} · {info.name}
         </AppText>
+        <AppText>{info.description}</AppText>
+
+        {/* התוצאות בכל הרמות. אפשר לבחור כל רמה, והמומלצת מסומנת */}
         <Card>
-          <AppText>{info.description}</AppText>
+          <AppText variant="subtitle">התוצאות לפי רמה</AppText>
           <AppText variant="caption">
-            {LEVELS.filter((l) => scores[l] !== undefined)
-              .map((l) => `${l}: ${scores[l]}/4`)
-              .join(' · ')}
+            עוברים רמה עם {PASS_SCORE} תשובות נכונות מתוך 4. אפשר לבחור גם רמה אחרת.
           </AppText>
+          {LEVELS.map((l) => {
+            const score = scores[l];
+            const passed = score !== undefined && score >= PASS_SCORE;
+            const on = chosen === l;
+            return (
+              <Pressable
+                key={l}
+                onPress={() => setChosen(l)}
+                accessibilityRole="radio"
+                aria-checked={on}
+                accessibilityLabel={`${l}${l === result ? ', מומלץ' : ''}`}
+                style={[styles.levelChoice, on && styles.levelChoiceOn]}
+              >
+                <AppText variant="subtitle" color={on ? colors.primary : colors.text}>{l}</AppText>
+                <AppText variant="caption" style={styles.flex}>{levelInfo[l].name}</AppText>
+                {l === result && (
+                  <View style={styles.recBadge}>
+                    <AppText variant="caption" color={colors.onAccent}>⭐ מומלץ</AppText>
+                  </View>
+                )}
+                <AppText variant="caption" color={passed ? colors.successDark : colors.textMuted}>
+                  {score === undefined ? 'לא נבדק' : `${score}/4 ${passed ? '✓' : '✗'}`}
+                </AppText>
+              </Pressable>
+            );
+          })}
         </Card>
 
         {/* התוכנית האישית (רק בשאלון הפתיחה) */}
         {onboarding && (
           <Card>
             <AppText variant="subtitle">התוכנית שלכם</AppText>
-            <AppText>📍 מתחילים ברמה {result}, בלי לחזור על מה שכבר יודעים</AppText>
+            <AppText>📍 מתחילים ברמה {chosen}, בלי לחזור על מה שכבר יודעים</AppText>
             {goal && (
               <AppText>
                 {goal.emoji} מטרה: {goal.label}
@@ -143,8 +172,7 @@ export default function PlacementScreen() {
           </Card>
         )}
 
-        <Button title={`מתחילים ב-${result}!`} onPress={() => startAt(result)} />
-        {lower && <Button title={`להתחיל דווקא ב-${lower}`} variant="secondary" onPress={() => startAt(lower)} />}
+        <Button title={`מתחילים ב-${chosen}!`} onPress={() => startAt(chosen)} />
       </Screen>
     );
   }
@@ -167,7 +195,7 @@ export default function PlacementScreen() {
       <ExerciseView key={question.exercise.id} exercise={question.exercise} checked={false} onAnswerChange={setAnswer} />
 
       <Button title="הבא" disabled={answer === null} onPress={() => next()} />
-      <Button title="לא יודע/ת" variant="secondary" onPress={() => next(true)} />
+      <Button title="לא יודעים" variant="secondary" onPress={() => next(true)} />
     </Screen>
   );
 }
@@ -177,4 +205,15 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
   levelRow: { flexDirection: 'row', gap: spacing.sm },
+  levelChoice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.border,
+  },
+  levelChoiceOn: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+  recBadge: { backgroundColor: colors.accent, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 },
 });

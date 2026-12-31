@@ -54,7 +54,7 @@ export const scenarios: Scenario[] = [
     partner: 'Kate',
     emoji: '💼',
     title: 'ראיון עבודה',
-    description: 'קייט מראיינת אותך לעבודה בבית הקפה',
+    description: 'קייט מראיינת אתכם לעבודה בבית הקפה',
     minLevel: 'B1',
     opening: { en: 'Thanks for coming in. So, tell me a little about yourself.', he: 'תודה שבאת. אז, ספר/י לי קצת על עצמך.' },
   },

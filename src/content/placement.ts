@@ -172,8 +172,18 @@ export function questionsFor(level: Level): PlacementQuestion[] {
     .map((q) => ({ ...q, exercise: shuffleExercise(q.exercise) as ChoiceExercise | FillExercise }));
 }
 
+// הרמה המומלצת: הרמה הגבוהה ביותר שעברו (3 מתוך 4 לפחות).
+// לא עברו אף רמה: הרמה הכי נמוכה (A1), ממנה מתחילים.
+export function recommendedLevel(scores: Partial<Record<Level, number>>): Level {
+  const passed = LEVELS.filter((l) => (scores[l] ?? -1) >= PASS_SCORE);
+  return passed.length ? passed[passed.length - 1] : LEVELS[0];
+}
+
 // scores = כמה נכונות בכל רמה שנבדקה. current = הרמה שסיימו עכשיו.
 // מחזיר את הרמה הבאה לבדיקה, או את התוצאה הסופית.
+// עברו: עולים לבדוק את הרמה שמעל (אם עוד לא נבדקה).
+// נכשלו: אם עוד לא עברו אף רמה מתחת, יורדים לבדוק את הרמה שמתחת.
+// התוצאה תמיד רמה שעברו בפועל, ולא רמה שנכשלו בה.
 export function nextStep(
   scores: Partial<Record<Level, number>>,
   current: Level,
@@ -182,11 +192,11 @@ export function nextStep(
   const score = scores[current] ?? 0;
   if (score >= PASS_SCORE) {
     const up = LEVELS[i + 1];
-    if (!up) return { result: current }; // עברו את הרמה הכי גבוהה
-    if (scores[up] !== undefined) return { result: up }; // כבר נכשלו ברמה שמעל
-    return { test: up };
+    if (up && scores[up] === undefined) return { test: up };
+    return { result: recommendedLevel(scores) };
   }
   const down = LEVELS[i - 1];
-  if (score <= 1 && down && scores[down] === undefined) return { test: down };
-  return { result: current };
+  const passedBelow = LEVELS.slice(0, i).some((l) => (scores[l] ?? -1) >= PASS_SCORE);
+  if (down && scores[down] === undefined && !passedBelow) return { test: down };
+  return { result: recommendedLevel(scores) };
 }

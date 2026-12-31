@@ -8,6 +8,7 @@ import {
   markDifficult,
   markLearned,
   removeMyWord,
+  type MyWord,
   wordOfExercise,
   recordChallenge,
   recordGame,
@@ -30,6 +31,7 @@ import { getUnit, storyUnitFor } from '../content';
 import { levelBelow, type Exercise, type Level } from '../content/types';
 import type { DictEntry } from '../services/dictionary';
 import type { Focus, Goal, OnboardingProfile } from '../content/preferences';
+import { clearActiveLesson } from '../services/activeLesson';
 
 // "זיכרון" משותף לכל המסכים: מי הלומד/ת ואיפה הוא/היא בתוכנית.
 // הנתונים נטענים מהמכשיר כשהאפליקציה עולה, ונשמרים בכל שינוי.
@@ -58,6 +60,8 @@ type Learner = LearnerData & {
   // המילים שלי: הוספה, מחיקה, ותוצאה על מילה (טעות = מילה קשה)
   addWord: (entry: DictEntry) => void;
   removeWord: (en: string) => void;
+  // ביטול מחיקה: מחזירים את המילה כמו שהייתה (כולל כמה פעמים טעו בה)
+  restoreWord: (word: MyWord) => void;
   wordResult: (entry: DictEntry, correct: boolean) => void;
   claimQuest: (questId: string) => void;
   // התחברות
@@ -167,6 +171,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
       }),
     addWord: (entry) => setData((d) => addMyWords(d, [entry])),
     removeWord: (en) => setData((d) => removeMyWord(d, en)),
+    restoreWord: (word) => setData((d) => ({ ...d, myWords: { ...d.myWords, [word.en.toLowerCase()]: word } })),
     wordResult: (entry, correct) => setData((d) => (correct ? markLearned(d, entry) : markDifficult(d, entry))),
     claimQuest: (questId) => setData((d) => claimQuest(d, questId)),
     signUp: (name, email, password) =>
@@ -198,6 +203,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
       setData((d) => recordGame(d, game, score, lowerIsBetter, xp, seconds)),
     resetProgress: () => {
       clearSaved();
+      clearActiveLesson();
       setData(newLearner);
     },
   };

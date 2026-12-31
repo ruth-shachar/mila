@@ -17,6 +17,7 @@ export type ActiveLesson = {
   correctCount: number;
   combo: number;
   earned: number; // נקודות שנצברו בשיעור הזה עד עכשיו
+  comboEarned?: number; // מתוכן: בונוס רצף (בשביל הפירוק במסך הסיום)
   repeatIds: string[]; // תרגילים שטעו בהם ויחזרו בסוף השיעור
 };
 
