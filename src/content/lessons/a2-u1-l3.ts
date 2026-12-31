@@ -82,7 +82,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a2-u1-l3-e5',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🍽️ ארוחת צהריים בקפיטריה',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Do you like fish and chips?', translation: "את אוהבת פיש אנד צ'יפס?" },

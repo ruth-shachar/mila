@@ -87,7 +87,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a1-u2-l3-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🏡 נועה וסאם יושבים בגינה',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Do you have brothers or sisters?', translation: 'יש לך אחים או אחיות?' },

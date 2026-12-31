@@ -26,7 +26,7 @@ export default function GameOver({ newRecord, emoji, title, scoreText, xp, best,
       </AppText>
       <AppText variant="subtitle" style={styles.text}>{scoreText}</AppText>
       <AppText style={styles.text}>⭐ +{xp} נקודות</AppText>
-      {!newRecord && best && <AppText variant="caption" style={styles.text}>השיא שלך: {best}</AppText>}
+      {!newRecord && best && <AppText variant="caption" style={styles.text}>השיא שלכם: {best}</AppText>}
       <Button title="עוד פעם! 🔁" onPress={onAgain} />
       <Button title="סגירה" variant="secondary" onPress={onClose} />
       {xp > 0 && <Confetti />}

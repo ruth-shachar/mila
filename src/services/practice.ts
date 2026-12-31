@@ -107,7 +107,7 @@ function choiceToHebrew(word: Word, words: Word[]): Exercise {
 
 function listenWord(word: Word, words: Word[]): Exercise {
   const distractors = wordDistractors(word, words, 3).map((w) => w.en);
-  return { type: 'listen', id: newId(), prompt: 'מה שמעת?', audio: word.en, ...withAnswer(word.en, distractors) };
+  return { type: 'listen', id: newId(), prompt: 'מה שמעתם?', audio: word.en, ...withAnswer(word.en, distractors) };
 }
 
 // תמונה: המסיחים הם מילים שיש להן תמונה, קודם מאותו נושא
@@ -195,7 +195,7 @@ function listenSentence(sentence: Sentence, sentences: Sentence[]): Exercise {
   return {
     type: 'listen',
     id: newId(),
-    prompt: 'איזה משפט שמעת?',
+    prompt: 'איזה משפט שמעתם?',
     audio: sentence.en,
     ...withAnswer(sentence.en, distractors),
   };
@@ -348,19 +348,25 @@ export function bankSize(level: Level) {
 }
 
 // ---------- מילת היום ----------
-// מילה אחת ביום (קבועה לאורך היום), מהרמה של הלומד/ת, עדיף עם תמונה ועם משפט לדוגמה
+// מילה אחת ביום (קבועה לאורך היום), מהרמה של הלומד/ת, עדיף עם תמונה.
+// המילה והמשפט לדוגמה נבחרים יחד, כרשומה אחת: רק משפט שהמילה עצמה מופיעה בו (כמילה שלמה),
+// כדי שלא יוצג למשל breakfast עם משפט על מרק.
 export function wordOfTheDay(level: Level, dateKey: string) {
   const topics = topicsUpTo(level);
-  const { words, sentences } = flatten(topics.filter((t) => t.level === level).length ? topics.filter((t) => t.level === level) : topics);
-  const withPicture = words.filter((w) => w.emoji);
-  const pool = withPicture.length >= 10 ? withPicture : words;
+  const atLevel = flatten(topics.filter((t) => t.level === level));
+  // ברמה בלי מילים משלה: לוקחים מכל הרמות עד אליה
+  const { words, sentences } = atLevel.words.length ? atLevel : flatten(topics);
+  const exampleFor = (w: Word) => {
+    const re = new RegExp(`\\b${w.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    // קודם משפט מאותו נושא, ואם אין, מכל הבנק של הרמה
+    return sentences.find((s) => s.topic === w.topic && re.test(s.en)) ?? sentences.find((s) => re.test(s.en));
+  };
+  const entries = words.map((w) => ({ word: w, example: exampleFor(w) }));
+  const withExample = entries.filter((e) => e.example);
+  const withPicture = withExample.filter((e) => e.word.emoji);
+  const pool = withPicture.length >= 10 ? withPicture : withExample.length ? withExample : entries;
   const seed = dateKey.split('-').reduce((sum, part) => sum * 37 + Number(part), 11);
-  const word = pool[seed % pool.length];
-  // משפט לדוגמה: משפט מאותו נושא שהמילה מופיעה בו, ואם אין, משפט כלשהו מהנושא
-  const lower = word.en.toLowerCase();
-  const example =
-    sentences.find((s) => s.topic === word.topic && s.en.toLowerCase().includes(lower)) ??
-    sentences.find((s) => s.topic === word.topic);
+  const { word, example } = pool[seed % pool.length];
   return { en: word.en, he: word.he, emoji: word.emoji, example: example ? { en: example.en, he: example.he } : undefined };
 }
 

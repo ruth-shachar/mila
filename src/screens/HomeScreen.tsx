@@ -32,16 +32,16 @@ function getGreeting() {
 // מה ליאו אומר היום: מתחלף כל יום, ומתאים את עצמו לרצף ולמה שכבר נעשה היום
 const LEO_LINES = [
   'עוד 5 דקות של אנגלית, ואני חוזר לישון 😴',
-  'ידעת? מי שלומד/ת כל יום זוכר/ת פי שניים!',
-  'סבתא רות אפתה עוגה. מי שמסיים/ת שיעור מקבל/ת פרוסה 🍰',
-  'סאם אומר שהוא יודע יותר מילים ממך. נראה אותו 😏',
+  'ידעתם? מי שלומדים כל יום זוכרים פי שניים!',
+  'סבתא רות אפתה עוגה. מי שמסיימים שיעור מקבלים פרוסה 🍰',
+  'סאם אומר שהוא יודע יותר מילים מכם. נראה אותו 😏',
   'היום יום מושלם לשבור את השיא באתגר ⚡',
   'מילה חדשה ביום = 365 מילים בשנה 🤓',
 ];
 function leoLine(streak: number, doneAll: boolean, dateKey: string) {
-  if (doneAll) return 'סיימת את התוכנית של היום! אני גאה בך 🐾';
-  if (streak === 0) return 'בוא/י נתחיל רצף חדש היום! 🔥';
-  if (streak >= 3) return `${streak} ימים ברצף! אל תשבור/י את זה עכשיו 🔥`;
+  if (doneAll) return 'סיימתם את התוכנית של היום! אני גאה בכם 🐾';
+  if (streak === 0) return 'בואו נתחיל רצף חדש היום! 🔥';
+  if (streak >= 3) return `${streak} ימים ברצף! אל תשברו את זה עכשיו 🔥`;
   const seed = dateKey.split('-').reduce((sum, part) => sum + Number(part), 0);
   return LEO_LINES[seed % LEO_LINES.length];
 }
@@ -80,11 +80,12 @@ export default function HomeScreen() {
 
   // התוכנית של היום: שלושה שלבים במסלול
   const steps = [
-    { emoji: '📗', title: isGrammarNext ? 'דקדוק' : 'שיעור', done: plan.lessonDone, onPress: nextLesson ? () => openLesson(nextLesson.id) : undefined },
-    { emoji: '🧠', title: 'חזרה', done: plan.reviewDone, onPress: plan.reviewDue > 0 ? openReview : undefined },
-    { emoji: '🏋️', title: 'תרגול', done: plan.practiceDone, onPress: openPractice },
+    { emoji: '📗', title: isGrammarNext ? 'דקדוק' : 'שיעור', done: plan.lessonDone, skipped: plan.lessonSkipped, onPress: nextLesson ? () => openLesson(nextLesson.id) : undefined },
+    { emoji: '🧠', title: 'חזרה', done: plan.reviewDone, skipped: plan.reviewSkipped, onPress: plan.reviewDue > 0 ? openReview : undefined },
+    { emoji: '🏋️', title: 'תרגול', done: plan.practiceDone, skipped: false, onPress: openPractice },
   ];
-  const activeIndex = steps.findIndex((s) => !s.done);
+  // שלב שלא נדרש היום (אין מה לחזור / אין שיעור חדש) לא חוסם ולא מסומן ✅
+  const activeIndex = steps.findIndex((s) => !s.done && !s.skipped);
   const allDone = activeIndex === -1;
 
   // פריטים חדשים של ליאו שעוד לא ראו
@@ -186,7 +187,7 @@ export default function HomeScreen() {
         </>
       ) : (
         <>
-          <AppText variant="title" color={colors.primary}>🎉 סיימת את כל השיעורים הזמינים!</AppText>
+          <AppText variant="title" color={colors.primary}>🎉 סיימתם את כל השיעורים הזמינים!</AppText>
           <AppText>יחידות חדשות בדרך. בינתיים: תרגול חופשי, חזרה ואתגרים.</AppText>
           <Button title="לתרגול חופשי" onPress={openPractice} />
         </>
@@ -212,8 +213,13 @@ export default function HomeScreen() {
                 onPress={step.onPress}
                 disabled={!step.onPress}
                 accessibilityRole="button"
-                accessibilityLabel={`${step.title}${step.done ? ', הושלם' : ''}`}
-                style={[styles.station, step.done && styles.stationDone, active && styles.stationActive]}
+                accessibilityLabel={`${step.title}${step.done ? ', הושלם' : step.skipped ? ', אין צורך היום' : ''}`}
+                style={[
+                  styles.station,
+                  step.done && styles.stationDone,
+                  step.skipped && styles.stationSkipped,
+                  active && styles.stationActive,
+                ]}
               >
                 <AppText style={styles.stationEmoji}>{step.done ? '✅' : step.emoji}</AppText>
               </Pressable>
@@ -224,7 +230,7 @@ export default function HomeScreen() {
       </View>
       <AppText variant="caption" style={styles.center}>
         {allDone
-          ? 'כל הכבוד! סיימת את התוכנית של היום 🎉'
+          ? 'כל הכבוד! סיימתם את התוכנית של היום 🎉'
           : plan.reviewDue > 0
             ? `🧠 ${plan.reviewDue} תרגילים מחכים לחזרה`
             : 'לחצו על תחנה כדי להתחיל'}
@@ -438,6 +444,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stationDone: { backgroundColor: colors.successSoft, borderColor: colors.success },
+  stationSkipped: { opacity: 0.45 },
   stationActive: { borderColor: colors.primary, backgroundColor: colors.primarySoft, transform: [{ scale: 1.1 }] },
   stationEmoji: { fontSize: 26, lineHeight: 34 },
 

@@ -92,7 +92,7 @@ export default function SortGameScreen() {
         <AppText style={styles.center}>
           תופיע מילה באנגלית. לחצו על הקטגוריה שהיא שייכת אליה. בכל משחק הקטגוריות משתנות! יש {SECONDS} שניות.
         </AppText>
-        <AppText variant="subtitle" style={styles.center}>🏆 השיא שלך: {learner.gameBests.sort ?? 0}</AppText>
+        <AppText variant="subtitle" style={styles.center}>🏆 השיא שלכם: {learner.gameBests.sort ?? 0}</AppText>
         <Button title="מתחילים!" onPress={start} />
       </Screen>
     );

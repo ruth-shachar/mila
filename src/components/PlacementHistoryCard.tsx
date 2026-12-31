@@ -35,7 +35,7 @@ export default function PlacementHistoryCard() {
       <AppText variant="subtitle">📈 מבחן מיון חודשי</AppText>
       {!last ? (
         <AppText variant="caption">
-          מבחן קצר שבודק באיזו רמה את/ה. כדאי לחזור עליו פעם בחודש ולראות בגרף איך מתקדמים.
+          מבחן קצר שבודק באיזו רמה אתם. כדאי לחזור עליו פעם בחודש ולראות בגרף איך מתקדמים.
         </AppText>
       ) : (
         <>
@@ -52,7 +52,7 @@ export default function PlacementHistoryCard() {
               );
             })}
           </View>
-          {climbed > 0 && <AppText>🚀 עלית {climbed === 1 ? 'רמה אחת' : `${climbed} רמות`} מאז המבחן הראשון!</AppText>}
+          {climbed > 0 && <AppText>🚀 עליתם {climbed === 1 ? 'רמה אחת' : `${climbed} רמות`} מאז המבחן הראשון!</AppText>}
           <AppText variant="caption">
             המבחן האחרון: {shortDate(last.date)} · {last.correct} מתוך {last.total} נכון
           </AppText>

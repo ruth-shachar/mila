@@ -108,7 +108,7 @@ export function FactCardView({ exercise }: { exercise: FactExercise }) {
   return (
     <View style={[styles.card, styles.factCard]}>
       <View style={[styles.badge, styles.factBadge]}>
-        <AppText variant="caption" color={colors.onAccent}>💡 הידעת?</AppText>
+        <AppText variant="caption" color={colors.onAccent}>💡 הידעתם?</AppText>
       </View>
       <AppText style={styles.bigEmoji}>{exercise.emoji}</AppText>
       <AppText variant="title">{exercise.title}</AppText>

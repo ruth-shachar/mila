@@ -75,7 +75,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b1-u2-l2-e5',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🍰 לקוחה עם עוגה לא נכונה',
       lines: [
         { kind: 'say', speaker: 'Customer', text: 'Sorry, this is carrot cake. I asked for chocolate.', translation: 'סליחה, זו עוגת גזר. ביקשתי שוקולד.' },

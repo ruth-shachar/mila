@@ -105,11 +105,11 @@ export default function AuthScreen() {
             ))}
           </View>
 
-          <AppText variant="title">{mode === 'signup' ? 'בואו נתחיל! 🚀' : 'טוב לראות אותך שוב 👋'}</AppText>
+          <AppText variant="title">{mode === 'signup' ? 'בואו נתחיל! 🚀' : 'טוב לראות אתכם שוב 👋'}</AppText>
           <AppText variant="caption">
             {mode === 'signup'
-              ? 'חשבון שומר את ההתקדמות שלך, את הרצף ואת המילים שלמדת.'
-              : 'מתחברים וממשיכים בדיוק מאיפה שעצרת.'}
+              ? 'חשבון שומר את ההתקדמות שלכם, את הרצף ואת המילים שלמדתם.'
+              : 'מתחברים וממשיכים בדיוק מאיפה שעצרתם.'}
           </AppText>
 
           {mode === 'signup' && (
@@ -117,7 +117,7 @@ export default function AuthScreen() {
               label="שם"
               value={name}
               onChangeText={setName}
-              placeholder="איך קוראים לך?"
+              placeholder="השם שלכם"
               autoComplete="name"
               error={submitted ? errors.name : null}
               returnKeyType="next"

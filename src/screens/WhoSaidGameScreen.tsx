@@ -103,7 +103,7 @@ export default function WhoSaidGameScreen() {
       <GameOver
         newRecord={score > best}
         emoji="🎬"
-        title="סיימת!"
+        title="סיימתם!"
         scoreText={`זיהית ${score} מתוך ${rounds.length} דמויות`}
         xp={score * 3}
         best={`${best}/${ROUNDS}`}
@@ -141,7 +141,7 @@ export default function WhoSaidGameScreen() {
           })}
         </ResponsiveGrid>
         <AppText variant="caption">
-          במשחק יופיעו משפטים מהסרטונים, קודם משיעורים שכבר עשית. נחשו מי אמר כל משפט!
+          במשחק יופיעו משפטים מהסרטונים, קודם משיעורים שכבר עשיתם. נחשו מי אמר כל משפט!
         </AppText>
         <Button title="הכרתי, מתחילים! 🎬" onPress={() => setStage('playing')} />
       </Screen>

@@ -20,7 +20,7 @@ export function passwordError(password: string): string | null {
 }
 
 export function nameError(name: string): string | null {
-  return name.trim() ? null : 'איך קוראים לך?';
+  return name.trim() ? null : 'כתבו את השם שלכם';
 }
 
 // גיבוב פשוט של הסיסמה, כדי לא לשמור אותה כמו שהיא.

@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
 import { colors, radius, spacing } from '../theme/theme';
 
@@ -26,15 +26,21 @@ export default function Button({ title, onPress, variant = 'primary', disabled =
     >
       {({ pressed }) => (
         // השכבה התחתונה (הצבע הכהה) + הכפתור עצמו שזז למטה כשלוחצים
-        <View style={[styles.edge, { backgroundColor: isPrimary ? colors.primaryDark : colors.border }]}>
+        // מושבת: אפור ושטוח (בלי עובי ובלי שקיעה בלחיצה), כדי שלא ייראה כמו כפתור פעיל
+        <View style={[styles.edge, { backgroundColor: disabled ? 'transparent' : isPrimary ? colors.primaryDark : colors.border }]}>
           <View
             style={[
               styles.face,
               isPrimary ? styles.primary : styles.secondary,
-              { transform: [{ translateY: pressed && !disabled ? 0 : -DEPTH }] },
+              disabled && styles.faceDisabled,
+              { transform: [{ translateY: disabled ? 0 : pressed ? 0 : -DEPTH }] },
             ]}
           >
-            <AppText variant="subtitle" color={isPrimary ? colors.onPrimary : colors.primary} style={styles.label}>
+            <AppText
+              variant="subtitle"
+              color={disabled ? colors.textMuted : isPrimary ? colors.onPrimary : colors.primary}
+              style={styles.label}
+            >
               {title}
             </AppText>
           </View>
@@ -55,6 +61,8 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.primary },
   secondary: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border },
-  disabled: { opacity: 0.45 },
+  // שקיפות, ובדפדפן סמן "אסור" במקום יד
+  disabled: { opacity: 0.4, ...(Platform.OS === 'web' ? ({ cursor: 'not-allowed' } as object) : null) },
+  faceDisabled: { backgroundColor: colors.border, borderColor: colors.border },
   label: { textAlign: 'center' },
 });

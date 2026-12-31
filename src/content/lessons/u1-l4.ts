@@ -88,7 +88,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'u1-l4-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🛍️ נועה וסאם בחנות בגדים',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Look! A red T-shirt. Do you like it?', translation: 'תראי! חולצה אדומה. את אוהבת אותה?' },

@@ -85,7 +85,7 @@ export default function HalvesGameScreen() {
       <GameOver
         newRecord={score > best}
         emoji="🧩"
-        title="סיימת!"
+        title="סיימתם!"
         scoreText={`${score} מתוך ${rounds.length} סבבים בלי טעויות`}
         xp={score * 8}
         best={`${best}/${ROUNDS}`}
@@ -101,7 +101,7 @@ export default function HalvesGameScreen() {
       <MatchExerciseView key={rounds[index].id} exercise={rounds[index]} checked={done !== null} onAnswerChange={onAnswer} silent />
       {done !== null && (
         <>
-          <AppText variant="subtitle" style={styles.center}>{done ? 'מושלם! בלי טעויות 🎉' : 'הצלחת, אבל עם טעויות. בסבב הבא! 💪'}</AppText>
+          <AppText variant="subtitle" style={styles.center}>{done ? 'מושלם! בלי טעויות 🎉' : 'הצלחתם, אבל עם טעויות. בסבב הבא! 💪'}</AppText>
           <Button title={index + 1 === rounds.length ? 'לתוצאה' : 'הסבב הבא'} onPress={next} />
         </>
       )}

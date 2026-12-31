@@ -90,7 +90,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a1-u2-l1-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '📷 נועה מראה לסאם תמונה בטלפון',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Who is this?', translation: 'מי זה?' },

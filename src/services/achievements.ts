@@ -24,7 +24,7 @@ export const achievements: Achievement[] = [
   { id: 'streak-3', emoji: '🔥', title: 'נדלקת', description: '3 ימים ברצף', value: (d) => d.bestStreak, goal: 3 },
   { id: 'streak-7', emoji: '📅', title: 'שבוע שלם', description: '7 ימים ברצף', value: (d) => d.bestStreak, goal: 7 },
   { id: 'streak-30', emoji: '👑', title: 'חודש של התמדה', description: '30 ימים ברצף', value: (d) => d.bestStreak, goal: 30 },
-  { id: 'exercises-100', emoji: '💪', title: 'מתאמן/ת', description: '100 תרגילים', value: (d) => d.totalExercises, goal: 100 },
+  { id: 'exercises-100', emoji: '💪', title: 'מתאמנים ברצינות', description: '100 תרגילים', value: (d) => d.totalExercises, goal: 100 },
   { id: 'exercises-500', emoji: '🏋️', title: 'מכונה', description: '500 תרגילים', value: (d) => d.totalExercises, goal: 500 },
   { id: 'xp-1000', emoji: '⭐', title: 'אלף נקודות', description: 'לצבור 1,000 נקודות', value: (d) => d.xp, goal: 1000 },
   { id: 'unit', emoji: '🏆', title: 'יחידה שלמה', description: 'לסיים יחידה שלמה', value: unitsDone, goal: 1 },

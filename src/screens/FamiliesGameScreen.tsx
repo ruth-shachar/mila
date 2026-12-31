@@ -113,7 +113,7 @@ export default function FamiliesGameScreen() {
           לכל מילה יש משפחה: שם עצם, פועל, תואר ותואר הפועל. בכל משפט חסרה מילה. בחרו את בן המשפחה שמתאים למשפט.
         </AppText>
         <AppText variant="caption" color={colors.primary} style={[englishText, styles.center]}>happy · happiness · happily · unhappy</AppText>
-        <AppText variant="subtitle" style={styles.center}>🏆 השיא שלך: {learner.gameBests.families ?? 0}/{ROUNDS}</AppText>
+        <AppText variant="subtitle" style={styles.center}>🏆 השיא שלכם: {learner.gameBests.families ?? 0}/{ROUNDS}</AppText>
         <Button title="מתחילים!" onPress={start} />
       </Screen>
     );

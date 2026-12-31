@@ -18,12 +18,12 @@ export default function LevelSuggestionCard() {
   return (
     <View style={[styles.card, up ? styles.up : styles.down]}>
       <AppText variant="subtitle">
-        {up ? '🚀 נראה שקל לך!' : '🤗 נראה שקצת קשה כרגע'}
+        {up ? '🚀 נראה שקל לכם!' : '🤗 נראה שקצת קשה כרגע'}
       </AppText>
       <AppText color={colors.text}>
         {up
-          ? `ענית נכון על ${percent}% מהתרגילים האחרונים. אולי הגיע הזמן לרמה ${suggestion.level} (${levelInfo[suggestion.level].name})?`
-          : `ענית נכון על ${percent}% מהתרגילים האחרונים. אין בזה שום בושה: ברמה ${suggestion.level} (${levelInfo[suggestion.level].name}) הלמידה תהיה נעימה ויעילה יותר.`}
+          ? `עניתם נכון על ${percent}% מהתרגילים האחרונים. אולי הגיע הזמן לרמה ${suggestion.level} (${levelInfo[suggestion.level].name})?`
+          : `עניתם נכון על ${percent}% מהתרגילים האחרונים. אין בזה שום בושה: ברמה ${suggestion.level} (${levelInfo[suggestion.level].name}) הלמידה תהיה נעימה ויעילה יותר.`}
       </AppText>
       <View style={styles.buttons}>
         <View style={styles.flex}>

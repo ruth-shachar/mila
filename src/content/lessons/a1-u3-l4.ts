@@ -82,7 +82,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a1-u3-l4-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🎤 סאם מתכנן הופעה',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Can you sing, Noa?', translation: 'את יודעת לשיר, נועה?' },

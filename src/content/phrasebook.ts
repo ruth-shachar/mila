@@ -192,7 +192,7 @@ export function phrasebookLesson(situationId: string): LessonContent | undefined
       return { type: 'choice', id: `${id}-e${i + 1}`, prompt: 'איך אומרים באנגלית?', word: p.he, ...withOptions(p.en, ens) };
     }
     if (kind === 1) {
-      return { type: 'listen', id: `${id}-e${i + 1}`, prompt: 'מה שמעת?', audio: p.en, ...withOptions(p.en, ens) };
+      return { type: 'listen', id: `${id}-e${i + 1}`, prompt: 'מה שמעתם?', audio: p.en, ...withOptions(p.en, ens) };
     }
     const words = p.en.split(' ');
     if (words.length <= 7) {

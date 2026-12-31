@@ -98,7 +98,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a1-u2-l2-e7',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '📦 ארגזים בבית החדש של נועה',
       lines: [
         { kind: 'say', speaker: 'Mum', text: 'Noa, is this your book?', translation: 'נועה, זה הספר שלך?' },

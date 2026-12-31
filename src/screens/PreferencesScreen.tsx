@@ -45,7 +45,7 @@ export default function PreferencesScreen() {
       {/* שם */}
       <View style={styles.nameRow}>
         <View style={styles.flex}>
-          <TextField label="השם שלי" value={name} onChangeText={setName} placeholder="איך קוראים לך?" />
+          <TextField label="השם שלי" value={name} onChangeText={setName} placeholder="השם שלכם" />
         </View>
         <Button
           title={name.trim() === learner.name ? 'נשמר ✓' : 'שמירה'}
@@ -58,7 +58,7 @@ export default function PreferencesScreen() {
       {/* רמה: אפשר לשנות ישירות, בלי מבחן */}
       <AppText variant="subtitle">הרמה שלי</AppText>
       <AppText variant="caption">
-        אפשר לשנות בכל רגע. ההתקדמות שלך נשמרת, ורק השיעורים והתרגול מתאימים את עצמם לרמה החדשה.
+        אפשר לשנות בכל רגע. ההתקדמות שלכם נשמרת, ורק השיעורים והתרגול מתאימים את עצמם לרמה החדשה.
       </AppText>
       <View style={styles.group}>
         {LEVELS.map((l) => (
@@ -73,14 +73,14 @@ export default function PreferencesScreen() {
         ))}
       </View>
 
-      <AppText variant="subtitle">למה את/ה לומד/ת אנגלית?</AppText>
+      <AppText variant="subtitle">למה אתם לומדים אנגלית?</AppText>
       <View style={styles.group}>
         {goalOptions.map((o) => (
           <OptionCard key={o.id} emoji={o.emoji} label={o.label} selected={learner.goal === o.id} onPress={() => learner.setPreferences({ goal: o.id })} />
         ))}
       </View>
 
-      <AppText variant="subtitle">מה הכי חשוב לך לשפר?</AppText>
+      <AppText variant="subtitle">מה הכי חשוב לכם לשפר?</AppText>
       <View style={styles.group}>
         {focusOptions.map((o) => (
           <OptionCard key={o.id} emoji={o.emoji} label={o.label} selected={learner.focus === o.id} onPress={() => learner.setPreferences({ focus: o.id })} />

@@ -391,10 +391,13 @@ export function todayPlan(data: LearnerData, hasNextLesson: boolean) {
   const day = data.activity[todayKey()];
   const reviewDue = dueReviewIds(data).length;
   return {
-    // אם אין שיעור הבא (סיימו את כל התוכן), השלב נחשב גמור
-    lessonDone: (day?.lessons ?? 0) > 0 || !hasNextLesson,
-    // חזרה גמורה כשאין יותר מה לחזור עליו היום
-    reviewDone: reviewDue === 0,
+    // ✅ רק כשבאמת עשו את השלב היום
+    lessonDone: (day?.lessons ?? 0) > 0,
+    // אין שיעור הבא (סיימו את כל התוכן): השלב לא נדרש היום, אבל גם לא מסומן כהושלם
+    lessonSkipped: (day?.lessons ?? 0) === 0 && !hasNextLesson,
+    reviewDone: (day?.reviews ?? 0) > 0,
+    // אין מה לחזור היום: השלב לא נדרש (ולא מסומן ✅)
+    reviewSkipped: (day?.reviews ?? 0) === 0 && reviewDue === 0,
     practiceDone: (day?.practices ?? 0) > 0,
     reviewDue,
   };

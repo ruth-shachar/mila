@@ -99,7 +99,7 @@ export default function ScrambleGameScreen() {
         {close}
         <AppText style={styles.big}>{bestBefore === undefined || score > bestBefore ? '🏆' : '🔤'}</AppText>
         <AppText variant="title" color={colors.primary} style={styles.center}>
-          {bestBefore === undefined || score > bestBefore ? 'שיא חדש!' : 'סיימת!'}
+          {bestBefore === undefined || score > bestBefore ? 'שיא חדש!' : 'סיימתם!'}
         </AppText>
         <AppText style={styles.center}>
           {score} מתוך {ROUNDS} מילים · ⭐ +{score * 4}

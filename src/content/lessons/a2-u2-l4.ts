@@ -71,7 +71,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a2-u2-l4-e5',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '☕ בדוכן הקפה',
       lines: [
         { kind: 'say', speaker: 'Seller', text: 'Good afternoon! What can I get you?', translation: 'צהריים טובים! מה אפשר להביא לך?' },

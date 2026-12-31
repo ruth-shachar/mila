@@ -57,7 +57,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a1-u2-l5-e2',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🚪 סאם וסבתא רות בדלת',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Hi, Noa! We have cake!', translation: 'היי, נועה! יש לנו עוגה!' },

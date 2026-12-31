@@ -104,9 +104,9 @@ export default function ChallengeScreen() {
         <AppText style={styles.bigEmoji}>⚡</AppText>
         <AppText variant="title" color={colors.primary} style={styles.textCenter}>אתגר 60 שניות</AppText>
         <AppText style={styles.textCenter}>
-          מילה באנגלית, ארבעה תרגומים. כמה תספיק/י בדקה אחת? 🔥
+          מילה באנגלית, ארבעה תרגומים. כמה תספיקו בדקה אחת? 🔥
         </AppText>
-        <AppText variant="subtitle" style={styles.textCenter}>🏆 השיא שלך: {learner.bestChallenge}</AppText>
+        <AppText variant="subtitle" style={styles.textCenter}>🏆 השיא שלכם: {learner.bestChallenge}</AppText>
         <Button title="מתחילים!" onPress={start} />
       </Screen>
     );
@@ -126,7 +126,7 @@ export default function ChallengeScreen() {
         <View style={styles.xpBadge}>
           <AppText variant="subtitle" color={colors.onAccent}>⭐ +{score * 3} נקודות</AppText>
         </View>
-        {!newRecord && <AppText variant="caption" style={styles.textCenter}>השיא שלך: {bestAtStart}</AppText>}
+        {!newRecord && <AppText variant="caption" style={styles.textCenter}>השיא שלכם: {bestAtStart}</AppText>}
         <Button title="עוד פעם! ⚡" onPress={start} />
         <Button title="סגירה" variant="secondary" onPress={() => navigation.goBack()} />
       </Screen>

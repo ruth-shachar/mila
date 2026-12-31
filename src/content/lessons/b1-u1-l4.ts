@@ -42,7 +42,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b1-u1-l4-e2',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '☕ יום ראשון. סאם בא לבית הקפה',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Good morning! Could I have a large oat milk caramel latte with extra foam, please?', translation: 'בוקר טוב! אפשר לקבל לאטה קרמל גדול עם חלב שיבולת שועל וקצף נוסף, בבקשה?' },

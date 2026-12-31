@@ -42,7 +42,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'u1-l5-e2',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '☕ תה אצל סבתא רות',
       lines: [
         { kind: 'say', speaker: 'Grandma Ruth', text: 'Tea, Noa?', translation: 'תה, נועה?' },

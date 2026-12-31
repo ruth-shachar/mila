@@ -13,7 +13,7 @@ export default function ThemePreview({ palette }: { palette: typeof lightColors 
       </View>
       <View style={[styles.card, { backgroundColor: palette.surface }]}>
         <AppText variant="subtitle" color={palette.text}>ממשיכים ▶</AppText>
-        <AppText variant="caption" color={palette.textMuted}>השיעור הבא שלך מחכה</AppText>
+        <AppText variant="caption" color={palette.textMuted}>השיעור הבא שלכם מחכה</AppText>
         <View style={[styles.track, { backgroundColor: palette.border }]}>
           <View style={[styles.fill, { backgroundColor: palette.primary }]} />
         </View>

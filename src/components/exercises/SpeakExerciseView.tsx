@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import AppText from '../AppText';
+import AppText, { WordSpace } from '../AppText';
 import SpeakButton from '../SpeakButton';
 import type { SpeakExercise } from '../../content/types';
 import { checkSpeech, SpeechResult } from '../../services/pronunciation';
@@ -143,7 +143,10 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange, o
               key={i}
               style={[styles.word, result && (ok ? styles.wordOk : styles.wordMissed)]}
             >
-              <AppText variant="title" style={englishText}>{word}</AppText>
+              <AppText variant="title" style={englishText}>
+                {word}
+                <WordSpace />
+              </AppText>
             </View>
           );
         })}

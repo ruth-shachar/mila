@@ -86,8 +86,8 @@ export default function PlacementScreen() {
         <AppText style={styles.emoji}>🧭</AppText>
         <AppText variant="title" color={colors.primary}>בדיקת רמה</AppText>
         <AppText>
-          מבחן קצר ומסתגל: מתחילים ברמה שבחרת, והשאלות עולות או יורדות לפי התשובות. בסוף נמליץ על
-          הרמה שמתאימה לך, מ-A1 ועד C1.
+          מבחן קצר ומסתגל: מתחילים ברמה שבחרתם, והשאלות עולות או יורדות לפי התשובות. בסוף נמליץ על
+          הרמה שמתאימה לכם, מ-A1 ועד C1.
         </AppText>
         <AppText variant="subtitle">מאיזו רמה להתחיל לבדוק?</AppText>
         <View style={styles.levelRow}>
@@ -111,7 +111,7 @@ export default function PlacementScreen() {
     return (
       <Screen>
         <AppText style={styles.emoji}>🎯</AppText>
-        <AppText variant="caption">הרמה המומלצת בשבילך</AppText>
+        <AppText variant="caption">הרמה המומלצת בשבילכם</AppText>
         <AppText variant="title" color={colors.primary}>
           {result} · {info.name}
         </AppText>
@@ -127,7 +127,7 @@ export default function PlacementScreen() {
         {/* התוכנית האישית (רק בשאלון הפתיחה) */}
         {onboarding && (
           <Card>
-            <AppText variant="subtitle">התוכנית שלך</AppText>
+            <AppText variant="subtitle">התוכנית שלכם</AppText>
             <AppText>📍 מתחילים ברמה {result}, בלי לחזור על מה שכבר יודעים</AppText>
             {goal && (
               <AppText>
@@ -144,7 +144,7 @@ export default function PlacementScreen() {
         )}
 
         <Button title={`מתחילים ב-${result}!`} onPress={() => startAt(result)} />
-        {lower && <Button title={`אני מעדיף/ה להתחיל ב-${lower}`} variant="secondary" onPress={() => startAt(lower)} />}
+        {lower && <Button title={`להתחיל דווקא ב-${lower}`} variant="secondary" onPress={() => startAt(lower)} />}
       </Screen>
     );
   }

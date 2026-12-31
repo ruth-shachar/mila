@@ -73,7 +73,7 @@ export default function MapScreen() {
           >
             <AppText variant="caption">
               יחידה {unit.number}
-              {status === 'current' ? ' · את/ה כאן 📍' : ''}
+              {status === 'current' ? ' · אתם כאן 📍' : ''}
             </AppText>
             <AppText variant="subtitle">{unit.title}</AppText>
             <AppText variant="caption">🎯 {unit.goal}</AppText>

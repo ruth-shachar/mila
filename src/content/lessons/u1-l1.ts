@@ -69,7 +69,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'u1-l1-e4',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🛬 נועה נוחתת בלונדון. סאם, השכן החדש, מחכה בחוץ.',
       lines: [
         { kind: 'say', speaker: 'Sam', text: 'Hi! Are you Noa?', translation: 'היי! את נועה?' },

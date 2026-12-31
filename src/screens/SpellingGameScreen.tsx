@@ -72,7 +72,7 @@ export default function SpellingGameScreen() {
       <GameOver
         newRecord={score > best}
         emoji="🐝"
-        title="סיימת!"
+        title="סיימתם!"
         scoreText={`${score} מתוך ${words.length} מילים נכתבו נכון`}
         xp={score * 4}
         best={`${best}/${ROUNDS}`}

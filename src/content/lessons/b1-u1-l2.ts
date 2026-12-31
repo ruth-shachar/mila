@@ -60,7 +60,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b1-u1-l2-e3',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '😤 המשמרת הראשונה. לקוח לא מרוצה',
       lines: [
         { kind: 'say', speaker: 'Customer', text: 'Excuse me, this coffee is cold!', translation: 'סליחה, הקפה הזה קר!' },

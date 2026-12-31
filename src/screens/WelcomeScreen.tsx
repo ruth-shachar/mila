@@ -71,18 +71,18 @@ export default function WelcomeScreen() {
         <AppText style={styles.logo} color={colors.primary}>Mila</AppText>
         <AppText variant="title" style={styles.center}>ברוכים הבאים! 👋</AppText>
         <AppText style={styles.center}>
-          כמה שאלות קצרות, ונבנה לך תוכנית לימוד שמתאימה בדיוק לך.
+          כמה שאלות קצרות, ונבנה לכם תוכנית לימוד שמתאימה בדיוק לכם.
         </AppText>
         <View style={styles.field}>
-          <AppText variant="subtitle">איך קוראים לך?</AppText>
+          <AppText variant="subtitle">מה השם שלכם?</AppText>
           <TextInput
             value={profile.name}
             onChangeText={(name) => setProfile({ ...profile, name })}
-            placeholder="השם שלך"
+            placeholder="השם שלכם"
             placeholderTextColor={colors.textMuted}
             style={styles.input}
             maxLength={30}
-            accessibilityLabel="השם שלך"
+            accessibilityLabel="השם שלכם"
           />
         </View>
         <Button title="בואו נתחיל" onPress={() => setStep(1)} />
@@ -95,17 +95,17 @@ export default function WelcomeScreen() {
   let options: ReactNode = null;
 
   if (step === 1) {
-    title = 'למה את/ה לומד/ת אנגלית?';
+    title = 'למה אתם לומדים אנגלית?';
     options = goalOptions.map((o) => (
       <OptionCard key={o.id} emoji={o.emoji} label={o.label} selected={profile.goal === o.id} onPress={() => answer({ goal: o.id })} />
     ));
   } else if (step === 2) {
-    title = 'מה הכי חשוב לך לשפר?';
+    title = 'מה הכי חשוב לכם לשפר?';
     options = focusOptions.map((o) => (
       <OptionCard key={o.id} emoji={o.emoji} label={o.label} selected={profile.focus === o.id} onPress={() => answer({ focus: o.id })} />
     ));
   } else if (step === 3) {
-    title = 'כמה זמן ביום מתאים לך?';
+    title = 'כמה זמן ביום מתאים לכם?';
     options = timeOptions.map((o) => (
       <OptionCard
         key={o.goal}
@@ -117,7 +117,7 @@ export default function WelcomeScreen() {
       />
     ));
   } else {
-    title = 'איך האנגלית שלך היום?';
+    title = 'איך האנגלית שלכם היום?';
     options = selfLevelOptions.map((o) => (
       <OptionCard key={o.label} emoji={o.emoji} label={o.label} hint={o.hint} onPress={() => chooseLevel(o.start)} />
     ));
@@ -129,7 +129,7 @@ export default function WelcomeScreen() {
       <AppText variant="title" color={colors.primary}>{title}</AppText>
       {step === 4 && (
         <AppText variant="caption">
-          לא צריך להתחיל מההתחלה אם יש לך בסיס: מבחן קצר יתאים לך את הרמה, מ-A1 ועד C1.
+          לא צריך להתחיל מההתחלה אם יש לכם בסיס: מבחן קצר יתאים לכם את הרמה, מ-A1 ועד C1.
         </AppText>
       )}
       <View style={styles.options}>{options}</View>

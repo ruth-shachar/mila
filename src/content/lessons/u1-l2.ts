@@ -78,7 +78,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'u1-l2-e5',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🏠 סאם מכיר לנועה את סבתא שלו, רות',
       lines: [
         { kind: 'say', speaker: 'Grandma Ruth', text: "Hello, dear! What's your name?", translation: 'שלום, יקירתי! איך קוראים לך?' },

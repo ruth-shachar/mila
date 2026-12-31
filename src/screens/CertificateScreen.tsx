@@ -54,7 +54,7 @@ export default function CertificateScreen() {
           <AppText style={styles.seal}>🔒</AppText>
           <AppText variant="title" style={styles.center}>תעודת רמה {level}</AppText>
           <AppText style={styles.center}>
-            עוברים את מבחן הסיום של כל יחידה ברמה ומקבלים תעודה. עברת {status.passed} מתוך {status.total} מבחנים.
+            עוברים את מבחן הסיום של כל יחידה ברמה ומקבלים תעודה. עברתם {status.passed} מתוך {status.total} מבחנים.
           </AppText>
         </View>
       )}

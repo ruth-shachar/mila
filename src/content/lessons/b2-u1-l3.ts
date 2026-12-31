@@ -86,7 +86,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b2-u1-l3-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '📚 פרייה לחוצה לפני מבחן',
       lines: [
         { kind: 'say', speaker: 'Priya', text: "I haven't started studying for the exam. What should I do?", translation: 'עוד לא התחלתי ללמוד למבחן. מה לעשות?' },

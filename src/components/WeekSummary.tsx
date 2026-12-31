@@ -37,7 +37,7 @@ export default function WeekSummary({ data }: { data: LearnerData }) {
 
   return (
     <Card>
-      <AppText variant="subtitle">📊 השבוע שלך</AppText>
+      <AppText variant="subtitle">📊 השבוע שלכם</AppText>
       <View style={styles.grid}>
         {items.map((it) => (
           <View key={it.label} style={styles.item}>
@@ -50,7 +50,7 @@ export default function WeekSummary({ data }: { data: LearnerData }) {
         ))}
       </View>
       <AppText variant="caption">
-        {week.days >= 5 ? 'שבוע מצוין! ככה בונים הרגל 🔥' : week.days > 0 ? 'כל יום שלומדים נחשב. ממשיכים! 💪' : 'עוד לא למדת השבוע. 5 דקות היום? 🙂'}
+        {week.days >= 5 ? 'שבוע מצוין! ככה בונים הרגל 🔥' : week.days > 0 ? 'כל יום שלומדים נחשב. ממשיכים! 💪' : 'עוד לא למדתם השבוע. 5 דקות היום? 🙂'}
       </AppText>
     </Card>
   );

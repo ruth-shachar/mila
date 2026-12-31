@@ -28,6 +28,22 @@ import { colors, radius, spacing } from '../theme/theme';
 // סוגי תרגילים שחוזרים בסוף השיעור אחרי טעות (סרטון, סיפור, שיחה ודיבור ארוכים מדי לחזרה)
 const REPEATABLE: Exercise['type'][] = ['choice', 'fill', 'order', 'listen', 'match', 'picture', 'write'];
 
+// הרמז מתחת ל"בדיקה" כשעוד לא ענו (הכפתור מושבת)
+const WAITING_HINT: Partial<Record<Exercise['type'], string>> = {
+  choice: 'בחרו תשובה כדי להמשיך',
+  listen: 'בחרו תשובה כדי להמשיך',
+  picture: 'בחרו תשובה כדי להמשיך',
+  fill: 'בחרו מילה כדי להמשיך',
+  order: 'סדרו את המילים כדי להמשיך',
+  match: 'התאימו את כל הזוגות כדי להמשיך',
+  write: 'כתבו תשובה כדי להמשיך',
+  speak: 'אמרו או הקלידו את המשפט כדי להמשיך',
+  dialogue: 'השלימו את השיחה כדי להמשיך',
+  story: 'ענו על השאלות כדי להמשיך',
+  video: 'ענו על השאלות כדי להמשיך',
+  podcast: 'ענו על השאלות כדי להמשיך',
+};
+
 // מסך השיעור: עוברים על התרגילים אחד אחרי השני, ובסוף מסך סיום.
 export default function LessonScreen() {
   const navigation = useNavigation();
@@ -207,19 +223,19 @@ export default function LessonScreen() {
         <AppText variant="title" color={colors.primary} style={styles.center}>
           {isTest
             ? testPassed
-              ? '🏅 עברת את המבחן!'
+              ? '🏅 עברתם את המבחן!'
               : 'כמעט! צריך 80% כדי לעבור'
             : isReview
-              ? 'סיימת את החזרה!'
+              ? 'סיימתם את החזרה!'
               : isPractice
-                ? 'סיימת סבב תרגול!'
-                : 'סיימת את השיעור!'}
+                ? 'סיימתם סבב תרגול!'
+                : 'סיימתם את השיעור!'}
         </AppText>
         <AppText variant="subtitle" style={styles.center}>
           {correctCount} מתוך {questionCount} תשובות נכונות
         </AppText>
         <AppText variant="caption" style={styles.center}>
-          {correctCount === questionCount ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אותך. ממשיכים!'}
+          {correctCount === questionCount ? 'מושלם! אף טעות 🌟' : 'כל תרגול מקרב אתכם. ממשיכים!'}
         </AppText>
         <View style={styles.xpBadge}>
           <AppText variant="subtitle" color={colors.onAccent}>⭐ {earned} נקודות</AppText>
@@ -248,8 +264,8 @@ export default function LessonScreen() {
         {unitFinished && (
           <AppText variant="subtitle" color={colors.primary} style={styles.center}>
             {nextLevel
-              ? `🚀 סיימת את כל הרמה! עלית לרמה ${nextLevel}`
-              : '🏆 סיימת את כל היחידה! היחידה הבאה מחכה לך.'}
+              ? `🚀 סיימתם את כל הרמה! עליתם לרמה ${nextLevel}`
+              : '🏆 סיימתם את כל היחידה! היחידה הבאה מחכה לכם.'}
           </AppText>
         )}
         <View style={styles.finishButtons}>
@@ -504,7 +520,15 @@ export default function LessonScreen() {
           onPress={next}
         />
       ) : (
-        <Button title="בדיקה" disabled={answer === null} onPress={check} />
+        <>
+          {/* "בדיקה" מושבת עד שעונים: רמז קצר מה צריך לעשות */}
+          {answer === null && (
+            <AppText variant="caption" style={styles.center}>
+              {WAITING_HINT[exercise.type] ?? 'ענו על השאלה כדי להמשיך'}
+            </AppText>
+          )}
+          <Button title="בדיקה" disabled={answer === null} onPress={check} />
+        </>
       )}
     </>
   );
@@ -598,7 +622,7 @@ export default function LessonScreen() {
         <View style={viewed ? styles.hidden : styles.current}>
           {resumed && (
             <View style={styles.repeatBanner}>
-              <AppText variant="subtitle">↩️ ממשיכים מהשלב שבו עצרת</AppText>
+              <AppText variant="subtitle">↩️ ממשיכים מהשלב שבו עצרתם</AppText>
             </View>
           )}
           {isRepeat && (

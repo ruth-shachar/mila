@@ -20,6 +20,7 @@ import RootNavigator from './src/navigation/RootNavigator';
 import { LearnerProvider, useLearner } from './src/state/LearnerContext';
 import { currentHashPath, linking, pathForState, stateForPath } from './src/navigation/linking';
 import type { RootStackParamList } from './src/navigation/types';
+import { documentTitle } from './src/navigation/titles';
 
 // מפעילים כיוון ימין-לשמאל לפני שמשהו מוצג
 setupRTL();
@@ -102,7 +103,14 @@ function AppNavigation() {
   }, [ready, navigationRef]);
 
   return (
-    <NavigationContainer ref={navigationRef} direction="rtl" theme={navTheme} linking={linking}>
+    <NavigationContainer
+      ref={navigationRef}
+      direction="rtl"
+      theme={navTheme}
+      linking={linking}
+      // כותרת הלשונית בדפדפן, בעברית (למשל "Mila — שיעור")
+      documentTitle={{ formatter: (_options, route) => documentTitle(route) }}
+    >
       {/* כל המסכים והמעברים ביניהם מוגדרים ב-RootNavigator */}
       <RootNavigator />
       <StatusBar style={isDark ? 'light' : 'dark'} />

@@ -75,7 +75,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b1-u1-l1-e4',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '☕ ראיון עבודה ב-The Corner Café. המנהלת: Kate',
       lines: [
         { kind: 'say', speaker: 'Kate', text: 'So, Noa, have you ever worked before?', translation: 'אז, נועה, עבדת פעם?' },

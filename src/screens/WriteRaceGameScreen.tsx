@@ -113,7 +113,7 @@ export default function WriteRaceGameScreen() {
         <AppText variant="caption" style={styles.text}>
           שימו לב: משפט נחשב נכון רק עם אות גדולה בהתחלה וסימן בסוף ✍️ אפשר ללחוץ Enter במקום על הכפתור.
         </AppText>
-        <AppText variant="subtitle" style={styles.text}>🏆 השיא שלך: {learner.gameBests.writerace ?? 0}</AppText>
+        <AppText variant="subtitle" style={styles.text}>🏆 השיא שלכם: {learner.gameBests.writerace ?? 0}</AppText>
         <Button title="מתחילים!" onPress={start} />
       </Screen>
     );

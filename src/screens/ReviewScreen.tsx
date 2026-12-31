@@ -36,7 +36,7 @@ export default function ReviewScreen() {
         <AppText variant="subtitle">📒 המילים שלי</AppText>
         <AppText variant="caption">
           {Object.keys(learner.myWords).length} מילים ·{' '}
-          {Object.values(learner.myWords).filter((w) => w.wrong > 0).length} קשות. כל המילים שלמדת במקום אחד.
+          {Object.values(learner.myWords).filter((w) => w.wrong > 0).length} קשות. כל המילים שלמדתם במקום אחד.
         </AppText>
         <Button title="למילים שלי" variant="secondary" onPress={() => navigation.navigate('MyWords')} />
       </Card>

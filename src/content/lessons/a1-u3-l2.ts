@@ -92,7 +92,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a1-u3-l2-e7',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🔑 סבתא רות מחפשת משהו',
       lines: [
         { kind: 'say', speaker: 'Grandma Ruth', text: 'Noa, where are my glasses?', translation: 'נועה, איפה המשקפיים שלי?' },

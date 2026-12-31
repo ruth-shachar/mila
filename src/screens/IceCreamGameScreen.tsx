@@ -79,7 +79,7 @@ export default function IceCreamGameScreen() {
       <GameOver
         newRecord={score > best}
         emoji="🍦"
-        title="סיימת!"
+        title="סיימתם!"
         scoreText={`פתרת ${score} מתוך ${words.length} מילים`}
         xp={score * 6}
         best={`${best}/${ROUNDS}`}
@@ -101,7 +101,7 @@ export default function IceCreamGameScreen() {
           ))}
         </View>
         <AppText variant="caption">
-          {lost ? 'אוי, הגלידה נמסה! 💧' : solved ? 'הצלת את הגלידה! 🎉' : `נשארו ${scoopsLeft} כדורים`}
+          {lost ? 'אוי, הגלידה נמסה! 💧' : solved ? 'הצלתם את הגלידה! 🎉' : `נשארו ${scoopsLeft} כדורים`}
         </AppText>
       </View>
 

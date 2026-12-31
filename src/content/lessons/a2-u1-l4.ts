@@ -41,7 +41,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a2-u1-l4-e2',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '📱 שיחת וידאו עם אמא בישראל',
       lines: [
         { kind: 'say', speaker: 'Mom', text: 'Hi, sweetie! How was your first week?', translation: 'היי, מתוקה! איך היה השבוע הראשון?' },

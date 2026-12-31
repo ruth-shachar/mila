@@ -86,7 +86,7 @@ export default function DictationGameScreen() {
       <GameOver
         newRecord={score > best}
         emoji="🎧"
-        title="סיימת!"
+        title="סיימתם!"
         scoreText={`${score} מתוך ${rounds.length} משפטים`}
         xp={score * 5}
         best={`${best}/${ROUNDS}`}

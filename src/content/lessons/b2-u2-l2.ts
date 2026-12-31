@@ -86,7 +86,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b2-u2-l2-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '☕ פרייה מאוכזבת אחרי ההפסד',
       lines: [
         { kind: 'say', speaker: 'Priya', text: 'I should never have chosen that topic.', translation: 'אף פעם לא הייתי צריכה לבחור את הנושא הזה.' },

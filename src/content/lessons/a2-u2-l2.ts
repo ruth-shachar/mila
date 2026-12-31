@@ -83,7 +83,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'a2-u2-l2-e6',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🧀 בדוכן הגבינות',
       lines: [
         { kind: 'say', speaker: 'Seller', text: 'Hello! Can I help you?', translation: 'שלום! אפשר לעזור?' },

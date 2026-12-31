@@ -77,7 +77,7 @@ export const lesson: LessonContent = {
     {
       type: 'dialogue',
       id: 'b1-u1-l3-e4',
-      prompt: 'את/ה נועה. בחרו מה לענות',
+      prompt: 'אתם נועה. בחרו מה לענות',
       scene: '🛋️ בסלון אצל סבתא רות',
       lines: [
         { kind: 'say', speaker: 'Grandma Ruth', text: 'You look tired, dear. What happened?', translation: 'את נראית עייפה, יקירתי. מה קרה?' },

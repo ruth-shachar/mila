@@ -187,7 +187,7 @@ export default function ProfileScreen() {
           ) : (
             <>
               <AppText variant="caption">
-                את/ה בלי חשבון, אז ההתקדמות שמורה רק במכשיר הזה. ביצירת חשבון כל מה שלמדת נשאר.
+                אתם בלי חשבון, אז ההתקדמות שמורה רק במכשיר הזה. ביצירת חשבון כל מה שלמדתם נשאר.
               </AppText>
               <Button title="יצירת חשבון" variant="secondary" onPress={learner.signOut} />
             </>
@@ -196,7 +196,7 @@ export default function ProfileScreen() {
 
         {/* איפוס כל ההתקדמות (חוזרים למסך הפתיחה) */}
         <Button
-          title={confirmReset ? 'בטוח/ה? לחצו שוב כדי למחוק הכול' : 'איפוס ההתקדמות'}
+          title={confirmReset ? 'בטוחים? לחצו שוב כדי למחוק הכול' : 'איפוס ההתקדמות'}
           variant="secondary"
           onPress={() => (confirmReset ? learner.resetProgress() : setConfirmReset(true))}
         />

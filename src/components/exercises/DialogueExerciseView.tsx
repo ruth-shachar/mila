@@ -94,7 +94,7 @@ export default function DialogueExerciseView({ exercise, checked, onAnswerChange
             </Pressable>
           ) : (
             <View key={i} style={[styles.bubble, styles.you]}>
-              <AppText variant="caption" color={colors.onPrimary}>את/ה</AppText>
+              <AppText variant="caption" color={colors.onPrimary}>אתם</AppText>
               <AppText color={colors.onPrimary} style={englishText}>
                 {line.options[line.correctIndex]}
               </AppText>

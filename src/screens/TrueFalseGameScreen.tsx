@@ -103,9 +103,9 @@ export default function TrueFalseGameScreen() {
         <GameHeader title="✅❌ נכון או לא?" />
         <AppText style={styles.big}>✅❌</AppText>
         <AppText style={styles.text}>
-          תופיע מילה באנגלית ותרגום. האם התרגום נכון? יש {SECONDS} שניות. כמה תספיק/י?
+          תופיע מילה באנגלית ותרגום. האם התרגום נכון? יש {SECONDS} שניות. כמה תספיקו?
         </AppText>
-        <AppText variant="subtitle" style={styles.text}>🏆 השיא שלך: {learner.gameBests.truefalse ?? 0}</AppText>
+        <AppText variant="subtitle" style={styles.text}>🏆 השיא שלכם: {learner.gameBests.truefalse ?? 0}</AppText>
         <Button title="מתחילים!" onPress={start} />
       </Screen>
     );

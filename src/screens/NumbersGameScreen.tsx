@@ -105,7 +105,7 @@ export default function NumbersGameScreen() {
       <GameOver
         newRecord={score > best}
         emoji="🔢"
-        title="סיימת!"
+        title="סיימתם!"
         scoreText={`${score} מתוך ${rounds.length} מספרים`}
         xp={score * 3}
         best={`${best}/${ROUNDS}`}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View, type TextStyle } from 'react-native';
-import AppText from './AppText';
+import AppText, { WordSpace } from './AppText';
 import SpeakButton from './SpeakButton';
 import { lookup } from '../services/dictionary';
 import { useLearner } from '../state/LearnerContext';
@@ -32,6 +32,7 @@ export default function TapText({ text, variant = 'body', style }: Props) {
           >
             <AppText variant={variant} style={[englishText, styles.word, selected === i && styles.wordSelected, style]}>
               {word}
+              <WordSpace />
             </AppText>
           </Pressable>
         ))}

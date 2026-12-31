@@ -144,7 +144,7 @@ export default function MemoryGameScreen() {
           <AppText variant="title" color={colors.primary} style={styles.center}>
             {bestBefore === undefined || moves < bestBefore ? '🏆 שיא חדש!' : '🎉 כל הכבוד!'}
           </AppText>
-          <AppText style={styles.center}>מצאת את כל הזוגות ב-{moves} מהלכים · ⭐ +25</AppText>
+          <AppText style={styles.center}>מצאתם את כל הזוגות ב-{moves} מהלכים · ⭐ +25</AppText>
           <Button title="עוד משחק" onPress={restart} />
           <Confetti />
         </View>

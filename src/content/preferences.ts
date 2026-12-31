@@ -28,10 +28,10 @@ export const timeOptions: { goal: number; emoji: string; label: string }[] = [
 
 // הערכה עצמית של הרמה ← מאיפה מתחיל מבחן המיון (null = מתחילים מאפס, בלי מבחן)
 export const selfLevelOptions: { start: 'A1' | 'A2' | 'B1' | null; emoji: string; label: string; hint: string }[] = [
-  { start: null, emoji: '🌱', label: 'מתחיל/ה לגמרי', hint: 'מתחילים מהבסיס, בלי מבחן' },
-  { start: 'A1', emoji: '🙂', label: 'יודע/ת קצת', hint: 'מבחן קצר יתאים את הרמה' },
-  { start: 'A2', emoji: '💬', label: 'מסתדר/ת בשיחה פשוטה', hint: 'המבחן יתחיל מרמה בינונית' },
-  { start: 'B1', emoji: '🚀', label: 'טוב/ה מאוד', hint: 'המבחן יתחיל מרמה גבוהה' },
+  { start: null, emoji: '🌱', label: 'מתחילים לגמרי', hint: 'מתחילים מהבסיס, בלי מבחן' },
+  { start: 'A1', emoji: '🙂', label: 'יודעים קצת', hint: 'מבחן קצר יתאים את הרמה' },
+  { start: 'A2', emoji: '💬', label: 'מסתדרים בשיחה פשוטה', hint: 'המבחן יתחיל מרמה בינונית' },
+  { start: 'B1', emoji: '🚀', label: 'טובים מאוד', hint: 'המבחן יתחיל מרמה גבוהה' },
 ];
 
 // מה שנאסף בשאלון הפתיחה (לפני שיודעים את הרמה)
