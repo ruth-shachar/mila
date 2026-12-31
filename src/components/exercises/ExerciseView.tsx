@@ -18,11 +18,12 @@ type Props = {
   checked: boolean;
   onAnswerChange: (isCorrect: boolean | null) => void;
   onSpeakModeChange?: (mode: SpeakMode) => void; // רק בתרגיל דיבור
+  onInput?: () => void; // התחילו לענות ועוד לא סיימו (סרטון, סיפור, שיחה, התאמה, דיבור)
 };
 
 // "מרכזייה": מקבלת תרגיל מכל סוג ומציגה את הרכיב המתאים לו.
 // סוג תרגיל חדש = עוד case כאן.
-export default function ExerciseView({ exercise, checked, onAnswerChange, onSpeakModeChange }: Props) {
+export default function ExerciseView({ exercise, checked, onAnswerChange, onSpeakModeChange, onInput }: Props) {
   switch (exercise.type) {
     case 'choice':
       return (
@@ -38,7 +39,7 @@ export default function ExerciseView({ exercise, checked, onAnswerChange, onSpea
       );
     case 'match':
       return (
-        <MatchExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+        <MatchExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} onInput={onInput} />
       );
     case 'fill':
       return (
@@ -46,11 +47,11 @@ export default function ExerciseView({ exercise, checked, onAnswerChange, onSpea
       );
     case 'dialogue':
       return (
-        <DialogueExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+        <DialogueExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} onInput={onInput} />
       );
     case 'story':
       return (
-        <StoryExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+        <StoryExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} onInput={onInput} />
       );
     case 'picture':
       return (
@@ -65,7 +66,7 @@ export default function ExerciseView({ exercise, checked, onAnswerChange, onSpea
       return <FactCardView exercise={exercise} />;
     case 'video':
       return (
-        <VideoExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+        <VideoExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} onInput={onInput} />
       );
     case 'speak':
       return (
@@ -74,11 +75,12 @@ export default function ExerciseView({ exercise, checked, onAnswerChange, onSpea
           checked={checked}
           onAnswerChange={onAnswerChange}
           onModeChange={onSpeakModeChange}
+          onInput={onInput}
         />
       );
     case 'podcast':
       return (
-        <PodcastExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} />
+        <PodcastExerciseView exercise={exercise} checked={checked} onAnswerChange={onAnswerChange} onInput={onInput} />
       );
     case 'write':
       return (

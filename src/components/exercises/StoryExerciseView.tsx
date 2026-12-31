@@ -12,11 +12,12 @@ type Props = {
   exercise: StoryExercise;
   checked: boolean;
   onAnswerChange: (isCorrect: boolean | null) => void;
+  onInput?: () => void; // נבחר/הוזן משהו שעוד לא שלם (בשביל אישור יציאה)
 };
 
 // תרגיל סיפור: הסיפור בכרטיס (עם השמעה ותרגום), ומתחתיו שאלות הבנה.
 // "בדיקה" נדלק כשעונים על כל השאלות. "נכון" = כל התשובות נכונות.
-export default function StoryExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function StoryExerciseView({ exercise, checked, onAnswerChange, onInput }: Props) {
   const [showTranslation, setShowTranslation] = useState(false);
   // התשובה שנבחרה לכל שאלה (null = עוד לא ענו עליה)
   const [answers, setAnswers] = useState<(number | null)[]>(() =>
@@ -30,6 +31,7 @@ export default function StoryExerciseView({ exercise, checked, onAnswerChange }:
     const next = [...answers];
     next[q] = option;
     setAnswers(next);
+    onInput?.();
     const allAnswered = next.every((a) => a !== null);
     const allCorrect = next.every((a, i) => a === exercise.questions[i].correctIndex);
     onAnswerChange(allAnswered ? allCorrect : null);

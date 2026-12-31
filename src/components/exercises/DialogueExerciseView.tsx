@@ -11,6 +11,7 @@ type Props = {
   exercise: DialogueExercise;
   checked: boolean;
   onAnswerChange: (isCorrect: boolean | null) => void;
+  onInput?: () => void; // נבחר/הוזן משהו שעוד לא שלם (בשביל אישור יציאה)
 };
 
 const WRONG_FLASH_MS = 600;
@@ -25,7 +26,7 @@ function nextChoiceFrom(lines: DialogueLine[], start: number): number {
 
 // תרגיל דיאלוג: הבועות מופיעות עד שמגיע תורך, בוחרים תשובה, והשיחה ממשיכה.
 // תשובה שגויה מהבהבת ואפשר לנסות שוב. "נכון" = סיימתם בלי אף טעות.
-export default function DialogueExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function DialogueExerciseView({ exercise, checked, onAnswerChange, onInput }: Props) {
   const { lines } = exercise;
   // pos = שורת הבחירה הנוכחית. כל השורות שלפניה כבר מוצגות.
   const [pos, setPos] = useState(() => nextChoiceFrom(lines, 0));
@@ -59,6 +60,7 @@ export default function DialogueExerciseView({ exercise, checked, onAnswerChange
 
   function choose(i: number) {
     if (!current || current.kind !== 'choose') return;
+    onInput?.();
     if (i === current.correctIndex) {
       const next = nextChoiceFrom(lines, pos + 1);
       setPos(next);

@@ -16,6 +16,7 @@ type Props = {
   exercise: SpeakExercise;
   checked: boolean; // האם כבר לחצו "בדיקה"
   onAnswerChange: (isCorrect: boolean | null) => void;
+  onInput?: () => void; // נבחר/הוזן משהו שעוד לא שלם (בשביל אישור יציאה)
   // דיווח למסך השיעור: דילוג לא נספר בכלל, והקלדה נספרת כתרגול כתיבה ולא כדיבור
   onModeChange?: (mode: SpeakMode) => void;
 };
@@ -53,7 +54,7 @@ function errorText(code: string): string {
 
 // תרגיל דיבור: שומעים את המשפט, לוחצים על המיקרופון ואומרים אותו.
 // כל מילה שנשמעה נצבעת בירוק, ומילה שלא נשמעה באלמוג. אפשר לנסות כמה פעמים.
-export default function SpeakExerciseView({ exercise, checked, onAnswerChange, onModeChange }: Props) {
+export default function SpeakExerciseView({ exercise, checked, onAnswerChange, onInput, onModeChange }: Props) {
   const supported = isRecognitionSupported();
   const [listening, setListening] = useState(false);
   const [result, setResult] = useState<SpeechResult | null>(null);
@@ -79,6 +80,7 @@ export default function SpeakExerciseView({ exercise, checked, onAnswerChange, o
       onResult: (alternatives) => {
         const checkedSpeech = checkSpeech(exercise.sentence, alternatives);
         setResult(checkedSpeech);
+        onInput?.();
         const tries = attempts + 1;
         setAttempts(tries);
         if (checkedSpeech.passed || passedOnce) {

@@ -75,7 +75,7 @@ export default function LessonScreen() {
     const repeatIds = saved.repeatIds.filter((id) => lesson.exercises.some((e) => e.id === id));
     // השלב שבו עצרו כבר נענה? ממשיכים לשלב שאחריו
     const stageIndex = saved.answers[saved.stageIndex] ? saved.stageIndex + 1 : saved.stageIndex;
-    if (stageIndex <= 0 || stageIndex >= lesson.exercises.length + repeatIds.length) return undefined;
+    if (stageIndex < 0 || stageIndex >= lesson.exercises.length + repeatIds.length) return undefined;
     // הזמן שנספר: עד השמירה האחרונה (לא כל הזמן שהדף היה סגור)
     const startedAt = Date.now() - Math.max(0, saved.savedAt - saved.startedAt);
     return { ...saved, repeatIds, stageIndex, startedAt };
@@ -93,6 +93,8 @@ export default function LessonScreen() {
   const [index, setIndex] = useState(resume?.stageIndex ?? 0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
+  // touched = התחילו לענות בתרגיל הנוכחי (למשל שאלה אחת מתוך כמה בסרטון) ועוד לא בדקו
+  const [touched, setTouched] = useState(false);
   const [correctCount, setCorrectCount] = useState(resume?.correctCount ?? 0);
   // מה ענו בכל שלב (נשמר, כדי להמשיך אחרי רענון)
   const [answers, setAnswers] = useState<Record<number, StageAnswer>>(resume?.answers ?? {});
@@ -142,7 +144,9 @@ export default function LessonScreen() {
   const stepCount = lesson ? lesson.exercises.length + repeats.length : 0;
   useEffect(() => {
     if (!lessonId || !lesson || index >= stepCount) return;
-    if (index === 0 && Object.keys(answers).length === 0) return;
+    // בשלב הראשון: שומרים רק אחרי שהתחילו באמת (עברו את מסך ההסבר או התחילו לענות)
+    const begun = touched || (!!lesson.tip && !showTip);
+    if (index === 0 && Object.keys(answers).length === 0 && !begun) return;
     saveActiveLesson({
       lessonId,
       stageIndex: index,
@@ -154,7 +158,7 @@ export default function LessonScreen() {
       comboEarned,
       repeatIds: repeats.map((e) => e.id.replace(/-again$/, '')),
     });
-  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, comboEarned, repeats]);
+  }, [lessonId, lesson, index, stepCount, answers, startedAt, correctCount, combo, earned, comboEarned, repeats, touched, showTip]);
 
   // ---------- שיעור שעוד לא כתבנו ----------
   // (חייב לבוא אחרי ה-useState: React דורש שה-hooks ירוצו תמיד, באותו סדר)
@@ -207,6 +211,7 @@ export default function LessonScreen() {
     setRetryResult(null);
     setIndex(0);
     setAnswer(null);
+    setTouched(false);
     setChecked(false);
     setCorrectCount(0);
     setUnitFinished(false);
@@ -359,7 +364,8 @@ export default function LessonScreen() {
   // ---------- תרגיל ----------
   const exercise = steps[index];
   // האם יציאה עכשיו מאבדת משהו (ואז שואלים קודם)
-  const exitLoses = isSession ? index > 0 || answer !== null : answer !== null && !checked;
+  const pending = (answer !== null || touched) && !checked;
+  const exitLoses = isSession ? index > 0 || pending : pending;
   // האם זה תרגיל שחוזר לתיקון טעות (לא נספר בציון)
   const isRepeat = index >= lesson.exercises.length;
   const viewed = viewIndex !== null ? steps[viewIndex] : undefined;
@@ -451,6 +457,7 @@ export default function LessonScreen() {
     }
     setIndex(index + 1);
     setAnswer(null);
+    setTouched(false);
     setChecked(false);
     setSpeakMode('spoken');
     setResumed(false);
@@ -690,6 +697,7 @@ export default function LessonScreen() {
             exercise={exercise}
             checked={retrying ? retryResult !== null : checked}
             onAnswerChange={setAnswer}
+            onInput={() => setTouched(true)}
             onSpeakModeChange={(mode) => (mode === 'skipped' ? skipStage() : setSpeakMode(mode))}
           />
         </View>

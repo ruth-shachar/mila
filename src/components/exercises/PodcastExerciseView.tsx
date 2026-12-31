@@ -13,6 +13,7 @@ type Props = {
   exercise: PodcastExercise;
   checked: boolean;
   onAnswerChange: (isCorrect: boolean | null) => void;
+  onInput?: () => void; // נבחר/הוזן משהו שעוד לא שלם (בשביל אישור יציאה)
 };
 
 // כמה זמן לחכות לכל היותר לשורה, למקרה שהדפדפן לא מודיע שההקראה הסתיימה
@@ -32,7 +33,7 @@ function Control({ label, active, onPress }: { label: string; active?: boolean; 
 
 // פודקאסט: רק קול, בלי תמונות ובלי כתוביות (אלא אם פותחים את התמליל).
 // ככה מתרגלים להבין אנגלית מדוברת, כמו ברדיו. אחרי ההאזנה עונים על שאלות.
-export default function PodcastExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function PodcastExerciseView({ exercise, checked, onAnswerChange, onInput }: Props) {
   const { lines } = exercise;
   const [lineIndex, setLineIndex] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -99,6 +100,7 @@ export default function PodcastExerciseView({ exercise, checked, onAnswerChange 
     const next = [...answers];
     next[q] = option;
     setAnswers(next);
+    onInput?.();
     const allAnswered = next.every((a) => a !== null);
     const allCorrect = next.every((a, i) => a === exercise.questions[i].correctIndex);
     onAnswerChange(allAnswered ? allCorrect : null);

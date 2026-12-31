@@ -13,6 +13,7 @@ type Props = {
   exercise: VideoExercise;
   checked: boolean;
   onAnswerChange: (isCorrect: boolean | null) => void;
+  onInput?: () => void; // נבחר/הוזן משהו שעוד לא שלם (בשביל אישור יציאה)
 };
 
 // צבעי הסצנה: קיר בהיר ורצפת עץ
@@ -40,7 +41,7 @@ function ControlButton({ label, a11y, active, onPress }: { label: string; a11y: 
 
 // תרגיל סרטון: סצנה מונפשת. כל דמות מדברת בקול שלה, הדמות שמדברת "קופצת",
 // בבועה מופיע המשפט באנגלית ומתחת כתוביות בעברית. אחרי הצפייה עונים על שאלות.
-export default function VideoExerciseView({ exercise, checked, onAnswerChange }: Props) {
+export default function VideoExerciseView({ exercise, checked, onAnswerChange, onInput }: Props) {
   const { lines } = exercise;
   const [lineIndex, setLineIndex] = useState(-1); // -1 = עוד לא התחילו
   const [playing, setPlaying] = useState(false);
@@ -134,6 +135,7 @@ export default function VideoExerciseView({ exercise, checked, onAnswerChange }:
     const next = [...answers];
     next[q] = option;
     setAnswers(next);
+    onInput?.();
     const allAnswered = next.every((a) => a !== null);
     const allCorrect = next.every((a, i) => a === exercise.questions[i].correctIndex);
     onAnswerChange(allAnswered ? allCorrect : null);
